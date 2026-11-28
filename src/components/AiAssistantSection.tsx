@@ -29,17 +29,11 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
   const activePrompt = AI_PROMPTS.find((p) => p.id === selectedPromptId) || AI_PROMPTS[0];
 
   return (
-    <section className="py-20 px-4 sm:px-6 bg-white">
-      <div className="max-w-[980px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <section className="py-12 sm:py-20 px-4 sm:px-6 bg-white overflow-x-clip">
+      <div className="max-w-[980px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
         {/* Left Visual: Restaurant Card + Overlapping Mobile AI Assistant */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-7 relative pb-8 sm:pb-6"
-        >
-          <div className="relative w-full max-w-[440px] rounded-2xl bg-[#F4F6F5] border border-black/8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
+        <div className="lg:col-span-7 min-w-0 relative pb-2 sm:pb-6">
+          <div className="relative w-full max-w-[440px] mx-auto lg:mx-0 rounded-2xl bg-[#F4F6F5] border border-black/8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
             {/* Browser Strip */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-neutral-100 text-[9.5px] font-medium text-neutral-500">
               <span>LUMEE STREET CAFÉ · BAHRAIN</span>
@@ -65,7 +59,7 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
 
               <div className="mt-4 grid grid-cols-12 gap-3 items-end">
                 {/* Real Sunlit Bahrain Restaurant Table QR Photo */}
-                <div className="col-span-7 rounded-xl overflow-hidden border border-black/8 h-[176px] relative bg-[#ECFDF5]">
+                <div className="col-span-12 sm:col-span-7 rounded-xl overflow-hidden border border-black/8 aspect-[16/10] sm:aspect-auto sm:h-[176px] relative bg-[#ECFDF5]">
                   <img
                     src="/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg"
                     alt="Lumee Street Café Bahrain table QR menu"
@@ -80,11 +74,11 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
                 </div>
 
                 {/* Right Mini Description */}
-                <div className="col-span-5 space-y-2 pb-1">
+                <div className="col-span-12 sm:col-span-5 space-y-1.5 sm:space-y-2 pb-1">
                   <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-700 leading-snug">
                     Bilingual QR &amp; Tablet Dining
                   </p>
-                  <p className="text-[10px] text-neutral-500 leading-relaxed">
+                  <p className="text-[11px] sm:text-[10px] text-neutral-500 leading-relaxed">
                     Synced in real time across 24 tables in Adliya &amp; Seef.
                   </p>
                 </div>
@@ -92,14 +86,8 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
             </div>
           </div>
 
-          {/* Overlapping Mobile AI Card (matching Spark's overlapping phone card) */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 sm:mt-0 sm:absolute sm:right-2 sm:bottom-0 w-full sm:w-[228px] rounded-[22px] bg-white border border-black/10 shadow-[0_24px_60px_rgba(0,0,0,0.14)] overflow-hidden z-10"
-          >
+          {/* Overlapping Mobile AI Card */}
+          <div className="mt-4 sm:mt-0 sm:absolute sm:right-2 sm:bottom-0 w-full max-w-[440px] mx-auto sm:mx-0 sm:w-[228px] rounded-[22px] bg-white border border-black/10 shadow-[0_24px_60px_rgba(0,0,0,0.14)] overflow-hidden z-10">
             <div className="h-10 bg-gradient-to-r from-[#D1FAE5] via-[#A7F3D0] to-[#6EE7B7] px-3.5 flex items-center justify-between">
               <span className="text-[10px] font-bold text-[#0A0A0A]">DineMenu AI</span>
               <span className="text-[9.5px] font-semibold text-[#017A4F]">Active</span>
@@ -149,21 +137,15 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
                 </motion.div>
               </AnimatePresence>
             </div>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
 
         {/* Right Copy Block */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="lg:col-span-5 text-center lg:text-left"
-        >
+        <div className="lg:col-span-5 min-w-0 text-center lg:text-left">
           <div className="text-[12px] font-semibold text-[#01A369] mb-2">
             Built-in DineMenu AI
           </div>
-          <h2 className="font-display text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.1] text-[#0A0A0A] text-balance">
+          <h2 className="font-display text-[28px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.1] text-[#0A0A0A] text-balance">
             Build &amp; translate with AI, right inside DineMenu.
           </h2>
           <p className="mt-4 text-[14.5px] text-neutral-600 leading-relaxed max-w-[400px] mx-auto lg:mx-0">
@@ -172,7 +154,7 @@ export function AiAssistantSection({ onOpenTrial }: { onOpenTrial: () => void })
           <div className="mt-6 flex justify-center lg:justify-start">
             <ActionPillButton label="Get started for free" variant="black" onClick={onOpenTrial} />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

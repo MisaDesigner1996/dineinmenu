@@ -109,41 +109,37 @@ export function VideoTestimonialsSection() {
     : '';
 
   return (
-    <section className="py-20 px-4 sm:px-6 bg-white">
+    <section className="py-12 sm:py-20 px-4 sm:px-6 bg-white overflow-x-clip">
       <div className="max-w-[1040px] mx-auto">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-12"
         >
           <div className="max-w-[560px]">
             <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#01A369] mb-2">
               <CheckCircle2 className="w-4 h-4" />
               <span>Verified Bahrain &amp; GCC Stories</span>
             </div>
-            <h2 className="font-display text-[32px] sm:text-[42px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0A0A0A] text-balance">
+            <h2 className="font-display text-[28px] sm:text-[42px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0A0A0A] text-balance">
               Real Gulf kitchens. Real revenue lift.
             </h2>
           </div>
-          <p className="text-[14.5px] text-neutral-600 max-w-[390px] leading-relaxed">
+          <p className="text-[14px] sm:text-[14.5px] text-neutral-600 max-w-[390px] leading-relaxed">
             Hear how restaurant founders and culinary teams across Manama, Muharraq, and Saar grow check sizes with bilingual QR and tablet menus.
           </p>
         </motion.div>
 
-        {/* 3 Gulf Client Video Testimonial Cards — Horizontal Swipe Carousel on Mobile */}
-        <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
-          {VIDEO_STORIES.map((story, idx) => (
+        {/* 3 Gulf Client Video Testimonial Cards — Bounded Horizontal Swipe Carousel on Mobile */}
+        <div className="w-full min-w-0 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-3 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
+          {VIDEO_STORIES.map((story) => (
             <motion.article
               key={story.id}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="min-w-[290px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0 group rounded-[22px] bg-[#F5F6F7] border border-black/[0.05] overflow-hidden flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_20px_44px_rgba(0,0,0,0.08)]"
+              className="w-[82vw] max-w-[305px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0 group rounded-[20px] sm:rounded-[22px] bg-[#F5F6F7] border border-black/[0.05] overflow-hidden flex flex-col justify-between transition-shadow duration-200 hover:shadow-[0_20px_44px_rgba(0,0,0,0.08)]"
             >
               {/* Clean Editorial Portrait Video Trigger */}
               <button
@@ -210,50 +206,44 @@ export function VideoTestimonialsSection() {
         </div>
 
         {/* High-Trust Credibility & Compliance Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 rounded-[22px] bg-[#F5F6F7] border border-black/[0.04] px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-black/8"
-        >
+        <div className="mt-6 sm:mt-8 rounded-[20px] sm:rounded-[22px] bg-[#F5F6F7] border border-black/[0.04] px-4 py-5 sm:px-6 sm:py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-0 lg:divide-x lg:divide-black/8">
           <div className="lg:pr-6">
-            <div className="font-display text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+            <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
               1,100+
             </div>
-            <div className="text-xs text-neutral-600 mt-1">
+            <div className="text-[11px] sm:text-xs text-neutral-600 mt-1">
               Active Bahrain &amp; GCC restaurants &amp; cafes
             </div>
           </div>
           <div className="lg:px-6">
-            <div className="font-display text-2xl font-extrabold text-[#01A369] tabular-nums flex items-center gap-1.5">
+            <div className="font-display text-xl sm:text-2xl font-extrabold text-[#01A369] tabular-nums flex items-center gap-1.5">
               4.9 / 5
               <Star className="w-4 h-4 fill-[#01A369] text-[#01A369]" />
             </div>
-            <div className="text-xs text-neutral-600 mt-1">
+            <div className="text-[11px] sm:text-xs text-neutral-600 mt-1">
               Verified Gulf hospitality operator score
             </div>
           </div>
           <div className="lg:px-6">
-            <div className="font-display text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
+            <div className="font-display text-xl sm:text-2xl font-extrabold text-[#0A0A0A] tabular-nums">
               99.98%
             </div>
-            <div className="text-xs text-neutral-600 mt-1">
+            <div className="text-[11px] sm:text-xs text-neutral-600 mt-1">
               Uptime SLA during peak Thursday &amp; Friday service
             </div>
           </div>
-          <div className="lg:pl-6 flex items-start gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-[#01A369] shrink-0 mt-0.5" />
+          <div className="lg:pl-6 flex items-start gap-2">
+            <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#01A369] shrink-0 mt-0.5" />
             <div>
-              <div className="font-display text-[14px] font-bold text-[#0A0A0A]">
+              <div className="font-display text-[13px] sm:text-[14px] font-bold text-[#0A0A0A]">
                 BenefitPay &amp; PCI-DSS
               </div>
-              <div className="text-xs text-neutral-600 mt-0.5">
+              <div className="text-[11px] sm:text-xs text-neutral-600 mt-0.5">
                 Native BenefitPay, Apple Pay &amp; Foodics POS sync
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Interactive Video Story Player Modal */}
@@ -285,7 +275,7 @@ export function VideoTestimonialsSection() {
               </button>
 
               {/* Video Viewport */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden bg-black">
+              <div className="relative aspect-[4/3] sm:aspect-[16/9] w-full overflow-hidden bg-black">
                 <motion.img
                   src={activeStory.image}
                   alt={activeStory.speaker}

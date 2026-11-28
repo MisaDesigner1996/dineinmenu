@@ -84,32 +84,28 @@ export function ShowcaseAndProof({
   return (
     <>
       {/* 3-Column Trust / Infrastructure Row */}
-      <section className="py-16 px-4 sm:px-6 bg-white">
-        <div className="max-w-[980px] mx-auto flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible">
-          {BENEFITS.map((b, i) => (
-            <motion.div
+      <section className="py-12 sm:py-16 px-4 sm:px-6 bg-white overflow-x-clip">
+        <div className="max-w-[980px] mx-auto w-full min-w-0 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-2 md:grid md:grid-cols-3 md:gap-10 md:overflow-visible">
+          {BENEFITS.map((b) => (
+            <div
               key={b.title}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="min-w-[265px] sm:min-w-[300px] md:min-w-0 snap-start shrink-0 space-y-3"
+              className="w-[82vw] max-w-[290px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0 space-y-3"
             >
               <div className="w-10 h-10 rounded-xl bg-[#ECFDF5] flex items-center justify-center">
                 {b.icon}
               </div>
-              <h3 className="font-display text-[17px] font-bold tracking-tight text-[#0A0A0A] leading-snug">
+              <h3 className="font-display text-[16px] sm:text-[17px] font-bold tracking-tight text-[#0A0A0A] leading-snug">
                 {b.title}
               </h3>
-              <p className="text-[13.5px] text-neutral-500 leading-relaxed">{b.desc}</p>
-            </motion.div>
+              <p className="text-[13px] sm:text-[13.5px] text-neutral-500 leading-relaxed">{b.desc}</p>
+            </div>
           ))}
         </div>
       </section>
 
       {/* Full-Bleed Laptop Workspace Showcase matching Spark's MacBook overhead banner */}
-      <section className="w-full py-10">
-        <div className="relative w-full bg-gradient-to-b from-[#17231E] via-[#1D2D26] to-[#121A16] py-16 sm:py-24 px-4 overflow-hidden">
+      <section className="w-full py-6 sm:py-10 overflow-x-clip">
+        <div className="relative w-full bg-gradient-to-b from-[#17231E] via-[#1D2D26] to-[#121A16] py-10 sm:py-24 px-4 overflow-hidden">
           {/* Subtle architectural wood/stone surface ambiance */}
           <div
             className="absolute inset-0 opacity-20 pointer-events-none"
@@ -163,24 +159,24 @@ export function ShowcaseAndProof({
                 </div>
 
                 {/* Screen Main Content matching "Designing new narratives" composition */}
-                <div className="grid grid-cols-1 md:grid-cols-12 min-h-[300px]">
-                  {/* Left Sidebar Inspector */}
-                  <div className="md:col-span-3 border-r border-neutral-100 p-4 bg-[#FCFCFC] space-y-3 text-left">
+                <div className="grid grid-cols-1 md:grid-cols-12 min-h-0 md:min-h-[300px]">
+                  {/* Left Sidebar Inspector — Horizontal Scroll Strip on Mobile */}
+                  <div className="md:col-span-3 min-w-0 border-b md:border-b-0 md:border-r border-neutral-100 p-3 sm:p-4 bg-[#FCFCFC] space-y-2 md:space-y-3 text-left">
                     <div className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                       Menu Engineering
                     </div>
-                    <div className="space-y-1.5 text-[11.5px] font-medium">
-                      <div className="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] text-[#017A4F] font-semibold">
+                    <div className="flex overflow-x-auto no-scrollbar gap-1.5 md:block md:space-y-1.5 text-[11px] sm:text-[11.5px] font-medium">
+                      <div className="px-2.5 py-1.5 rounded-lg bg-[#ECFDF5] text-[#017A4F] font-semibold whitespace-nowrap shrink-0">
                         Top Margin Dishes
                       </div>
-                      <div className="px-2.5 py-1.5 text-neutral-600">Table QR Zones</div>
-                      <div className="px-2.5 py-1.5 text-neutral-600">Delivery &amp; Pickup</div>
-                      <div className="px-2.5 py-1.5 text-neutral-600">CRM Campaigns</div>
+                      <div className="px-2.5 py-1.5 text-neutral-600 whitespace-nowrap shrink-0">Table QR Zones</div>
+                      <div className="px-2.5 py-1.5 text-neutral-600 whitespace-nowrap shrink-0">Delivery &amp; Pickup</div>
+                      <div className="px-2.5 py-1.5 text-neutral-600 whitespace-nowrap shrink-0">CRM Campaigns</div>
                     </div>
                   </div>
 
                   {/* Center Editorial Canvas */}
-                  <div className="md:col-span-9 p-6 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-white via-[#F7FCFA] to-[#ECFDF5]">
+                  <div className="md:col-span-9 min-w-0 p-5 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-white via-[#F7FCFA] to-[#ECFDF5]">
                     <div className="flex flex-wrap items-center justify-between gap-4">
                       <div>
                         <div className="text-[11px] font-semibold text-[#01A369] mb-1">
@@ -234,36 +230,36 @@ export function ShowcaseAndProof({
             </div>
 
             {/* Laptop Base Lip */}
-            <div className="mx-auto w-[104%] -ml-[2%] h-4 rounded-b-xl bg-gradient-to-b from-[#D4D8D6] to-[#9CA3AF] shadow-lg flex items-center justify-center">
-              <div className="w-24 h-1 rounded-full bg-black/20" />
+            <div className="mx-auto w-full sm:w-[104%] sm:-ml-[2%] h-3.5 sm:h-4 rounded-b-xl bg-gradient-to-b from-[#D4D8D6] to-[#9CA3AF] shadow-lg flex items-center justify-center">
+              <div className="w-20 sm:w-24 h-1 rounded-full bg-black/20" />
             </div>
           </motion.div>
         </div>
       </section>
 
       {/* Social Proof / Rating Block */}
-      <section className="py-20 px-4 sm:px-6 bg-white">
+      <section className="py-12 sm:py-20 px-4 sm:px-6 bg-white overflow-x-clip">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-[680px] mx-auto text-center"
         >
           {/* Overlapping Avatar Cluster */}
-          <div className="flex items-center justify-center -space-x-2.5 mb-6">
+          <div className="flex items-center justify-center -space-x-2.5 mb-5 sm:mb-6">
             {AVATARS.map((a) => (
               <img
                 key={a.name}
                 src={a.src}
                 alt={a.name}
                 referrerPolicy="no-referrer"
-                className="w-11 h-11 rounded-full border-2 border-white object-cover object-top shadow-xs bg-[#ECFDF5]"
+                className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-white object-cover object-top shadow-xs bg-[#ECFDF5]"
               />
             ))}
           </div>
 
-          <h2 className="font-display text-[30px] sm:text-[40px] font-bold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] text-balance">
+          <h2 className="font-display text-[26px] sm:text-[40px] font-bold tracking-[-0.03em] leading-[1.12] text-[#0A0A0A] text-balance">
             Loved by restaurants, cafes &amp; hospitality groups across Bahrain &amp; the GCC.
           </h2>
 
@@ -304,17 +300,17 @@ export function ShowcaseAndProof({
       </section>
 
       {/* 2-Column FAQ Section */}
-      <section id="faq" className="py-20 px-4 sm:px-6 bg-white">
-        <div className="max-w-[980px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section id="faq" className="py-12 sm:py-20 px-4 sm:px-6 bg-white overflow-x-clip">
+        <div className="max-w-[980px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12">
           {/* Left Support Column */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-4 space-y-5"
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-4 min-w-0 space-y-4 sm:space-y-5"
           >
-            <p className="text-[14.5px] font-medium text-[#0A0A0A] leading-relaxed max-w-[260px]">
+            <p className="text-[14px] sm:text-[14.5px] font-medium text-[#0A0A0A] leading-relaxed max-w-[280px]">
               Can’t find what you’re looking for? We’re here to help! Contact us for any questions or demo inquiries.
             </p>
             <ActionPillButton label="Contact us" variant="black" onClick={onOpenContact} />
@@ -324,11 +320,11 @@ export function ShowcaseAndProof({
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-8"
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-8 min-w-0"
           >
-            <h2 className="font-display text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.1] text-[#0A0A0A] mb-8 text-balance">
+            <h2 className="font-display text-[26px] sm:text-[38px] font-bold tracking-[-0.03em] leading-[1.1] text-[#0A0A0A] mb-5 sm:mb-8 text-balance">
               Find the most common inquiries.
             </h2>
 

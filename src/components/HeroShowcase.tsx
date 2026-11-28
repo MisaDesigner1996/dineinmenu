@@ -119,8 +119,17 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
     <div className="relative mx-auto w-full max-w-[960px] px-4">
       <div className="relative rounded-[20px] bg-white border border-black/10 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.16)] overflow-visible">
         {/* Top Restaurant Menu Navigation inside Preview */}
-        <div className="flex items-center justify-between gap-2 px-4 sm:px-8 py-3.5 sm:py-4 border-b border-neutral-100 rounded-t-[20px] bg-[#FAFCFB]">
-          <div className="flex items-center gap-3 sm:gap-4 text-[11px] font-medium text-neutral-500 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-3.5 sm:px-8 py-3 sm:py-4 border-b border-neutral-100 rounded-t-[20px] bg-[#FAFCFB]">
+          <div className="order-3 sm:order-1 w-full sm:w-auto flex items-center gap-3 sm:gap-4 text-[11px] font-medium text-neutral-500 overflow-x-auto no-scrollbar pt-1 sm:pt-0 border-t border-neutral-100 sm:border-t-0">
+            <button
+              type="button"
+              onClick={() => setActiveCat('ALL')}
+              className={`hover:text-[#01A369] transition-colors cursor-pointer shrink-0 ${
+                activeCat === 'ALL' ? 'text-[#01A369] font-semibold' : ''
+              }`}
+            >
+              All
+            </button>
             <button
               type="button"
               onClick={() => setActiveCat('Starters')}
@@ -151,7 +160,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
           </div>
 
           {/* Real Official Bahrain Restaurant Logo */}
-          <div className="inline-flex items-center gap-2 shrink-0">
+          <div className="order-1 sm:order-2 inline-flex items-center gap-2 shrink-0">
             <img
               src="/assets/logos/villa_mamas.png"
               alt="Villa Mamas Bahrain"
@@ -160,7 +169,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
             />
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="order-2 sm:order-3 flex items-center gap-2 shrink-0">
             <span className="hidden sm:inline text-[11px] text-neutral-500 tabular-nums">
               Table 12 · {orderMode}
             </span>
@@ -178,26 +187,26 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
         </div>
 
         {/* Main Hero Preview Body */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 p-5 sm:p-10 min-h-[400px] items-center bg-gradient-to-br from-[#F4FBF8] via-white to-[#ECFDF5] rounded-b-[20px]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6 p-4 sm:p-10 min-h-0 md:min-h-[400px] items-center bg-gradient-to-br from-[#F4FBF8] via-white to-[#ECFDF5] rounded-b-[20px]">
           {/* Left Editorial Dish Intro */}
-          <div className="md:col-span-6 space-y-4 pr-2">
+          <div className="md:col-span-6 min-w-0 space-y-3.5 sm:space-y-4 pr-0 sm:pr-2">
             <div className="flex items-center gap-2.5">
               <img
                 src="/assets/aistudio/dine-menu-logo-_5__55f094a1.png"
                 alt="DineMenu"
                 referrerPolicy="no-referrer"
-                className="h-6 w-auto object-contain"
+                className="h-5 sm:h-6 w-auto object-contain"
               />
               <span className="text-[11px] font-medium text-[#017A4F] tracking-wide">
                 Bahrain QR Menu · {lang}
               </span>
             </div>
-            <h3 className="font-display text-3xl sm:text-[38px] font-bold tracking-tight text-[#0A0A0A] leading-[1.05]">
+            <h3 className="font-display text-2xl sm:text-[38px] font-bold tracking-tight text-[#0A0A0A] leading-[1.06]">
               Welcome to
               <br />
               Villa Mamas · Saar
             </h3>
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
               <button
                 type="button"
                 onClick={() => handleAddDish(primaryDish.id)}
@@ -205,19 +214,19 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
               >
                 Order {primaryDish.category} →
               </button>
-              <span className="text-xs text-neutral-500 tabular-nums">
+              <span className="text-[11px] sm:text-xs text-neutral-500 tabular-nums">
                 {primaryDish.dietary}
               </span>
             </div>
 
             {/* Secondary Mini Dish Strip with Real Bahrain Dish Photography */}
-            <div className="pt-3 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-1 -mx-1 px-1 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 sm:max-w-[350px] sm:overflow-visible">
+            <div className="pt-3 w-full flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-1 sm:grid sm:grid-cols-2 sm:max-w-[350px] sm:overflow-visible">
               {DISHES.slice(0, 2).map((dish) => (
                 <button
                   key={dish.id}
                   type="button"
                   onClick={() => handleAddDish(dish.id)}
-                  className="min-w-[170px] sm:min-w-0 snap-start shrink-0 text-left p-2.5 rounded-xl bg-white border border-neutral-200/80 hover:border-[#01A369]/60 transition-all hover:-translate-y-0.5 cursor-pointer"
+                  className="w-[162px] sm:w-auto snap-start shrink-0 text-left p-2.5 rounded-xl bg-white border border-neutral-200/80 hover:border-[#01A369]/60 transition-all hover:-translate-y-0.5 cursor-pointer"
                 >
                   <div className="w-full h-18 mb-2 overflow-hidden rounded-lg bg-[#ECFDF5]">
                     <img
@@ -239,7 +248,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
           </div>
 
           {/* Right Featured Dish Visual with Real Restaurant Logo + DineMenu Logo Overlay */}
-          <div className="md:col-span-6 relative md:pr-24">
+          <div className="md:col-span-6 min-w-0 relative md:pr-20 lg:pr-24">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`${primaryDish.id}-${lang}`}
@@ -249,7 +258,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
                 transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                 className="rounded-2xl bg-white p-4 border border-neutral-200/70 shadow-sm"
               >
-                <div className="relative w-full h-48 rounded-xl overflow-hidden mb-3 bg-[#ECFDF5]">
+                <div className="relative w-full aspect-[16/10] sm:aspect-auto sm:h-48 rounded-xl overflow-hidden mb-3 bg-[#ECFDF5]">
                   <img
                     src={primaryDish.image}
                     alt={primaryDish.names[lang]}
@@ -306,7 +315,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
         </div>
 
         {/* Floating Right Inspector Panel */}
-        <div className="mt-4 md:mt-0 md:absolute md:-right-6 md:bottom-5 w-full md:w-[248px] bg-white rounded-2xl border border-black/10 shadow-[0_24px_50px_rgba(0,0,0,0.14)] overflow-hidden text-left z-20">
+        <div className="mt-4 md:mt-0 md:absolute md:right-3 lg:-right-6 md:bottom-5 w-full md:w-[236px] lg:w-[248px] bg-white rounded-2xl border border-black/10 shadow-[0_24px_50px_rgba(0,0,0,0.14)] overflow-hidden text-left z-20">
           {/* Inspector Header */}
           <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-neutral-100 bg-[#FAFAFA]">
             <button
@@ -354,29 +363,31 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
             </div>
           </div>
 
-          {/* Button Style List */}
-          <div className="px-3.5 py-2.5 space-y-1">
+          {/* Button Style List — Horizontal Scroll Pills on Mobile, Vertical Stack on Desktop */}
+          <div className="px-3.5 py-2.5">
             <div className="text-[10px] font-semibold text-neutral-400 uppercase tracking-wider mb-1.5">
               Button styles
             </div>
-            {(['Default', 'Solid', 'Outline', 'Shadow', 'Minimal'] as ButtonStyle[]).map((style) => {
-              const active = buttonStyle === style;
-              return (
-                <button
-                  key={style}
-                  type="button"
-                  onClick={() => setButtonStyle(style)}
-                  className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[#01A369]/10 text-[#017A4F] font-semibold'
-                      : 'text-neutral-600 hover:bg-neutral-50'
-                  }`}
-                >
-                  <span>{style}</span>
-                  {active && <Check className="w-3.5 h-3.5 text-[#01A369]" />}
-                </button>
-              );
-            })}
+            <div className="flex overflow-x-auto no-scrollbar gap-1.5 pb-0.5 md:block md:space-y-1 md:pb-0">
+              {(['Default', 'Solid', 'Outline', 'Shadow', 'Minimal'] as ButtonStyle[]).map((style) => {
+                const active = buttonStyle === style;
+                return (
+                  <button
+                    key={style}
+                    type="button"
+                    onClick={() => setButtonStyle(style)}
+                    className={`shrink-0 md:w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-[#01A369]/10 text-[#017A4F] font-semibold'
+                        : 'text-neutral-600 bg-neutral-50 md:bg-transparent hover:bg-neutral-50'
+                    }`}
+                  >
+                    <span>{style}</span>
+                    {active && <Check className="w-3.5 h-3.5 text-[#01A369]" />}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Bottom Publish Bar */}

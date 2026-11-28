@@ -10,10 +10,12 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     color: #0A0A0A;
     background-color: #FFFFFF;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

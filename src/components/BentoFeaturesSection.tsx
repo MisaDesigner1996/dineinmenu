@@ -51,43 +51,37 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
   };
 
   return (
-    <section id="features" className="py-20 px-4 sm:px-6 bg-white">
+    <section id="features" className="py-12 sm:py-20 px-4 sm:px-6 bg-white overflow-x-clip">
       <div className="max-w-[1040px] mx-auto">
         {/* Big Gradient Statement Headline matching Spark's "One tool. 100+ ways to build better." */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-[780px] mx-auto mb-14"
+          viewport={{ once: true, amount: 'some' }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center max-w-[780px] mx-auto mb-9 sm:mb-14"
         >
-          <h2 className="font-display text-[48px] sm:text-[68px] md:text-[78px] font-extrabold tracking-[-0.04em] leading-[0.95] mint-text-gradient select-none text-balance">
+          <h2 className="font-display text-[36px] sm:text-[68px] md:text-[78px] font-extrabold tracking-[-0.04em] leading-[0.95] mint-text-gradient select-none text-balance">
             One platform.
             <br />
             50+ ways to
             <br />
             grow every check.
           </h2>
-          <p className="mt-6 text-[14.5px] sm:text-[15.5px] text-neutral-600 max-w-[440px] mx-auto leading-relaxed">
+          <p className="mt-4 sm:mt-6 text-[14px] sm:text-[15.5px] text-neutral-600 max-w-[440px] mx-auto leading-relaxed">
             An ever-growing collection of digital dining tools built for Bahrain &amp; GCC hospitality. New features every month.
           </p>
-          <div className="mt-7 flex justify-center">
+          <div className="mt-5 sm:mt-7 flex justify-center">
             <ActionPillButton label="Browse all features" variant="black" onClick={onBrowseAll} />
           </div>
         </motion.div>
 
-        {/* 3x3 Feature Bento Grid — Horizontal Swipe Carousel on Mobile */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-4 pb-3 -mx-4 px-4 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible"
-        >
+        {/* 3x3 Feature Bento Grid — Clean Bounded Horizontal Swipe Carousel on Mobile */}
+        <div className="w-full min-w-0 flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3.5 pb-3 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible">
           {/* Card 1: Dietary & Allergen Filter (Interactive Tabs) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col items-center justify-center overflow-hidden border border-black/[0.04]">
-              <div className="w-full bg-white rounded-full px-2.5 py-2 shadow-xs border border-black/5 flex items-center justify-between gap-1 overflow-x-auto">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-4 sm:p-5 flex flex-col items-center justify-center overflow-hidden border border-black/[0.04]">
+              <div className="w-full min-w-0 bg-white rounded-full px-2 py-1.5 sm:px-2.5 sm:py-2 shadow-xs border border-black/5 flex items-center justify-between gap-1 overflow-x-auto no-scrollbar">
                 {DIETARY_FILTERS.map((f) => {
                   const active = f.key === dietFilter;
                   return (
@@ -95,7 +89,7 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
                       key={f.key}
                       type="button"
                       onClick={() => setDietFilter(f.key)}
-                      className={`px-2.5 py-1 rounded-full text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`px-2 py-1 rounded-full text-[10px] font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         active
                           ? 'bg-[#0A0A0A] text-white'
                           : 'text-neutral-600 hover:bg-neutral-100'
@@ -105,11 +99,11 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
                     </button>
                   );
                 })}
-                <span className="w-6 h-6 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center shrink-0">
+                <span className="w-5.5 h-5.5 sm:w-6 sm:h-6 rounded-full bg-neutral-100 text-neutral-600 flex items-center justify-center shrink-0">
                   <Search className="w-3 h-3" />
                 </span>
               </div>
-              <div className="mt-3 text-[11px] text-neutral-500 text-center px-2 line-clamp-1">
+              <div className="mt-3 text-[11px] text-neutral-500 text-center px-1 line-clamp-1 w-full">
                 {activeDietary.items}
               </div>
             </div>
@@ -124,8 +118,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 2: POS & Printer Integrations (Scrolling Logo Carousel) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] py-5 flex items-center overflow-hidden border border-black/[0.04] relative">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] py-5 flex items-center overflow-hidden border border-black/[0.04] relative">
               <div className="flex items-center gap-8 animate-marquee whitespace-nowrap px-4">
                 {[
                   'Foodics',
@@ -161,8 +155,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 3: Multi-Language Menu Navigation (Mega Menu) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex items-center justify-center overflow-hidden border border-black/[0.04]">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex items-center justify-center overflow-hidden border border-black/[0.04]">
               <div className="w-full rounded-xl bg-white border border-black/6 shadow-sm overflow-hidden">
                 <div className="px-3.5 py-2 bg-[#D1FAE5]/65 border-b border-[#01A369]/15 flex items-center justify-between text-[10px] font-bold text-[#0A0A0A]">
                   <span className="text-[#017A4F]">DINEMENU</span>
@@ -204,8 +198,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 4: Guest Feedback & Reviews (Testimonial Slider) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col justify-between overflow-hidden border border-black/[0.04]">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col justify-between overflow-hidden border border-black/[0.04]">
               <div className="bg-white rounded-xl p-4 border border-black/5 shadow-2xs my-auto">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-[#01A369] text-[12px] tracking-widest">★★★★★</span>
@@ -252,11 +246,11 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 5: Zero-Commission Delivery (Word Loop Effect card) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
             <button
               type="button"
               onClick={() => setPhraseIdx((p) => (p + 1) % DELIVERY_PHRASES.length)}
-              className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-6 flex flex-col items-center justify-center text-center overflow-hidden border border-black/[0.04] hover:border-[#01A369]/40 transition-colors cursor-pointer group"
+              className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-6 flex flex-col items-center justify-center text-center overflow-hidden border border-black/[0.04] hover:border-[#01A369]/40 transition-colors cursor-pointer group"
             >
               <div className="font-display text-[24px] font-bold tracking-tight leading-tight text-[#0A0A0A] group-hover:text-[#017A4F] transition-colors text-balance">
                 {DELIVERY_PHRASES[phraseIdx]}
@@ -276,8 +270,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 6: Smart Upsells & Pairings (Lists & Carousel Styles) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col justify-between overflow-hidden border border-black/[0.04]">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col justify-between overflow-hidden border border-black/[0.04]">
               <div className="grid grid-cols-2 gap-3 my-auto">
                 <div className="rounded-xl bg-[#0A0A0A] text-white p-3.5 flex flex-col justify-between h-[128px]">
                   <div className="text-[9.5px] font-semibold text-[#6EE7B7]">
@@ -331,8 +325,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 7: Quick & Full Service Modes (Mint Accent Box) */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-gradient-to-br from-[#A7F3D0] to-[#6EE7B7] p-6 flex items-center justify-center overflow-hidden">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-gradient-to-br from-[#A7F3D0] to-[#6EE7B7] p-6 flex items-center justify-center overflow-hidden">
               <div className="w-full max-w-[210px] rounded-xl bg-white/95 shadow-sm px-4 py-4 text-center">
                 <div className="font-display text-[16px] font-bold text-[#0A0A0A] leading-tight">
                   Open Majlis
@@ -355,8 +349,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 8: Instant Price & Stock Sync */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col items-center justify-center overflow-hidden border border-black/[0.04]">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="h-[190px] sm:h-[220px] rounded-[20px] bg-[#F4F5F6] p-5 flex flex-col items-center justify-center overflow-hidden border border-black/[0.04]">
               <div className="w-full max-w-[230px] rounded-xl bg-white border border-black/6 shadow-sm p-3.5">
                 <div className="flex items-center justify-between text-[11px] font-semibold text-[#0A0A0A]">
                   <span>Lamb Machboos</span>
@@ -391,8 +385,8 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
           </div>
 
           {/* Card 9: Tableside Pay & BenefitPay */}
-          <div className="flex flex-col min-w-[285px] sm:min-w-[320px] md:min-w-0 snap-start shrink-0">
-            <div className="relative h-[220px] rounded-[20px] bg-gradient-to-br from-[#A7F3D0] to-[#6EE7B7] p-6 flex flex-col items-center justify-center overflow-hidden">
+          <div className="flex flex-col w-[82vw] max-w-[300px] md:w-auto md:max-w-none snap-start shrink-0 min-w-0">
+            <div className="relative h-[190px] sm:h-[220px] rounded-[20px] bg-gradient-to-br from-[#A7F3D0] to-[#6EE7B7] p-6 flex flex-col items-center justify-center overflow-hidden">
               <div className="w-full max-w-[215px] rounded-xl bg-white/95 shadow-sm p-3.5 text-center">
                 <div className="font-display text-[16px] font-bold text-[#0A0A0A]">
                   BenefitPay &amp; Apple Pay
@@ -441,7 +435,7 @@ export function BentoFeaturesSection({ onBrowseAll }: { onBrowseAll: () => void 
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

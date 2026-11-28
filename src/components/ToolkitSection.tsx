@@ -130,37 +130,31 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
   };
 
   return (
-    <section id="how-it-works" className="py-24 px-4 sm:px-6 bg-white">
+    <section id="how-it-works" className="py-12 sm:py-24 px-4 sm:px-6 bg-white overflow-x-clip">
       <div className="max-w-[1040px] mx-auto">
         {/* Centered Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-[620px] mx-auto mb-16"
+          className="text-center max-w-[620px] mx-auto mb-10 sm:mb-16"
         >
-          <h2 className="font-display text-[36px] sm:text-[46px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0A0A0A] text-balance">
+          <h2 className="font-display text-[28px] sm:text-[46px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0A0A0A] text-balance">
             The ultimate toolkit for restaurants.
           </h2>
-          <p className="mt-4 text-[15px] sm:text-[16px] text-neutral-600 leading-relaxed">
+          <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[16px] text-neutral-600 leading-relaxed">
             DineMenu gives you everything you need to launch interactive QR, tablet, and online menus—from tableside ordering to Foodics sync and upsells, all in one place.
           </p>
-          <div className="mt-7 flex justify-center">
+          <div className="mt-5 sm:mt-7 flex justify-center">
             <ActionPillButton label="How it works" variant="black" onClick={onOpenFeatures} />
           </div>
         </motion.div>
 
         {/* 2-Column Split: Vertical Feature Tabs + Right Animated Presentation */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
           {/* Left Tabs */}
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 space-y-6"
-          >
+          <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-6">
             {TABS.map((tab) => {
               const isActive = tab.id === activeTabId;
               return (
@@ -181,7 +175,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                     <span className={isActive ? 'text-[#01A369]' : 'text-neutral-500 group-hover:text-[#01A369]'}>
                       {tab.icon}
                     </span>
-                    <span className="font-display text-[20px] sm:text-[22px] font-bold tracking-tight text-[#0A0A0A]">
+                    <span className="font-display text-[17px] sm:text-[22px] font-bold tracking-tight text-[#0A0A0A]">
                       {tab.title}
                     </span>
                   </button>
@@ -203,26 +197,20 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                 </div>
               );
             })}
-          </motion.div>
+          </div>
 
           {/* Right Animated Presentation Showcase */}
-          <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7"
-          >
-            <div className="relative rounded-[28px] bg-gradient-to-br from-[#D1FAE5] via-[#B4F4D7] to-[#8EEAC0] p-4 sm:p-7 min-h-[380px] sm:min-h-[410px] flex overflow-x-auto snap-x snap-mandatory no-scrollbar sm:grid sm:grid-cols-12 gap-4 items-center sm:overflow-hidden">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="relative rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#D1FAE5] via-[#B4F4D7] to-[#8EEAC0] p-3.5 sm:p-7 min-h-0 sm:min-h-[410px] flex flex-col sm:grid sm:grid-cols-12 gap-4 items-stretch sm:items-center overflow-hidden">
               {/* Left Animated Bahrain Restaurant Live Card */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
-                  initial={{ opacity: 0, y: 14, scale: 0.98 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-[275px] sm:min-w-0 snap-start shrink-0 sm:col-span-6 rounded-2xl bg-white border border-black/8 shadow-[0_18px_40px_rgba(0,0,0,0.12)] overflow-hidden"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="w-full sm:col-span-6 rounded-2xl bg-white border border-black/8 shadow-[0_18px_40px_rgba(0,0,0,0.12)] overflow-hidden"
                 >
                   {/* Real Restaurant Logo & DineMenu Logo Header */}
                   <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-neutral-100 bg-[#FAFCFB]">
@@ -246,7 +234,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                   </div>
 
                   {/* Real Food / Table Photo with Animated Overlay */}
-                  <div className="relative h-[168px] overflow-hidden bg-[#0F172A]">
+                  <div className="relative h-[160px] sm:h-[168px] w-full overflow-hidden bg-[#0F172A]">
                     <motion.img
                       src={activeTab.image}
                       alt={`${activeTab.dishTitle} at ${activeTab.venueName}`}
@@ -324,7 +312,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-[275px] sm:min-w-0 snap-start shrink-0 sm:col-span-6 rounded-2xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-black/5 overflow-hidden"
+                  className="w-full sm:col-span-6 rounded-2xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-black/5 overflow-hidden"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-100 bg-[#FAFAFA]">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-700">
@@ -389,7 +377,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                 </motion.div>
               </AnimatePresence>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
