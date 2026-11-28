@@ -11,7 +11,7 @@ export function HappenBoardOption({
   onSwitchDesign,
 }: {
   onOpenModal: (modal: ModalKind) => void;
-  onSwitchDesign: (opt: 'option1' | 'option2') => void;
+  onSwitchDesign: (opt: 'option1' | 'option2' | 'option3') => void;
 }) {
   const [tourOpen, setTourOpen] = useState(false);
 

@@ -14,10 +14,11 @@ import { BentoFeaturesSection } from './components/BentoFeaturesSection';
 import { VideoTestimonialsSection } from './components/VideoTestimonialsSection';
 import { ShowcaseAndProof } from './components/ShowcaseAndProof';
 import { HappenBoardOption } from './components/HappenBoardOption';
+import { TabellaOption } from './components/TabellaOption';
 import { Modals, ModalKind } from './components/Modals';
 
 export default function App() {
-  const [designOption, setDesignOption] = useState<'option1' | 'option2'>('option2');
+  const [designOption, setDesignOption] = useState<'option1' | 'option2' | 'option3'>('option3');
   const [activeModal, setActiveModal] = useState<ModalKind>(null);
   const [promoApplied, setPromoApplied] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,7 +43,14 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    {designOption === 'option2' ? (
+    {designOption === 'option3' ? (
+      <TabellaOption
+        onSwitchDesign={(opt) => {
+          setDesignOption(opt);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    ) : designOption === 'option2' ? (
       <>
         <HappenBoardOption
           onOpenModal={(m) => setActiveModal(m)}
@@ -80,6 +88,16 @@ export default function App() {
               className="px-2 py-0.5 rounded text-[10px] font-medium text-white/75 hover:text-white cursor-pointer transition-colors"
             >
               Option 2
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setDesignOption('option3');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="px-2 py-0.5 rounded text-[10px] font-medium text-white/75 hover:text-white cursor-pointer transition-colors"
+            >
+              Option 3
             </button>
           </div>
           <button

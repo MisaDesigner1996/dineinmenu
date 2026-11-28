@@ -16,7 +16,7 @@ import { ModalKind } from '../Modals';
 interface HappenBoardHeroProps {
   onOpenModal: (modal: ModalKind) => void;
   onOpenTour: () => void;
-  onSwitchDesign: (opt: 'option1' | 'option2') => void;
+  onSwitchDesign: (opt: 'option1' | 'option2' | 'option3') => void;
 }
 
 type StudioTab =
@@ -342,6 +342,13 @@ export function HappenBoardHero({
                 className="px-2 py-0.5 rounded-[2px] bg-[#01A369] text-white text-[10px] font-bold cursor-pointer"
               >
                 Option 2
+              </button>
+              <button
+                type="button"
+                onClick={() => onSwitchDesign('option3')}
+                className="px-2 py-0.5 rounded-[2px] text-[10px] font-medium text-white/75 hover:text-white cursor-pointer transition-colors"
+              >
+                Option 3
               </button>
             </div>
           </div>
