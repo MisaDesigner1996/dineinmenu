@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --color-brand: #01A369;
+  --color-brand-dark: #017A4F;
+  --color-brand-mint: #A7F3D0;
+  --color-brand-soft: #D1FAE5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0A0A0A;
+    background-color: #FFFFFF;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.hero-mint-gradient {
+  background: radial-gradient(120% 90% at 50% 0%, #D9FCEB 0%, #9CF0C8 52%, #6FE6AF 100%);
+}
+
+.cta-mint-gradient {
+  background: radial-gradient(110% 100% at 50% 15%, #D9FCEB 0%, #99EFC6 55%, #6EE7B0 100%);
+}
+
+.mint-text-gradient {
+  background: linear-gradient(180deg, #6CE3AC 0%, #01A369 52%, #9EEEC9 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 18s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+.font-serif-editorial {
+  font-family: "Source Serif 4", Georgia, serif;
+}
+
+.hb-scalloped-edge-top {
+  background-image: radial-gradient(circle at 28px 0px, #F3FBF7 20px, #FFFFFF 20.5px);
+  background-size: 56px 28px;
+  background-repeat: repeat-x;
+}
+
+.hb-scalloped-edge-bottom {
+  background-image: radial-gradient(circle at 28px 28px, #F3FBF7 20px, #FFFFFF 20.5px);
+  background-size: 56px 28px;
+  background-repeat: repeat-x;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
