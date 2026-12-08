@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useInView } from 'motion/react';
+import { useInView } from 'motion/react';
 import { Trash2, RotateCw, QrCode, Plus } from 'lucide-react';
 import { HandDrawnOval } from './TabellaShapes';
 
@@ -9,18 +9,18 @@ interface FloorItem {
   id: string;
   kind: TableKind;
   label: string;
-  x: number; // % of canvas width
-  y: number; // % of canvas height
+  x: number;
+  y: number;
   rotation: number;
 }
 
 const CATALOG_SHAPES: { kind: TableKind; name: string; defaultLabel: string }[] = [
-  { kind: 'round-2', name: '2-Seat Round', defaultLabel: 'T-02' },
-  { kind: 'square-4', name: '4-Seat Square', defaultLabel: 'T-04' },
-  { kind: 'booth-6', name: '6-Seat Dining', defaultLabel: 'T-06' },
-  { kind: 'majlis-8', name: 'Majlis Lounge', defaultLabel: 'Majlis' },
-  { kind: 'terrace-4', name: 'Terrace Patio', defaultLabel: 'Terrace' },
-  { kind: 'bar-3', name: 'Espresso Bar', defaultLabel: 'Bar' },
+  { kind: 'round-2', name: 'Table (2)', defaultLabel: 'Table' },
+  { kind: 'square-4', name: 'Table (4)', defaultLabel: 'Table' },
+  { kind: 'booth-6', name: 'Table (6)', defaultLabel: 'Table' },
+  { kind: 'majlis-8', name: 'Bistro Table', defaultLabel: 'Bistro' },
+  { kind: 'terrace-4', name: 'Menu Stand', defaultLabel: 'Menu' },
+  { kind: 'bar-3', name: 'Window', defaultLabel: 'Window' },
 ];
 
 function ArchitecturalTableSvg({ kind }: { kind: TableKind }) {
@@ -101,9 +101,9 @@ export function TabellaConstructor() {
   const inView = useInView(titleRef, { once: true, amount: 0.3 });
 
   const [tables, setTables] = useState<FloorItem[]>([
-    { id: 't1', kind: 'square-4', label: 'T-01', x: 18, y: 58, rotation: 0 },
-    { id: 't2', kind: 'majlis-8', label: 'Majlis 1', x: 46, y: 62, rotation: 0 },
-    { id: 't3', kind: 'terrace-4', label: 'Terrace 2', x: 30, y: 26, rotation: 0 },
+    { id: 't1', kind: 'square-4', label: 'Table 1', x: 18, y: 58, rotation: 0 },
+    { id: 't2', kind: 'majlis-8', label: 'Bistro', x: 46, y: 62, rotation: 0 },
+    { id: 't3', kind: 'bar-3', label: 'Window 1', x: 30, y: 26, rotation: 0 },
   ]);
   const [selectedId, setSelectedId] = useState<string | null>('t2');
 
@@ -196,10 +196,10 @@ export function TabellaConstructor() {
             aria-hidden="true"
           />
 
-          {/* Centered Title Stack matching Tabella Constructor */}
+          {/* Centered Title Stack */}
           <div
             ref={titleRef}
-            className="relative z-10 max-w-[38rem] mx-auto text-center pt-4 sm:pt-8 pointer-events-none"
+            className="relative z-10 max-w-[40rem] mx-auto text-center pt-4 sm:pt-8 pointer-events-none"
           >
             <div className="relative inline-block">
               <HandDrawnOval
@@ -209,20 +209,19 @@ export function TabellaConstructor() {
                 className="absolute -left-5 -bottom-2 w-[7.3rem] h-[3.05rem]"
               />
               <span className="relative z-10 font-tb text-base font-medium text-[#1A2420]">
-                Constructor
+                QR menus
               </span>
             </div>
-            <h2 className="tb-title-h2 capitalize text-[#1A2420] mt-4 text-balance">
-              Create your own restaurant QR floor plan
+            <h2 className="tb-title-h2 text-[#1A2420] mt-4 text-balance">
+              Put your menu on every table
             </h2>
             <p className="mt-2 font-caveat text-xl text-[#017A4F]">
-              Drag tables anywhere, rename zones, or click to add from library
+              Print-ready QR codes for tables, menus and windows — scanning opens your live menu instantly
             </p>
           </div>
 
           {/* Live Draggable Floor Plan Elements + Right Table Library */}
           <div className="relative z-20 flex-1 flex flex-col lg:flex-row items-stretch justify-between gap-6 mt-6">
-            {/* Interactive Canvas Space */}
             <div className="relative flex-1 min-h-[320px] sm:min-h-[360px]">
               {tables.map((item) => {
                 const isSelected = selectedId === item.id;
@@ -248,7 +247,6 @@ export function TabellaConstructor() {
                   >
                     <ArchitecturalTableSvg kind={item.kind} />
 
-                    {/* Editable Table Label in Center */}
                     <input
                       type="text"
                       value={item.label}
@@ -258,13 +256,11 @@ export function TabellaConstructor() {
                       className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[72px] bg-[#ECF4F0]/90 rounded px-1.5 py-0.5 text-center text-[11px] font-semibold text-[#1A2420] border border-[#1A2420]/10 focus:outline-none focus:border-[#01A369]"
                     />
 
-                    {/* Live QR Badge */}
                     <span className="absolute -top-2.5 right-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#101A16] text-[#6FE6AF] text-[9px] font-semibold shadow-xs pointer-events-none">
                       <QrCode className="w-2.5 h-2.5" />
                       <span>QR</span>
                     </span>
 
-                    {/* Selected Controls (Rotate + Delete) */}
                     {isSelected && (
                       <>
                         <button
@@ -300,7 +296,7 @@ export function TabellaConstructor() {
               })}
             </div>
 
-            {/* Right Table Library Panel matching Tabella _catalog-wrap */}
+            {/* Right Table Library Panel */}
             <div
               onClick={(e) => e.stopPropagation()}
               className="lg:w-[17rem] shrink-0 self-end w-full rounded-[0.75rem] bg-[#F8FCFA] p-4 sm:p-5 shadow-[0_12px_36px_rgba(16,26,22,0.06)] border border-[#1A2420]/8"

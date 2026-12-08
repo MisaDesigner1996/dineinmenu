@@ -7,49 +7,53 @@ import {
   UtensilsCrossed,
   Sparkles,
   Star,
+  ChevronDown,
 } from 'lucide-react';
 import { HandDrawnOval, TabellaShape } from './TabellaShapes';
+
+const FAQS = [
+  {
+    q: 'Do my guests need to download an app?',
+    a: "No. Your menu and ordering open right in the phone's browser from any QR code.",
+  },
+  {
+    q: 'How do QR codes work?',
+    a: 'We give you print-ready QR codes to put on tables, menus and windows. Scanning opens your live menu instantly.',
+  },
+  {
+    q: 'Can I change my menu myself?',
+    a: 'Yes. Edit sections, items, prices and availability from the dashboard and changes go live immediately.',
+  },
+  {
+    q: 'Is there a free plan?',
+    a: 'Yes. Start free and upgrade as your restaurant grows.',
+  },
+];
 
 const TESTIMONIALS = [
   {
     quote:
-      '“Since switching to DineMenu, our Friday night table turnover and server tips in Adliya rose by 28%. Bilingual QR ordering feels completely natural for our guests.”',
-    author: 'Khalid Al-Doseri',
-    role: 'General Manager · Al Bindaira Café',
+      "“Our guests love scanning and ordering from their phones. It's faster for them and for us.”",
+    author: 'Aisha Al-Sayed',
+    role: 'Café owner',
+    initial: 'A',
     shape: 'shape-5' as const,
-    avatar: '/src/assets/images/gulf_client_khalid_1795865592404.jpg',
   },
   {
     quote:
-      '“DineMenu’s Constructor let us map every indoor room and terrace table in minutes. Direct orders jumped 40% while eliminating paper reprinting costs completely.”',
-    author: 'Noora Al-Khalifa',
-    role: 'Founder · Saffron Kitchen, Seef',
+      '“We updated our menu in two minutes and every guest saw it instantly. Pure game changer.”',
+    author: 'Jassim Noor',
+    role: 'Restaurant manager',
+    initial: 'J',
     shape: 'shape-2' as const,
-    avatar: '/src/assets/images/gulf_client_noora_1795865592561.jpg',
   },
   {
     quote:
-      '“Working with DineMenu transformed floor service across our branches. Instant Foodics sync and BenefitPay tableside settlement keep every Majlis tab effortless.”',
-    author: 'Yusuf Al-Mahmood',
-    role: 'Operations Director · Gulf Majlis Group',
+      '“Running promotions is finally easy. Order volume genuinely changed for us.”',
+    author: 'Mariam Khalid',
+    role: 'Bistro owner',
+    initial: 'M',
     shape: 'shape-4' as const,
-    avatar: '/src/assets/images/gulf_client_yusuf_1795865593589.jpg',
-  },
-  {
-    quote:
-      '“Before DineMenu we handed out bulky menus. Now guests scan table QRs, see studio-lit Hammour Machboos photography, and customize orders in seconds.”',
-    author: 'Fatima Al-Ansari',
-    role: 'Managing Partner · Lumee Street Café',
-    shape: 'shape-1' as const,
-    avatar: '/src/assets/images/gulf_client_fatima_1795865593720.jpg',
-  },
-  {
-    quote:
-      '“DineMenu’s streamlined morning briefings and automated Instagram reels keep our kitchen aligned with front-of-house across Block 338.”',
-    author: 'Rashid Al-Mulla',
-    role: 'General Manager · Block 338 Dining',
-    shape: 'shape-3' as const,
-    avatar: '/src/assets/images/gulf_client_rashid_1795865594654.jpg',
   },
 ];
 
@@ -68,7 +72,7 @@ export function TabellaTestimonials() {
     <section id="tb-testimonials" className="py-12 sm:py-16 px-4 sm:px-8">
       <div className="max-w-[1280px] mx-auto">
         <div className="tb-clip-horizontal bg-[#ECF4F0] py-12 sm:py-16 px-6 sm:px-12">
-          {/* Header Row matching Tabella Testimonials */}
+          {/* Header Row */}
           <div className="mb-8 sm:mb-12">
             <div ref={titleRef} className="relative inline-block mb-4">
               <HandDrawnOval
@@ -83,8 +87,8 @@ export function TabellaTestimonials() {
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-              <h3 className="tb-title-h2 capitalize text-[#1A2420] max-w-[32rem]">
-                What our users say about DineMenu
+              <h3 className="tb-title-h2 text-[#1A2420] max-w-[32rem]">
+                Loved by restaurant owners
               </h3>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -126,12 +130,9 @@ export function TabellaTestimonials() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <img
-                    src={item.avatar}
-                    alt={item.author}
-                    referrerPolicy="no-referrer"
-                    className="w-10 h-10 rounded-full object-cover border border-[#01A369]/25"
-                  />
+                  <div className="w-10 h-10 rounded-full bg-[#ECF4F0] text-[#01A369] border border-[#01A369]/25 flex items-center justify-center font-tb text-sm font-bold shrink-0">
+                    {item.initial}
+                  </div>
                   <div>
                     <div className="font-tb text-sm font-semibold text-[#1A2420]">
                       {item.author}
@@ -149,21 +150,21 @@ export function TabellaTestimonials() {
 }
 
 const STARTER_LIST = [
-  'Ideal for boutique cafés & single Bahrain venues',
-  'Unlimited Arabic RTL & English QR menus',
-  'Dietary, Halal & allergen filters with instant stock updates',
+  '1 active menu with unlimited QR scans',
+  'Guest menu site with mobile-first design',
+  'Community support to help you start free',
 ];
 
 const GROWTH_LIST = [
-  'Designed for growing restaurants & Majlis lounges',
-  'Advanced features including interactive Floor Plan Constructor',
-  'BenefitPay, Apple Pay, iPad visual menus & DineMenu IQ',
+  'Up to 5 menus with online ordering & checkout',
+  'Fast, SEO-ready restaurant website & analytics',
+  'Priority email support for growing restaurants',
 ];
 
-const ENTERPRISE_LIST = [
-  'Tailored for multi-branch GCC hospitality groups',
-  'Dedicated Foodics & Oracle Micros enterprise POS sync',
-  'Custom branded domains, CRM segments & priority onboarding',
+const PRO_LIST = [
+  'Unlimited menus, multi-outlet & team roles',
+  'Marketing, promotions & advanced analytics',
+  'Dedicated support for multi-outlet workflows',
 ];
 
 function StarBullet({ dark = false }: { dark?: boolean }) {
@@ -190,11 +191,12 @@ export function TabellaPricing({
   const titleInView = useInView(titleRef, { once: true, amount: 0.3 });
   const popInView = useInView(popRef, { once: true, amount: 0.3 });
   const swirlInView = useInView(swirlRef, { once: true, amount: 0.2 });
+  const [openFaq, setOpenFaq] = useState<number>(0);
 
   return (
     <section id="tb-pricing" className="relative py-16 sm:py-24 px-4 sm:px-8 overflow-x-clip">
       <div className="max-w-[1280px] mx-auto relative">
-        {/* Background Animated Swirl SVG matching Tabella _bg-decor */}
+        {/* Background Animated Swirl SVG */}
         <svg
           ref={swirlRef}
           xmlns="http://www.w3.org/2000/svg"
@@ -226,14 +228,17 @@ export function TabellaPricing({
             <h2 className="relative z-10 font-tb text-base font-medium text-[#1A2420]">Pricing</h2>
           </div>
 
-          <h3 className="tb-title-h1 capitalize text-[#1A2420]">
-            Discover plans to cater to your unique needs
+          <h3 className="tb-title-h1 text-[#1A2420]">
+            Simple pricing that grows with you
           </h3>
+          <p className="font-tb text-base text-[#1A2420]/70">
+            Start free. Upgrade when you need more menus, seats or features.
+          </p>
         </div>
 
-        {/* 3 Ticket-Notched Pricing Cards matching Tabella */}
+        {/* 3 Ticket-Notched Pricing Cards (Exact Plans & BHD Prices from dinemenuapp.com/en/pricing) */}
         <div className="relative z-10 mt-10 sm:mt-14 grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-          {/* Card 1: Starter Plan (Light Mint Stone Notched Vertical Card) */}
+          {/* Card 1: Starter */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -242,8 +247,11 @@ export function TabellaPricing({
             className="tb-clip-vertical bg-[#ECF4F0] text-[#1A2420] p-8 sm:p-11 flex flex-col justify-between min-h-[450px]"
           >
             <div>
-              <h4 className="tb-title-h3 text-[#1A2420]">Starter Plan</h4>
-              <ul className="mt-7 space-y-4">
+              <h4 className="tb-title-h3 text-[#1A2420]">Starter</h4>
+              <p className="mt-2 font-tb text-xs text-[#1A2420]/65">
+                For a single menu getting started with QR.
+              </p>
+              <ul className="mt-6 space-y-4">
                 {STARTER_LIST.map((item) => (
                   <li key={item} className="flex items-start gap-3 font-tb text-[15px] leading-snug">
                     <StarBullet />
@@ -253,24 +261,24 @@ export function TabellaPricing({
               </ul>
             </div>
 
-            <div className="pt-12 border-t border-dashed border-[#1A2420]/15 mt-8">
+            <div className="pt-10 border-t border-dashed border-[#1A2420]/15 mt-8">
               <div className="flex items-baseline gap-2">
-                <span className="font-tb text-[2.65rem] font-medium leading-none tabular-nums">
-                  $19
+                <span className="font-tb text-[2.45rem] font-medium leading-none tabular-nums">
+                  0 BHD
                 </span>
-                <span className="font-tb text-xl font-medium text-[#1A2420]/65">/Month</span>
+                <span className="font-tb text-base font-medium text-[#1A2420]/65">/ Monthly</span>
               </div>
               <button
                 type="button"
                 onClick={() => onOpenModal('waitlist')}
                 className="mt-4 w-full py-3 rounded-full bg-white hover:bg-[#01A369] hover:text-white text-[#1A2420] font-tb text-sm font-semibold transition-colors cursor-pointer"
               >
-                Start Free 14-Day Trial
+                Start free
               </button>
             </div>
           </motion.div>
 
-          {/* Card 2: Growth Plan (Dark Emerald Charcoal Notched Card + Caveat "Most Popular") */}
+          {/* Card 2: Growth */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -279,8 +287,11 @@ export function TabellaPricing({
             className="tb-clip-vertical bg-[#101A16] text-white p-8 sm:p-11 flex flex-col justify-between min-h-[450px] relative"
           >
             <div>
-              <h4 className="tb-title-h3 text-white">Growth Plan</h4>
-              <ul className="mt-7 space-y-4">
+              <h4 className="tb-title-h3 text-white">Growth</h4>
+              <p className="mt-2 font-tb text-xs text-white/65">
+                For growing restaurants that want ordering and insights.
+              </p>
+              <ul className="mt-6 space-y-4">
                 {GROWTH_LIST.map((item) => (
                   <li
                     key={item}
@@ -293,23 +304,22 @@ export function TabellaPricing({
               </ul>
             </div>
 
-            <div ref={popRef} className="pt-12 border-t border-dashed border-white/15 mt-8 relative">
-              {/* Hand-Drawn Caveat "Most Popular" Annotation + Circle SVG */}
+            <div ref={popRef} className="pt-10 border-t border-dashed border-white/15 mt-8 relative">
               <div className="relative inline-block">
                 <span className="font-caveat text-2xl text-[#6FE6AF] absolute -top-9 -right-14 rotate-[12deg] whitespace-nowrap">
-                  Most Popular
+                  Most popular
                 </span>
                 <HandDrawnOval
                   active={popInView}
                   strokeColor="#6FE6AF"
                   delay={0.4}
-                  className="absolute -left-4 -top-2 w-[9.5rem] h-[4.5rem] pointer-events-none"
+                  className="absolute -left-4 -top-2 w-[10.5rem] h-[4.5rem] pointer-events-none"
                 />
                 <div className="relative z-10 flex items-baseline gap-2">
-                  <span className="font-tb text-[2.65rem] font-medium leading-none text-white tabular-nums">
-                    $44
+                  <span className="font-tb text-[2.45rem] font-medium leading-none text-white tabular-nums">
+                    12.9 BHD
                   </span>
-                  <span className="font-tb text-xl font-medium text-white/65">/Month</span>
+                  <span className="font-tb text-base font-medium text-white/65">/ Monthly</span>
                 </div>
               </div>
 
@@ -318,12 +328,12 @@ export function TabellaPricing({
                 onClick={() => onOpenModal('waitlist')}
                 className="mt-5 w-full py-3 rounded-full bg-[#6FE6AF] hover:bg-[#01A369] hover:text-white text-[#101A16] font-tb text-sm font-semibold transition-colors cursor-pointer"
               >
-                Start Growth Trial
+                Choose Growth
               </button>
             </div>
           </motion.div>
 
-          {/* Card 3: Enterprise Plan (Dark Emerald Charcoal Notched Card + Contact Us Modal) */}
+          {/* Card 3: Pro */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -332,9 +342,12 @@ export function TabellaPricing({
             className="tb-clip-vertical bg-[#101A16] text-white p-8 sm:p-11 flex flex-col justify-between min-h-[450px]"
           >
             <div>
-              <h4 className="tb-title-h3 text-white">Enterprise Plan</h4>
-              <ul className="mt-7 space-y-4">
-                {ENTERPRISE_LIST.map((item) => (
+              <h4 className="tb-title-h3 text-white">Pro</h4>
+              <p className="mt-2 font-tb text-xs text-white/65">
+                For multi-outlet restaurants and advanced workflows.
+              </p>
+              <ul className="mt-6 space-y-4">
+                {PRO_LIST.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 font-tb text-[15px] text-white/90 leading-snug"
@@ -346,17 +359,67 @@ export function TabellaPricing({
               </ul>
             </div>
 
-            <div className="pt-12 border-t border-dashed border-white/15 mt-8">
-              <div className="font-tb text-2xl font-medium text-white">Custom Quote</div>
+            <div className="pt-10 border-t border-dashed border-white/15 mt-8">
+              <div className="flex items-baseline gap-2">
+                <span className="font-tb text-[2.45rem] font-medium leading-none text-white tabular-nums">
+                  29.9 BHD
+                </span>
+                <span className="font-tb text-base font-medium text-white/65">/ Monthly</span>
+              </div>
               <button
                 type="button"
                 onClick={() => onOpenModal('enterprise')}
                 className="mt-4 w-full py-3 rounded-full bg-white/10 hover:bg-[#6FE6AF] hover:text-[#101A16] text-white font-tb text-sm font-semibold transition-colors cursor-pointer"
               >
-                Contact Us
+                Choose Pro
               </button>
             </div>
           </motion.div>
+        </div>
+
+        <p className="relative z-10 mt-6 text-center font-tb text-xs text-[#1A2420]/55">
+          All prices exclude VAT. Billed monthly or annually. Need something custom?{' '}
+          <button
+            type="button"
+            onClick={() => onOpenModal('enterprise')}
+            className="underline hover:text-[#01A369] cursor-pointer"
+          >
+            Contact us
+          </button>
+        </p>
+
+        {/* Frequently Asked Questions (Exact 4 Q&As from dinemenuapp.com/en) */}
+        <div className="relative z-10 mt-16 sm:mt-20 max-w-[46rem] mx-auto">
+          <h3 className="tb-title-h2 text-[#1A2420] text-center mb-8 sm:mb-10">
+            Frequently asked questions
+          </h3>
+          <div className="divide-y divide-[#1A2420]/10 border-t border-b border-[#1A2420]/10">
+            {FAQS.map((item, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={item.q} className="py-4 sm:py-5">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    aria-expanded={isOpen}
+                    className="w-full flex items-center justify-between gap-4 text-left font-tb text-base sm:text-lg font-medium text-[#1A2420] hover:text-[#01A369] transition-colors cursor-pointer"
+                  >
+                    <span>{item.q}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 text-[#1A2420]/60 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-[#01A369]' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="mt-2.5 pr-6 font-tb text-sm sm:text-[15px] text-[#1A2420]/70 leading-relaxed">
+                      {item.a}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -366,7 +429,7 @@ export function TabellaPricing({
 export function TabellaCtaAndFooter({
   onOpenModal,
 }: {
-  onOpenModal: (mode: 'waitlist' | 'enterprise') => void;
+  onOpenModal: (mode: 'waitlist' | 'enterprise' | 'login') => void;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const inView = useInView(wrapRef, { once: true, amount: 0.25 });
@@ -388,7 +451,7 @@ export function TabellaCtaAndFooter({
 
   return (
     <>
-      {/* Cursor-Parallax CTA Section matching Tabella _section_1rif4 */}
+      {/* Cursor-Parallax CTA Section */}
       <section
         onMouseMove={(e) => setMouse({ x: e.clientX, y: e.clientY })}
         className="relative py-20 sm:py-32 px-4 sm:px-8 overflow-hidden"
@@ -397,7 +460,7 @@ export function TabellaCtaAndFooter({
           ref={wrapRef}
           className="max-w-[1280px] mx-auto relative py-16 sm:py-28 flex flex-col items-center text-center"
         >
-          {/* 4 Flying Parallax UI Cards at the 4 Corners (Replaces cta-1..4.webp) */}
+          {/* 4 Flying Parallax UI Cards with 100% DineInMenuApp Content */}
           <motion.div
             initial={{ opacity: 0, x: -240, y: -120 }}
             animate={inView ? { opacity: 1, x: parallax.x, y: parallax.y } : {}}
@@ -405,30 +468,35 @@ export function TabellaCtaAndFooter({
             className="hidden md:flex flex-col gap-1.5 w-[15.5rem] rounded-2xl bg-white p-3.5 shadow-[0_24px_45px_rgba(16,26,22,0.09)] border border-[#1A2420]/8 absolute left-2 top-0 text-left z-10"
           >
             <div className="flex items-center justify-between text-[11px] font-semibold text-[#01A369]">
-              <span>Adliya · Table 04</span>
+              <span>Bistro</span>
               <span>QR Live</span>
             </div>
             <div className="font-tb text-sm font-semibold text-[#1A2420]">
-              Hammour Machboos × 2
+              Grilled Chicken
             </div>
-            <div className="text-xs text-[#1A2420]/60 tabular-nums">BHD 19.000 · Sent to KDS</div>
+            <div className="text-xs text-[#1A2420]/60 tabular-nums">
+              BHD 8.9 · Pasta BHD 6.5
+            </div>
           </motion.div>
 
           <motion.div
             initial={{ opacity: 0, x: 240, y: -120 }}
             animate={inView ? { opacity: 1, x: parallax.x, y: parallax.y } : {}}
             transition={{ duration: 0.5 }}
-            className="hidden md:block w-[16.5rem] rounded-2xl overflow-hidden shadow-[0_24px_45px_rgba(16,26,22,0.12)] border border-white absolute right-2 top-2 z-10"
+            className="hidden md:block w-[16.5rem] rounded-2xl overflow-hidden shadow-[0_24px_45px_rgba(16,26,22,0.12)] border border-[#1A2420]/8 bg-white absolute right-2 top-2 z-10"
           >
-            <img
-              src="/src/assets/images/bahrain_dish_machboos_1795865919038.jpg"
-              alt="Signature Bahrain dish card"
-              referrerPolicy="no-referrer"
-              className="w-full h-28 object-cover"
-            />
-            <div className="bg-white px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-[#1A2420]">
-              <span>DineMenu Media Studio</span>
-              <span className="text-[#01A369]">+29% Taps</span>
+            <div className="bg-[#101A16] text-white px-4 py-3 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded-md bg-[#6FE6AF] text-[#101A16] font-tb text-xs font-bold flex items-center justify-center">
+                  B
+                </span>
+                <span className="font-tb text-xs font-semibold">Bistro</span>
+              </div>
+              <span className="font-tb text-xs text-[#6FE6AF] tabular-nums">Pasta · BHD 6.5</span>
+            </div>
+            <div className="bg-white px-4 py-2.5 flex items-center justify-between text-xs font-semibold text-[#1A2420]">
+              <span>Fresh Salad</span>
+              <span className="text-[#01A369] tabular-nums">BHD 4.2</span>
             </div>
           </motion.div>
 
@@ -438,11 +506,11 @@ export function TabellaCtaAndFooter({
             transition={{ duration: 0.5 }}
             className="hidden md:block w-[14rem] rounded-2xl bg-[#101A16] text-white p-4 shadow-[0_24px_45px_rgba(16,26,22,0.15)] absolute left-14 bottom-4 text-left z-10"
           >
-            <div className="font-caveat text-xl text-[#6FE6AF]">Zero Commission</div>
+            <div className="font-caveat text-xl text-[#6FE6AF]">Browser ready</div>
             <div className="font-tb text-lg font-semibold mt-0.5 tabular-nums">
-              BenefitPay Synced ✓
+              0 apps needed
             </div>
-            <div className="text-[11px] text-white/60 mt-1">10% / 15% / 20% Server Tips</div>
+            <div className="text-[11px] text-white/60 mt-1">Opens right from any QR code</div>
           </motion.div>
 
           <motion.div
@@ -452,11 +520,11 @@ export function TabellaCtaAndFooter({
             className="hidden md:block w-[14.5rem] rounded-2xl bg-[#6FE6AF] text-[#101A16] p-4 shadow-[0_24px_45px_rgba(16,26,22,0.1)] absolute right-14 bottom-0 text-left z-10"
           >
             <div className="text-[11px] font-bold uppercase tracking-wide text-[#017A4F]">
-              Morning Briefing
+              First live menu
             </div>
-            <div className="font-tb text-2xl font-bold mt-0.5 tabular-nums">+26.5% Rev</div>
+            <div className="font-tb text-2xl font-bold mt-0.5 tabular-nums">3 minutes</div>
             <div className="text-xs font-medium text-[#101A16]/75 mt-0.5">
-              Across Manama &amp; Seef
+              24/7 menu always updated
             </div>
           </motion.div>
 
@@ -492,12 +560,12 @@ export function TabellaCtaAndFooter({
               ))}
             </div>
 
-            <h2 className="tb-title-h1 capitalize text-[#1A2420] text-balance">
-              Transform your restaurant menu experience today
+            <h2 className="tb-title-h1 text-[#1A2420] text-balance">
+              Ready to put your menu on every table?
             </h2>
 
             <p className="mt-4 mb-7 font-tb text-base sm:text-lg text-[#1A2420]/70 max-w-[27rem] leading-relaxed">
-              Launch bilingual QR menus, iPad visuals &amp; BenefitPay tableside ordering with a free 14-day trial.
+              Create your free account and publish your first digital menu today.
             </p>
 
             <button
@@ -505,41 +573,118 @@ export function TabellaCtaAndFooter({
               onClick={() => onOpenModal('waitlist')}
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#6FE6AF] hover:bg-[#01A369] text-[#101A16] hover:text-white font-tb text-sm font-semibold transition-colors cursor-pointer"
             >
-              <span>Get Started</span>
+              <span>Get started — it&apos;s free</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* Dark Rounded-Top Tabella Footer */}
+      {/* Dark Rounded-Top Footer */}
       <footer className="bg-[#101A16] text-white rounded-t-[1.5rem] sm:rounded-t-[2rem] pt-12 sm:pt-16 pb-8 px-4 sm:px-8">
         <div className="max-w-[1280px] mx-auto">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8">
-            <div className="inline-flex items-center gap-2.5">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-10 pb-10">
+            <div className="space-y-2.5 max-w-[20rem]">
               <span className="font-tb text-xl tracking-[-0.02em] text-[#6FE6AF]">
-                DINE<strong className="font-bold text-white">MENU</strong>
+                DineIn<strong className="font-bold text-white">Menu</strong>
               </span>
+              <p className="font-tb text-xs text-white/60 leading-relaxed">
+                QR menus, digital ordering and restaurant websites that help you grow revenue — all in one platform.
+              </p>
             </div>
 
             <div className="h-[2px] md:hidden w-full bg-[#2B3D35]" />
 
-            <nav className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-8 gap-y-3">
-              {['benefits', 'constructor', 'features', 'testimonials', 'pricing'].map((link) => (
-                <a
-                  key={link}
-                  href={`#tb-${link}`}
-                  className="font-tb text-sm font-medium capitalize text-white/75 hover:text-[#6FE6AF] transition-colors"
-                >
-                  {link}
-                </a>
-              ))}
-            </nav>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-8 text-sm">
+              <div className="space-y-3">
+                <div className="font-tb text-xs font-semibold uppercase tracking-wider text-white/45">
+                  Product
+                </div>
+                <nav className="flex flex-col gap-2.5">
+                  <a
+                    href="#tb-features"
+                    className="font-tb text-sm font-medium text-white/80 hover:text-[#6FE6AF] transition-colors"
+                  >
+                    Features
+                  </a>
+                  <a
+                    href="#tb-pricing"
+                    className="font-tb text-sm font-medium text-white/80 hover:text-[#6FE6AF] transition-colors"
+                  >
+                    Pricing
+                  </a>
+                  <a
+                    href="#tb-benefits"
+                    className="font-tb text-sm font-medium text-white/80 hover:text-[#6FE6AF] transition-colors"
+                  >
+                    How it works
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('enterprise')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Contact
+                  </button>
+                </nav>
+              </div>
+
+              <div className="space-y-3">
+                <div className="font-tb text-xs font-semibold uppercase tracking-wider text-white/45">
+                  Company
+                </div>
+                <nav className="flex flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('enterprise')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Contact
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('waitlist')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Create account
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('login')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Dashboard
+                  </button>
+                </nav>
+              </div>
+
+              <div className="space-y-3 col-span-2 sm:col-span-1">
+                <div className="font-tb text-xs font-semibold uppercase tracking-wider text-white/45">
+                  Legal
+                </div>
+                <nav className="flex flex-col gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('enterprise')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Privacy policy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenModal('enterprise')}
+                    className="font-tb text-sm font-medium text-left text-white/80 hover:text-[#6FE6AF] transition-colors cursor-pointer"
+                  >
+                    Terms of service
+                  </button>
+                </nav>
+              </div>
+            </div>
           </div>
 
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50 font-medium">
-            <span>© 2026 DineMenu. All rights reserved.</span>
-            <span>Bahrain &amp; GCC Digital Hospitality Platform</span>
+            <span>© 2026 DineInMenu. All rights reserved.</span>
+            <span>Built for restaurants that want to grow.</span>
           </div>
         </div>
       </footer>

@@ -134,14 +134,16 @@ export function TabellaSplitModal({
   mode,
   onClose,
 }: {
-  mode: 'waitlist' | 'enterprise' | null;
+  mode: 'waitlist' | 'enterprise' | 'login' | null;
   onClose: () => void;
 }) {
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [note, setNote] = useState('');
   const [emailError, setEmailError] = useState(false);
   const [companyError, setCompanyError] = useState(false);
+  const [passwordError, setPasswordError] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -149,6 +151,7 @@ export function TabellaSplitModal({
       setSubmitted(false);
       setEmailError(false);
       setCompanyError(false);
+      setPasswordError(false);
     }
   }, [mode]);
 
@@ -157,10 +160,12 @@ export function TabellaSplitModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const okEmail = isValidEmail(email);
-    const okCompany = mode === 'waitlist' || company.trim().length > 0;
+    const okCompany = mode !== 'enterprise' || company.trim().length > 0;
+    const okPassword = mode !== 'login' || password.trim().length >= 6;
     setEmailError(!okEmail);
     setCompanyError(!okCompany);
-    if (okEmail && okCompany) {
+    setPasswordError(!okPassword);
+    if (okEmail && okCompany && okPassword) {
       setSubmitted(true);
     }
   };
@@ -176,7 +181,7 @@ export function TabellaSplitModal({
           className="fixed inset-0 z-50 bg-[#101A16]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-label={mode === 'enterprise' ? 'Enterprise Contact' : 'Get Started with DineMenu'}
+          aria-label={mode === 'enterprise' ? 'Contact DineInMenu' : 'Create your free DineInMenu account'}
         >
           <div className="w-full max-w-[980px] grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
             {/* Left Split Panel slides in from -100% */}
@@ -185,27 +190,60 @@ export function TabellaSplitModal({
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '-100%', opacity: 0 }}
               transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="hidden md:block rounded-[1.5rem] overflow-hidden bg-[#101A16] relative min-h-[460px]"
+              className="hidden md:flex rounded-[1.5rem] overflow-hidden bg-[#101A16] relative min-h-[460px] p-7 flex-col justify-between text-white"
             >
-              <img
-                src={
-                  mode === 'enterprise'
-                    ? '/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg'
-                    : '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg'
-                }
-                alt="Bahrain restaurant digital dining experience"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover opacity-90"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101A16]/90 via-[#101A16]/20 to-transparent p-7 flex flex-col justify-end text-white">
-                <span className="font-caveat text-2xl text-[#6FE6AF]">
-                  Built for Bahrain &amp; GCC Hospitality
-                </span>
-                <p className="font-tb text-xl font-medium mt-1 leading-snug">
-                  {mode === 'enterprise'
-                    ? 'Multi-branch Foodics & Oracle Micros syncing with custom QR floor plans.'
-                    : 'Launch interactive Arabic RTL & English QR menus in under 15 minutes.'}
-                </p>
+              <div className="rounded-2xl bg-white text-[#1A2420] p-5 shadow-lg space-y-3">
+                <div className="flex items-center gap-3 border-b border-[#1A2420]/10 pb-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#01A369]/12 text-[#01A369] font-tb text-sm font-bold flex items-center justify-center">
+                    B
+                  </div>
+                  <div>
+                    <div className="font-tb text-sm font-bold text-[#1A2420]">Bistro</div>
+                    <div className="text-[11px] text-[#1A2420]/60">A menu your guests will love</div>
+                  </div>
+                </div>
+                <div className="divide-y divide-[#1A2420]/8 text-xs">
+                  <div className="flex items-center justify-between py-2">
+                    <span className="font-medium">Pasta</span>
+                    <span className="font-semibold text-[#01A369] tabular-nums">BHD 6.5</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2">
+                    <span className="font-medium">Grilled Chicken</span>
+                    <span className="font-semibold text-[#01A369] tabular-nums">BHD 8.9</span>
+                  </div>
+                  <div className="flex items-center justify-between py-2">
+                    <span className="font-medium">Fresh Salad</span>
+                    <span className="font-semibold text-[#01A369] tabular-nums">BHD 4.2</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="rounded-xl bg-[#1C2B25] p-2.5">
+                    <div className="font-tb text-sm font-bold text-[#6FE6AF] tabular-nums">3 min</div>
+                    <div className="text-[10px] text-white/65">first live menu</div>
+                  </div>
+                  <div className="rounded-xl bg-[#1C2B25] p-2.5">
+                    <div className="font-tb text-sm font-bold text-[#6FE6AF] tabular-nums">0</div>
+                    <div className="text-[10px] text-white/65">app download</div>
+                  </div>
+                  <div className="rounded-xl bg-[#1C2B25] p-2.5">
+                    <div className="font-tb text-sm font-bold text-[#6FE6AF] tabular-nums">24/7</div>
+                    <div className="text-[10px] text-white/65">always updated</div>
+                  </div>
+                </div>
+
+                <div>
+                  <span className="font-caveat text-2xl text-[#6FE6AF]">
+                    Built for restaurants that want to grow
+                  </span>
+                  <p className="font-tb text-base font-medium mt-1 leading-snug text-white/90">
+                    {mode === 'enterprise'
+                      ? 'QR menus, digital ordering and restaurant websites that help you grow revenue — all in one platform.'
+                      : 'Create your free account and publish your first digital menu today.'}
+                  </p>
+                </div>
               </div>
             </motion.div>
 
@@ -236,12 +274,18 @@ export function TabellaSplitModal({
                     <Check className="w-5 h-5" />
                   </div>
                   <h3 className="tb-title-h4 capitalize text-[#1A2420]">
-                    {mode === 'enterprise' ? 'Thank you for reaching out!' : "You're on the list!"}
+                    {mode === 'enterprise'
+                      ? 'Thank you for reaching out!'
+                      : mode === 'login'
+                      ? 'Welcome back!'
+                      : 'Your menu is minutes away!'}
                   </h3>
                   <p className="text-[15px] text-[#1A2420]/70 leading-relaxed">
                     {mode === 'enterprise'
-                      ? `Our Bahrain hospitality team has received your enterprise request for ${company} and will follow up at ${email} within 1 business day.`
-                      : `We sent your 14-day DineMenu free trial workspace & printable Bahrain table QR starter kit to ${email}.`}
+                      ? `Our team received your request for ${company} and will follow up at ${email}.`
+                      : mode === 'login'
+                      ? `Signed in as ${email}. Your DineInMenu dashboard link is ready.`
+                      : `We sent your free DineInMenu workspace setup and print-ready QR codes to ${email}.`}
                   </p>
                   <button
                     type="button"
@@ -255,19 +299,25 @@ export function TabellaSplitModal({
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-2 pr-8">
                     <h3 className="tb-title-h4 capitalize text-[#1A2420]">
-                      {mode === 'enterprise' ? 'Contact us' : 'Get started for free'}
+                      {mode === 'enterprise'
+                        ? 'Contact us'
+                        : mode === 'login'
+                        ? 'Log in to Dashboard'
+                        : "Get started — it's free"}
                     </h3>
                     <p className="text-[15px] text-[#1A2420]/70 leading-relaxed">
                       {mode === 'enterprise'
-                        ? 'Request a customized quote for multi-branch dining rooms across Manama, Seef & the GCC.'
-                        : 'Start your 14-day DineMenu free trial—QR dine-in menus, tablet menus & BenefitPay sync with zero printing costs.'}
+                        ? 'Need something custom for multi-outlet restaurants and advanced workflows? Send us a message.'
+                        : mode === 'login'
+                        ? 'Access your restaurant dashboard to manage menus, QR codes, ordering and analytics.'
+                        : 'Create your free account and publish your first digital menu today. Start free, upgrade as you grow.'}
                     </p>
                   </div>
 
                   {mode === 'enterprise' && (
                     <label className="block space-y-1.5">
                       <span className="block text-sm font-medium text-[#1A2420]">
-                        Restaurant / Hospitality Group
+                        Restaurant Name
                       </span>
                       <input
                         type="text"
@@ -276,7 +326,7 @@ export function TabellaSplitModal({
                           setCompany(e.target.value);
                           if (companyError && e.target.value.trim()) setCompanyError(false);
                         }}
-                        placeholder="e.g. Villa Mamas / Adliya Dining Group"
+                        placeholder="Enter restaurant or bistro name"
                         className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
                           companyError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
                         }`}
@@ -296,7 +346,7 @@ export function TabellaSplitModal({
                         setEmail(e.target.value);
                         if (emailError && isValidEmail(e.target.value)) setEmailError(false);
                       }}
-                      placeholder="owner@restaurant.bh"
+                      placeholder="owner@dinemenuapp.com"
                       className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
                         emailError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
                       }`}
@@ -306,16 +356,37 @@ export function TabellaSplitModal({
                     )}
                   </label>
 
+                  {mode === 'login' && (
+                    <label className="block space-y-1.5">
+                      <span className="block text-sm font-medium text-[#1A2420]">Password</span>
+                      <input
+                        type="password"
+                        value={password}
+                        onChange={(e) => {
+                          setPassword(e.target.value);
+                          if (passwordError && e.target.value.trim().length >= 6) setPasswordError(false);
+                        }}
+                        placeholder="Enter your password"
+                        className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
+                          passwordError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
+                        }`}
+                      />
+                      {passwordError && (
+                        <span className="text-xs text-[#c05a5a]">Password must be at least 6 characters</span>
+                      )}
+                    </label>
+                  )}
+
                   {mode === 'enterprise' && (
                     <label className="block space-y-1.5">
                       <span className="block text-sm font-medium text-[#1A2420]">
-                        Do you have a question? (optional)
+                        How can we help? (optional)
                       </span>
                       <textarea
                         rows={3}
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        placeholder="Number of tables, Foodics/Micros setup, or custom floor plans..."
+                        placeholder="Multi-outlet menus, custom domain, online ordering..."
                         className="w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border border-transparent focus:border-[#01A369] text-sm text-[#1A2420] focus:outline-none resize-none"
                       />
                     </label>
@@ -325,7 +396,13 @@ export function TabellaSplitModal({
                     type="submit"
                     className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
-                    <span>{mode === 'enterprise' ? 'Send' : 'Start Free 14-Day Trial'}</span>
+                    <span>
+                      {mode === 'enterprise'
+                        ? 'Contact us'
+                        : mode === 'login'
+                        ? 'Log in'
+                        : 'Start free'}
+                    </span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>

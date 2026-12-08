@@ -18,7 +18,7 @@ export function TabellaOption({
 }: {
   onSwitchDesign: (opt: 'option1' | 'option2' | 'option3') => void;
 }) {
-  const [modalMode, setModalMode] = useState<'waitlist' | 'enterprise' | null>(null);
+  const [modalMode, setModalMode] = useState<'waitlist' | 'enterprise' | 'login' | null>(null);
 
   return (
     <div className="tabella-theme min-h-screen flex flex-col overflow-x-clip bg-white">
