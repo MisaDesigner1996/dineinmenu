@@ -23,6 +23,14 @@
   }
 }
 
+.font-tb {
+  font-family: "Red Hat Display", sans-serif;
+}
+
+.font-caveat {
+  font-family: "Caveat", cursive;
+}
+
 .hero-mint-gradient {
   background: radial-gradient(120% 90% at 50% 0%, #D9FCEB 0%, #9CF0C8 52%, #6FE6AF 100%);
 }

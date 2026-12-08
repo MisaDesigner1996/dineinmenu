@@ -61,30 +61,6 @@ const FEATURE_PILLARS = [
   },
 ] as const;
 
-const ORIGINAL_REVIEWS = [
-  {
-    quote:
-      "“Our guests love scanning and ordering from their phones. It's faster for them and for us.”",
-    author: 'Aisha Al-Sayed',
-    role: 'Café owner',
-    initial: 'A',
-  },
-  {
-    quote:
-      '“We updated our menu in two minutes and every guest saw it instantly. Pure game changer.”',
-    author: 'Jassim Noor',
-    role: 'Restaurant manager',
-    initial: 'J',
-  },
-  {
-    quote:
-      '“Running promotions is finally easy. Order volume genuinely changed for us.”',
-    author: 'Mariam Khalid',
-    role: 'Bistro owner',
-    initial: 'M',
-  },
-] as const;
-
 const HOW_IT_WORKS_STEPS = [
   {
     step: '1',
@@ -152,6 +128,30 @@ const PRICING_PLANS = [
   },
 ] as const;
 
+const ORIGINAL_REVIEWS = [
+  {
+    quote:
+      "“Our guests love scanning and ordering from their phones. It's faster for them and for us.”",
+    author: 'Aisha Al-Sayed',
+    role: 'Café owner',
+    initial: 'A',
+  },
+  {
+    quote:
+      '“We updated our menu in two minutes and every guest saw it instantly. Pure game changer.”',
+    author: 'Jassim Noor',
+    role: 'Restaurant manager',
+    initial: 'J',
+  },
+  {
+    quote:
+      '“Running promotions is finally easy. Order volume genuinely changed for us.”',
+    author: 'Mariam Khalid',
+    role: 'Bistro owner',
+    initial: 'M',
+  },
+] as const;
+
 const ORIGINAL_FAQS = [
   {
     q: 'Do my guests need to download an app?',
@@ -173,17 +173,17 @@ const ORIGINAL_FAQS = [
 
 export function BistroMenuCard() {
   return (
-    <div className="rounded-2xl bg-white border border-[#1A2420]/10 p-6 sm:p-7 shadow-[0_20px_50px_rgba(16,26,22,0.06)]">
-      <div className="flex items-center justify-between gap-4 pb-5 border-b border-[#1A2420]/10">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#ECF4F0] text-[#017A4F] font-tb text-base font-bold flex items-center justify-center shrink-0">
+    <div className="rounded-2xl bg-white border border-[#1A2420]/10 p-5 sm:p-7 shadow-[0_20px_50px_rgba(16,26,22,0.06)]">
+      <div className="flex items-center justify-between gap-3 pb-4 sm:pb-5 border-b border-[#1A2420]/10">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#ECF4F0] text-[#017A4F] font-tb text-base font-bold flex items-center justify-center shrink-0">
             B
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="font-tb text-base font-bold text-[#1A2420] leading-tight">
               Bistro
             </div>
-            <div className="text-xs text-[#1A2420]/60 mt-0.5">
+            <div className="text-xs text-[#1A2420]/60 mt-0.5 truncate">
               A menu your guests will love
             </div>
           </div>
@@ -191,7 +191,7 @@ export function BistroMenuCard() {
         <QrCode className="w-6 h-6 text-[#01A369] shrink-0" aria-hidden="true" />
       </div>
 
-      <div className="divide-y divide-[#1A2420]/8 my-2">
+      <div className="divide-y divide-[#1A2420]/8 my-1 sm:my-2">
         {[
           { item: 'Pasta', price: 'BHD 6.5' },
           { item: 'Grilled Chicken', price: 'BHD 8.9' },
@@ -199,15 +199,15 @@ export function BistroMenuCard() {
         ].map((row) => (
           <div
             key={row.item}
-            className="flex items-center justify-between py-3.5 text-sm sm:text-[15px]"
+            className="flex items-center justify-between gap-3 py-3 sm:py-3.5 text-sm sm:text-[15px]"
           >
             <span className="font-medium text-[#1A2420]">{row.item}</span>
-            <span className="font-semibold text-[#01A369] tabular-nums">{row.price}</span>
+            <span className="font-semibold text-[#01A369] tabular-nums shrink-0">{row.price}</span>
           </div>
         ))}
       </div>
 
-      <div className="pt-4 border-t border-[#1A2420]/8 text-center text-xs font-medium text-[#1A2420]/55">
+      <div className="pt-3.5 sm:pt-4 border-t border-[#1A2420]/8 text-center text-xs font-medium text-[#1A2420]/55">
         Get started — it&apos;s free
       </div>
     </div>
@@ -273,19 +273,19 @@ export function DineInMenuModal({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="w-full max-w-[460px] rounded-2xl bg-white p-6 sm:p-8 shadow-2xl border border-[#1A2420]/10 relative"
+            className="w-full max-w-[460px] rounded-2xl bg-white p-5 sm:p-8 shadow-2xl border border-[#1A2420]/10 relative my-auto"
           >
             <button
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#ECF4F0] hover:bg-[#6FE6AF] text-[#1A2420] flex items-center justify-center transition-colors cursor-pointer"
+              className="absolute top-3.5 right-3.5 w-11 h-11 rounded-full bg-[#ECF4F0] hover:bg-[#6FE6AF] text-[#1A2420] flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
 
             {mode === 'privacy' || mode === 'terms' ? (
-              <div className="space-y-4 pr-4">
+              <div className="space-y-4 pr-8">
                 <p className="text-xs font-medium text-[#1A2420]/55">Last updated: Sept 1, 2026</p>
                 <h3 className="font-tb text-2xl font-bold text-[#1A2420]">
                   {mode === 'privacy' ? 'Privacy policy' : 'Terms of service'}
@@ -298,13 +298,13 @@ export function DineInMenuModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-5 py-2.5 rounded-full bg-[#101A16] text-white text-sm font-semibold hover:bg-[#01A369] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#101A16] text-white text-sm font-semibold hover:bg-[#01A369] transition-colors cursor-pointer"
                 >
                   Close
                 </button>
               </div>
             ) : submitted ? (
-              <div className="space-y-4 pr-4">
+              <div className="space-y-4 pr-6">
                 <div className="w-11 h-11 rounded-full bg-[#ECF4F0] text-[#01A369] flex items-center justify-center">
                   <Check className="w-5 h-5" />
                 </div>
@@ -325,14 +325,14 @@ export function DineInMenuModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-6 py-2.5 rounded-full bg-[#101A16] text-white text-sm font-semibold hover:bg-[#01A369] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-full bg-[#101A16] text-white text-sm font-semibold hover:bg-[#01A369] transition-colors cursor-pointer"
                 >
                   Done
                 </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="pr-8">
+                <div className="pr-10">
                   <h3 className="font-tb text-2xl font-bold text-[#1A2420]">
                     {mode === 'contact'
                       ? 'Talk to us'
@@ -358,7 +358,7 @@ export function DineInMenuModal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
                       />
                     </label>
                     <label className="block space-y-1">
@@ -368,7 +368,7 @@ export function DineInMenuModal({
                         value={restaurant}
                         onChange={(e) => setRestaurant(e.target.value)}
                         placeholder="Restaurant name"
-                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
+                        className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
                       />
                     </label>
                   </>
@@ -381,7 +381,7 @@ export function DineInMenuModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@restaurant.com"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
+                    className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
                   />
                 </label>
 
@@ -393,7 +393,7 @@ export function DineInMenuModal({
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter password"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
+                      className="w-full min-h-[44px] px-3.5 py-2.5 rounded-xl bg-[#ECF4F0]/70 border border-[#1A2420]/10 text-sm text-[#1A2420] focus:outline-none focus:border-[#01A369]"
                     />
                   </label>
                 )}
@@ -415,7 +415,7 @@ export function DineInMenuModal({
 
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors cursor-pointer"
+                  className="w-full min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <span>
                     {mode === 'contact'
@@ -446,24 +446,24 @@ export function DineInMenuLanding() {
 
   return (
     <div className="min-h-screen bg-[#FAFBF9] text-[#1A2420] flex flex-col overflow-x-clip">
-      {/* Sticky Single-Row 3-Zone Header */}
+      {/* Sticky Single-Row 3-Zone Header (Consistent md: 768px breakpoint across all zones) */}
       <header className="sticky top-0 z-40 bg-[#FAFBF9]/95 backdrop-blur-md border-b border-[#1A2420]/8">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-8">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 md:h-[72px] flex items-center justify-between gap-4 lg:gap-8">
           {/* Zone 1: Brand Wordmark */}
           <a
             href="#"
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
             aria-label="DineInMenu home"
           >
-            <DineMenuIconMark size={26} />
-            <span className="font-tb text-[19px] tracking-[-0.02em] leading-none text-[#1A2420]">
+            <DineMenuIconMark size={24} />
+            <span className="font-tb text-[18px] sm:text-[19px] tracking-[-0.02em] leading-none text-[#1A2420]">
               <span className="font-medium">DineIn</span>
               <span className="font-bold text-[#01A369]">Menu</span>
             </span>
           </a>
 
-          {/* Zone 2: Exact 4 Navigation Links */}
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          {/* Zone 2: Exact 4 Navigation Links (Desktop md+) */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7" aria-label="Main navigation">
             <a
               href="#features"
               className="text-sm font-medium text-[#1A2420]/70 hover:text-[#01A369] transition-colors whitespace-nowrap shrink-0"
@@ -491,13 +491,13 @@ export function DineInMenuLanding() {
             </button>
           </nav>
 
-          {/* Zone 3: Language, Log in, Primary CTA */}
-          <div className="flex items-center gap-4 shrink-0">
+          {/* Zone 3: Language, Log in, Get started (Desktop md+) + Mobile Hamburger (< md) */}
+          <div className="flex items-center gap-3 lg:gap-4 shrink-0">
             <button
               type="button"
               onClick={() => setLang((prev) => (prev === 'EN' ? 'AR' : 'EN'))}
               aria-label="Language"
-              className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-[#1A2420]/75 hover:text-[#01A369] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center gap-1.5 text-sm font-medium text-[#1A2420]/75 hover:text-[#01A369] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Languages className="w-4 h-4" />
               <span>{lang}</span>
@@ -506,7 +506,7 @@ export function DineInMenuLanding() {
             <button
               type="button"
               onClick={() => setModalMode('login')}
-              className="hidden sm:inline-flex items-center text-sm font-medium text-[#1A2420]/75 hover:text-[#01A369] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center text-sm font-medium text-[#1A2420]/75 hover:text-[#01A369] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Log in
             </button>
@@ -514,7 +514,7 @@ export function DineInMenuLanding() {
             <button
               type="button"
               onClick={() => setModalMode('register')}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               Get started
             </button>
@@ -524,14 +524,14 @@ export function DineInMenuLanding() {
               aria-label="Open menu"
               aria-expanded={mobileMenuOpen}
               onClick={() => setMobileMenuOpen((v) => !v)}
-              className="md:hidden w-10 h-10 rounded-full bg-[#ECF4F0] text-[#1A2420] flex items-center justify-center cursor-pointer"
+              className="md:hidden w-11 h-11 rounded-full bg-[#ECF4F0] text-[#1A2420] flex items-center justify-center cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile Menu Drawer (< md) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
@@ -539,26 +539,26 @@ export function DineInMenuLanding() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden bg-white border-t border-[#1A2420]/8 px-5 py-5 flex flex-col gap-3 shadow-lg"
+              className="md:hidden bg-white border-t border-[#1A2420]/8 px-4 sm:px-6 py-4 flex flex-col shadow-lg"
             >
               <a
                 href="#features"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-base font-medium text-[#1A2420] border-b border-[#1A2420]/6"
+                className="min-h-[44px] flex items-center text-base font-medium text-[#1A2420] border-b border-[#1A2420]/8"
               >
                 Features
               </a>
               <a
                 href="#pricing"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-base font-medium text-[#1A2420] border-b border-[#1A2420]/6"
+                className="min-h-[44px] flex items-center text-base font-medium text-[#1A2420] border-b border-[#1A2420]/8"
               >
                 Pricing
               </a>
               <a
                 href="#how-it-works"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-base font-medium text-[#1A2420] border-b border-[#1A2420]/6"
+                className="min-h-[44px] flex items-center text-base font-medium text-[#1A2420] border-b border-[#1A2420]/8"
               >
                 How it works
               </a>
@@ -568,15 +568,15 @@ export function DineInMenuLanding() {
                   setMobileMenuOpen(false);
                   setModalMode('contact');
                 }}
-                className="py-2 text-left text-base font-medium text-[#1A2420] border-b border-[#1A2420]/6 cursor-pointer"
+                className="min-h-[44px] flex items-center text-left text-base font-medium text-[#1A2420] border-b border-[#1A2420]/8 cursor-pointer"
               >
                 Contact
               </button>
-              <div className="pt-2 flex items-center gap-2.5">
+              <div className="pt-4 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setLang((prev) => (prev === 'EN' ? 'AR' : 'EN'))}
-                  className="px-4 py-2.5 rounded-full bg-[#ECF4F0] text-sm font-medium text-[#1A2420] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-full bg-[#ECF4F0] text-sm font-medium text-[#1A2420] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Languages className="w-4 h-4" />
                   <span>{lang}</span>
@@ -587,7 +587,7 @@ export function DineInMenuLanding() {
                     setMobileMenuOpen(false);
                     setModalMode('login');
                   }}
-                  className="px-4 py-2.5 rounded-full border border-[#1A2420]/15 text-sm font-medium text-[#1A2420] cursor-pointer"
+                  className="min-h-[44px] px-4 py-2 rounded-full border border-[#1A2420]/15 text-sm font-medium text-[#1A2420] cursor-pointer"
                 >
                   Log in
                 </button>
@@ -597,7 +597,7 @@ export function DineInMenuLanding() {
                     setMobileMenuOpen(false);
                     setModalMode('register');
                   }}
-                  className="flex-1 py-2.5 rounded-full bg-[#101A16] text-white text-sm font-semibold cursor-pointer"
+                  className="min-h-[44px] flex-1 min-w-[130px] px-5 py-2 rounded-full bg-[#101A16] text-white text-sm font-semibold cursor-pointer"
                 >
                   Get started
                 </button>
@@ -608,41 +608,41 @@ export function DineInMenuLanding() {
       </header>
 
       <main className="flex-1">
-        {/* 1. Asymmetric Editorial Hero + Exact Bistro Card */}
-        <section className="pt-12 sm:pt-20 pb-14 sm:pb-20 px-4 sm:px-6">
+        {/* 1. Asymmetric Editorial Hero + Bistro Card + 3 Original Metrics */}
+        <section className="pt-8 sm:pt-14 lg:pt-20 pb-12 sm:pb-20 px-4 sm:px-6">
           <div className="max-w-[1200px] mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="lg:col-span-7 space-y-6"
+                className="lg:col-span-7 space-y-5 sm:space-y-6"
               >
                 <p className="text-sm font-semibold text-[#017A4F]">
                   New — guest online ordering is live
                 </p>
 
-                <h1 className="font-tb text-[2.5rem] sm:text-[3.75rem] lg:text-[4.25rem] font-bold tracking-[-0.03em] leading-[1.03] text-[#1A2420] text-balance">
+                <h1 className="font-tb text-[2.25rem] sm:text-[3.5rem] lg:text-[4.25rem] font-bold tracking-[-0.03em] leading-[1.05] text-[#1A2420] text-balance">
                   Your restaurant, <span className="text-[#01A369]">on every table</span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-[#1A2420]/70 leading-relaxed max-w-[36rem]">
+                <p className="text-[15px] sm:text-lg text-[#1A2420]/70 leading-relaxed max-w-[36rem]">
                   DineInMenu turns your menu into a digital experience. Guests scan a QR code to
                   browse, order and pay from their phone — and you get powerful insights to grow.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3 pt-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => setModalMode('register')}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-semibold transition-colors cursor-pointer"
                   >
                     <span>Start free</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </button>
                   <a
                     href="#how-it-works"
-                    className="inline-flex items-center px-6 py-3.5 rounded-full border border-[#1A2420]/15 hover:border-[#01A369] text-sm font-semibold text-[#1A2420] transition-colors"
+                    className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#1A2420]/15 hover:border-[#01A369] text-sm font-semibold text-[#1A2420] transition-colors"
                   >
                     See how it works
                   </a>
@@ -664,17 +664,22 @@ export function DineInMenuLanding() {
             </div>
 
             {/* 3 Core Original Metrics Strip */}
-            <div className="mt-14 sm:mt-18 pt-10 border-t border-[#1A2420]/10 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10">
+            <div className="mt-10 sm:mt-16 pt-8 sm:pt-10 border-t border-[#1A2420]/10 grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-10">
               {[
                 { value: '3 min', label: 'to your first live menu' },
                 { value: '0', label: 'app download required' },
                 { value: '24/7', label: 'menu always updated' },
               ].map((stat) => (
-                <div key={stat.value} className="space-y-1">
-                  <div className="font-tb text-3xl sm:text-4xl font-bold text-[#01A369] tabular-nums">
+                <div
+                  key={stat.value}
+                  className="flex sm:block items-baseline justify-between gap-4 pb-3 sm:pb-0 border-b sm:border-b-0 border-[#1A2420]/8 last:border-b-0 last:pb-0"
+                >
+                  <div className="font-tb text-2xl sm:text-4xl font-bold text-[#01A369] tabular-nums shrink-0">
                     {stat.value}
                   </div>
-                  <div className="text-sm font-medium text-[#1A2420]/70">{stat.label}</div>
+                  <div className="text-sm font-medium text-[#1A2420]/70 text-right sm:text-left">
+                    {stat.label}
+                  </div>
                 </div>
               ))}
             </div>
@@ -682,23 +687,26 @@ export function DineInMenuLanding() {
         </section>
 
         {/* 2. Features Section: Strictly the 4 Requested Features */}
-        <section id="features" className="py-16 sm:py-24 px-4 sm:px-6 bg-[#ECF4F0]/60 border-y border-[#1A2420]/8">
+        <section
+          id="features"
+          className="scroll-mt-20 py-14 sm:py-24 px-4 sm:px-6 bg-[#ECF4F0]/60 border-y border-[#1A2420]/8"
+        >
           <div className="max-w-[1200px] mx-auto">
-            <div className="max-w-[40rem] space-y-3 mb-12">
+            <div className="max-w-[40rem] space-y-2.5 sm:space-y-3 mb-8 sm:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-[#017A4F]">
                 Everything included
               </p>
-              <h2 className="font-tb text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance">
+              <h2 className="font-tb text-[1.75rem] sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance leading-tight">
                 Run your whole restaurant from one dashboard
               </h2>
-              <p className="text-base text-[#1A2420]/70 leading-relaxed">
+              <p className="text-[15px] sm:text-base text-[#1A2420]/70 leading-relaxed">
                 Stop juggling separate tools. DineInMenu brings your menu, ordering, website and
                 insights together.
               </p>
             </div>
 
             {/* 4-Card Interactive Grid (ONLY QR Menu, Reviews, Corporate Discount Systems, Loyalty Systems) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
               {FEATURE_PILLARS.map((feat, idx) => {
                 const Icon = feat.icon;
                 const isActive = activeFeatureIdx === idx;
@@ -707,16 +715,16 @@ export function DineInMenuLanding() {
                     key={feat.id}
                     type="button"
                     onClick={() => setActiveFeatureIdx(idx)}
-                    className={`text-left rounded-2xl p-7 sm:p-8 transition-all cursor-pointer border ${
+                    className={`text-left rounded-2xl p-5 sm:p-8 transition-all cursor-pointer border ${
                       isActive
                         ? 'bg-[#101A16] text-white border-[#101A16] shadow-[0_18px_40px_rgba(16,26,22,0.12)]'
                         : 'bg-white text-[#1A2420] border-[#1A2420]/10 hover:border-[#01A369]/50'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-4 mb-6">
+                    <div className="flex items-center justify-between gap-3 mb-4 sm:mb-5">
                       <div className="flex items-center gap-3">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center ${
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                             isActive
                               ? 'bg-[#6FE6AF] text-[#101A16]'
                               : 'bg-[#ECF4F0] text-[#01A369]'
@@ -732,16 +740,16 @@ export function DineInMenuLanding() {
                           {feat.number}
                         </span>
                       </div>
-                      <span
-                        className={`text-xs font-medium ${
-                          isActive ? 'text-white/65' : 'text-[#1A2420]/50'
-                        }`}
-                      >
-                        {feat.subtitle}
-                      </span>
                     </div>
 
-                    <h3 className="font-tb text-xl sm:text-2xl font-bold tracking-tight mb-2.5">
+                    <p
+                      className={`text-xs font-medium mb-1 ${
+                        isActive ? 'text-white/65' : 'text-[#1A2420]/55'
+                      }`}
+                    >
+                      {feat.subtitle}
+                    </p>
+                    <h3 className="font-tb text-xl sm:text-2xl font-bold tracking-tight mb-2">
                       {feat.title}
                     </h3>
                     <p
@@ -752,7 +760,7 @@ export function DineInMenuLanding() {
                       {feat.description}
                     </p>
                     <div
-                      className={`pt-4 border-t text-xs font-medium ${
+                      className={`pt-3.5 border-t text-xs font-medium leading-snug ${
                         isActive
                           ? 'border-white/12 text-[#6FE6AF]'
                           : 'border-[#1A2420]/8 text-[#017A4F]'
@@ -765,16 +773,16 @@ export function DineInMenuLanding() {
               })}
             </div>
 
-            {/* Selected Feature Detail Bar */}
-            <div className="mt-6 rounded-2xl bg-white border border-[#1A2420]/10 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div className="text-sm text-[#1A2420]/80">
+            {/* Selected Feature Summary Strip */}
+            <div className="mt-5 sm:mt-6 rounded-2xl bg-white border border-[#1A2420]/10 px-5 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="text-sm text-[#1A2420]/80 leading-snug">
                 <strong className="font-semibold text-[#1A2420]">{selectedFeature.title}:</strong>{' '}
                 {selectedFeature.highlight}
               </div>
               <button
                 type="button"
                 onClick={() => setModalMode('register')}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#01A369] hover:text-[#017A4F] whitespace-nowrap shrink-0 cursor-pointer"
+                className="min-h-[36px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#01A369] hover:text-[#017A4F] whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
               >
                 <span>Start free</span>
                 <ArrowRight className="w-4 h-4" />
@@ -784,15 +792,15 @@ export function DineInMenuLanding() {
         </section>
 
         {/* 3. Menu Preview + Three Simple Steps (#how-it-works) */}
-        <section id="how-it-works" className="py-16 sm:py-24 px-4 sm:px-6">
-          <div className="max-w-[1200px] mx-auto space-y-16">
+        <section id="how-it-works" className="scroll-mt-20 py-14 sm:py-24 px-4 sm:px-6">
+          <div className="max-w-[1200px] mx-auto space-y-12 sm:space-y-16">
             {/* Bistro Preview Split */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6 space-y-5">
-                <h2 className="font-tb text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+                <h2 className="font-tb text-[1.75rem] sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance leading-tight">
                   A menu your guests will love
                 </h2>
-                <p className="text-base sm:text-lg text-[#1A2420]/70 leading-relaxed max-w-[30rem]">
+                <p className="text-[15px] sm:text-lg text-[#1A2420]/70 leading-relaxed max-w-[30rem]">
                   Every detail built for the phone — fast loading, gorgeous photography and one-tap
                   ordering.
                 </p>
@@ -806,15 +814,15 @@ export function DineInMenuLanding() {
               </div>
 
               <div className="lg:col-span-6">
-                <div className="rounded-2xl bg-[#ECF4F0] p-6 sm:p-8">
+                <div className="rounded-2xl bg-[#ECF4F0] p-4 sm:p-8">
                   <BistroMenuCard />
                 </div>
               </div>
             </div>
 
             {/* Online in Three Simple Steps */}
-            <div className="pt-12 border-t border-[#1A2420]/10">
-              <div className="max-w-[36rem] space-y-2 mb-10">
+            <div className="pt-10 sm:pt-12 border-t border-[#1A2420]/10">
+              <div className="max-w-[36rem] space-y-2 mb-8 sm:mb-10">
                 <p className="text-xs font-bold uppercase tracking-wider text-[#017A4F]">
                   How it works
                 </p>
@@ -827,11 +835,11 @@ export function DineInMenuLanding() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
                 {HOW_IT_WORKS_STEPS.map((item) => (
                   <div
                     key={item.step}
-                    className="rounded-2xl bg-white border border-[#1A2420]/10 p-6 sm:p-7 space-y-3"
+                    className="rounded-2xl bg-white border border-[#1A2420]/10 p-5 sm:p-7 space-y-3"
                   >
                     <span className="inline-flex w-8 h-8 rounded-lg bg-[#ECF4F0] text-[#01A369] font-tb text-sm font-bold items-center justify-center tabular-nums">
                       {item.step}
@@ -845,56 +853,27 @@ export function DineInMenuLanding() {
           </div>
         </section>
 
-        {/* 4. Reviews Section (Verbatim Testimonials from dinemenuapp.com/en) */}
-        <section id="reviews" className="py-16 sm:py-24 px-4 sm:px-6 bg-[#ECF4F0]/55 border-y border-[#1A2420]/8">
+        {/* 4. Pricing Section (Exact Original Sequence: Pricing before Reviews) */}
+        <section
+          id="pricing"
+          className="scroll-mt-20 py-14 sm:py-24 px-4 sm:px-6 bg-[#ECF4F0]/55 border-y border-[#1A2420]/8"
+        >
           <div className="max-w-[1200px] mx-auto">
-            <div className="text-center max-w-[32rem] mx-auto mb-12 space-y-2">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#017A4F]">Reviews</p>
-              <h2 className="font-tb text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420]">
-                Loved by restaurant owners
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {ORIGINAL_REVIEWS.map((review) => (
-                <div
-                  key={review.author}
-                  className="rounded-2xl bg-white border border-[#1A2420]/10 p-7 flex flex-col justify-between gap-6"
-                >
-                  <p className="text-[15px] text-[#1A2420]/85 leading-relaxed">{review.quote}</p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#ECF4F0] text-[#017A4F] font-tb text-sm font-bold flex items-center justify-center shrink-0">
-                      {review.initial}
-                    </div>
-                    <div>
-                      <div className="text-sm font-semibold text-[#1A2420]">{review.author}</div>
-                      <div className="text-xs text-[#1A2420]/55">{review.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 5. Pricing Section */}
-        <section id="pricing" className="py-16 sm:py-24 px-4 sm:px-6">
-          <div className="max-w-[1200px] mx-auto">
-            <div className="text-center max-w-[36rem] mx-auto space-y-3 mb-12">
+            <div className="text-center max-w-[36rem] mx-auto space-y-2.5 sm:space-y-3 mb-10 sm:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-[#017A4F]">Pricing</p>
-              <h2 className="font-tb text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420]">
+              <h2 className="font-tb text-[1.75rem] sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance leading-tight">
                 Simple pricing that grows with you
               </h2>
-              <p className="text-base text-[#1A2420]/70">
+              <p className="text-[15px] sm:text-base text-[#1A2420]/70">
                 Start free. Upgrade when you need more menus, seats or features.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <div className="max-w-[32rem] mx-auto lg:max-w-none grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
               {PRICING_PLANS.map((plan) => (
                 <div
                   key={plan.name}
-                  className={`rounded-2xl p-8 flex flex-col justify-between border ${
+                  className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
                     plan.featured
                       ? 'bg-[#101A16] text-white border-[#101A16]'
                       : 'bg-white text-[#1A2420] border-[#1A2420]/10'
@@ -904,7 +883,9 @@ export function DineInMenuLanding() {
                     <div className="flex items-center justify-between gap-2">
                       <h3 className="font-tb text-2xl font-bold">{plan.name}</h3>
                       {'badge' in plan && plan.badge && (
-                        <span className="font-caveat text-xl text-[#6FE6AF]">{plan.badge}</span>
+                        <span className="font-caveat text-xl text-[#6FE6AF] shrink-0">
+                          {plan.badge}
+                        </span>
                       )}
                     </div>
                     <p
@@ -952,7 +933,7 @@ export function DineInMenuLanding() {
                     <button
                       type="button"
                       onClick={() => setModalMode(plan.modal)}
-                      className={`mt-5 w-full py-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
+                      className={`mt-5 w-full min-h-[46px] py-3 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
                         plan.featured
                           ? 'bg-[#6FE6AF] hover:bg-[#01A369] text-[#101A16] hover:text-white'
                           : 'bg-[#ECF4F0] hover:bg-[#101A16] text-[#1A2420] hover:text-white'
@@ -965,7 +946,7 @@ export function DineInMenuLanding() {
               ))}
             </div>
 
-            <p className="mt-6 text-center text-xs text-[#1A2420]/55">
+            <p className="mt-6 text-center text-xs text-[#1A2420]/55 leading-relaxed">
               All prices exclude VAT. Billed monthly or annually. Need something custom?{' '}
               <button
                 type="button"
@@ -978,10 +959,42 @@ export function DineInMenuLanding() {
           </div>
         </section>
 
+        {/* 5. Reviews Section (Verbatim Testimonials from dinemenuapp.com/en) */}
+        <section id="reviews" className="scroll-mt-20 py-14 sm:py-24 px-4 sm:px-6">
+          <div className="max-w-[1200px] mx-auto">
+            <div className="text-center max-w-[32rem] mx-auto mb-10 sm:mb-12 space-y-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#017A4F]">Reviews</p>
+              <h2 className="font-tb text-[1.75rem] sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-balance leading-tight">
+                Loved by restaurant owners
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+              {ORIGINAL_REVIEWS.map((review) => (
+                <div
+                  key={review.author}
+                  className="rounded-2xl bg-white border border-[#1A2420]/10 p-6 sm:p-7 flex flex-col justify-between gap-6"
+                >
+                  <p className="text-[15px] text-[#1A2420]/85 leading-relaxed">{review.quote}</p>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#ECF4F0] text-[#017A4F] font-tb text-sm font-bold flex items-center justify-center shrink-0">
+                      {review.initial}
+                    </div>
+                    <div>
+                      <div className="text-sm font-semibold text-[#1A2420]">{review.author}</div>
+                      <div className="text-xs text-[#1A2420]/55">{review.role}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 6. Frequently Asked Questions */}
-        <section id="faq" className="py-14 sm:py-20 px-4 sm:px-6 border-t border-[#1A2420]/8">
+        <section id="faq" className="scroll-mt-20 py-14 sm:py-20 px-4 sm:px-6 border-t border-[#1A2420]/8">
           <div className="max-w-[48rem] mx-auto">
-            <h2 className="font-tb text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-center mb-10">
+            <h2 className="font-tb text-[1.75rem] sm:text-4xl font-bold tracking-[-0.025em] text-[#1A2420] text-center mb-8 sm:mb-10">
               Frequently asked questions
             </h2>
 
@@ -989,12 +1002,12 @@ export function DineInMenuLanding() {
               {ORIGINAL_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q} className="py-4 sm:py-5">
+                  <div key={item.q} className="py-3.5 sm:py-5">
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? -1 : idx)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 text-left text-base sm:text-lg font-semibold text-[#1A2420] hover:text-[#01A369] transition-colors cursor-pointer"
+                      className="w-full min-h-[44px] flex items-center justify-between gap-4 text-left text-[15px] sm:text-lg font-semibold text-[#1A2420] hover:text-[#01A369] transition-colors cursor-pointer"
                     >
                       <span>{item.q}</span>
                       {isOpen ? (
@@ -1004,7 +1017,7 @@ export function DineInMenuLanding() {
                       )}
                     </button>
                     {isOpen && (
-                      <p className="mt-2.5 pr-6 text-sm sm:text-[15px] text-[#1A2420]/70 leading-relaxed">
+                      <p className="mt-2 pb-1 pr-6 text-sm sm:text-[15px] text-[#1A2420]/70 leading-relaxed">
                         {item.a}
                       </p>
                     )}
@@ -1017,19 +1030,19 @@ export function DineInMenuLanding() {
 
         {/* 7. Bottom Dark CTA Banner */}
         <section className="py-10 sm:py-16 px-4 sm:px-6">
-          <div className="max-w-[1200px] mx-auto rounded-[1.75rem] bg-[#101A16] text-white px-6 sm:px-12 py-14 sm:py-20 text-center">
-            <div className="max-w-[38rem] mx-auto space-y-5">
-              <h2 className="font-tb text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-balance">
+          <div className="max-w-[1200px] mx-auto rounded-2xl sm:rounded-[1.75rem] bg-[#101A16] text-white px-5 sm:px-12 py-12 sm:py-20 text-center">
+            <div className="max-w-[38rem] mx-auto space-y-4 sm:space-y-5">
+              <h2 className="font-tb text-[1.75rem] sm:text-5xl font-bold tracking-[-0.03em] text-balance leading-tight">
                 Ready to put your menu on every table?
               </h2>
-              <p className="text-base sm:text-lg text-white/75 leading-relaxed">
+              <p className="text-[15px] sm:text-lg text-white/75 leading-relaxed">
                 Create your free account and publish your first digital menu today.
               </p>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={() => setModalMode('register')}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#6FE6AF] hover:bg-white text-[#101A16] text-sm font-semibold transition-colors cursor-pointer"
+                  className="min-h-[48px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#6FE6AF] hover:bg-white text-[#101A16] text-sm font-semibold transition-colors cursor-pointer"
                 >
                   <span>Get started — it&apos;s free</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1041,9 +1054,9 @@ export function DineInMenuLanding() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-[#1A2420]/10 bg-white pt-12 pb-8 px-4 sm:px-6">
+      <footer className="border-t border-[#1A2420]/10 bg-white pt-10 sm:pt-12 pb-8 px-4 sm:px-6">
         <div className="max-w-[1200px] mx-auto">
-          <div className="flex flex-col lg:flex-row justify-between gap-10 pb-10">
+          <div className="flex flex-col lg:flex-row justify-between gap-8 sm:gap-10 pb-8 sm:pb-10">
             <div className="space-y-3 max-w-[20rem]">
               <div className="inline-flex items-center gap-2">
                 <DineMenuIconMark size={22} />
@@ -1057,25 +1070,25 @@ export function DineInMenuLanding() {
               </p>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-12 gap-y-8 text-sm">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 sm:gap-x-12 gap-y-7 text-sm">
               <div className="space-y-2.5">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#1A2420]/45">
                   Product
                 </div>
                 <nav className="flex flex-col gap-2">
-                  <a href="#features" className="text-[#1A2420]/75 hover:text-[#01A369]">
+                  <a href="#features" className="py-0.5 text-[#1A2420]/75 hover:text-[#01A369]">
                     Features
                   </a>
-                  <a href="#pricing" className="text-[#1A2420]/75 hover:text-[#01A369]">
+                  <a href="#pricing" className="py-0.5 text-[#1A2420]/75 hover:text-[#01A369]">
                     Pricing
                   </a>
-                  <a href="#how-it-works" className="text-[#1A2420]/75 hover:text-[#01A369]">
+                  <a href="#how-it-works" className="py-0.5 text-[#1A2420]/75 hover:text-[#01A369]">
                     How it works
                   </a>
                   <button
                     type="button"
                     onClick={() => setModalMode('contact')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Contact
                   </button>
@@ -1090,21 +1103,21 @@ export function DineInMenuLanding() {
                   <button
                     type="button"
                     onClick={() => setModalMode('contact')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Contact
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalMode('register')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Create account
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalMode('login')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Dashboard
                   </button>
@@ -1119,14 +1132,14 @@ export function DineInMenuLanding() {
                   <button
                     type="button"
                     onClick={() => setModalMode('privacy')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Privacy policy
                   </button>
                   <button
                     type="button"
                     onClick={() => setModalMode('terms')}
-                    className="text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
+                    className="py-0.5 text-left text-[#1A2420]/75 hover:text-[#01A369] cursor-pointer"
                   >
                     Terms of service
                   </button>
@@ -1135,7 +1148,7 @@ export function DineInMenuLanding() {
             </div>
           </div>
 
-          <div className="pt-6 border-t border-[#1A2420]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#1A2420]/55">
+          <div className="pt-6 border-t border-[#1A2420]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs text-[#1A2420]/55">
             <span>© 2026 DineInMenu. All rights reserved.</span>
             <span>Built for restaurants that want to grow.</span>
           </div>
