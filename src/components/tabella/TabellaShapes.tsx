@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowRight, Check } from 'lucide-react';
 
+export type TabellaModalMode = 'waitlist' | 'enterprise' | 'login' | 'privacy' | 'terms' | null;
+
 export function TabellaShape({
   type,
   className = 'w-6 h-6',
@@ -134,7 +136,7 @@ export function TabellaSplitModal({
   mode,
   onClose,
 }: {
-  mode: 'waitlist' | 'enterprise' | 'login' | null;
+  mode: TabellaModalMode;
   onClose: () => void;
 }) {
   const [company, setCompany] = useState('');
@@ -161,7 +163,7 @@ export function TabellaSplitModal({
     e.preventDefault();
     const okEmail = isValidEmail(email);
     const okCompany = mode !== 'enterprise' || company.trim().length > 0;
-    const okPassword = mode !== 'login' || password.trim().length >= 6;
+    const okPassword = mode !== 'login' || password.trim().length >= 4;
     setEmailError(!okEmail);
     setCompanyError(!okCompany);
     setPasswordError(!okPassword);
@@ -178,13 +180,12 @@ export function TabellaSplitModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-50 bg-[#101A16]/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#101A16]/65 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-label={mode === 'enterprise' ? 'Contact DineInMenu' : 'Create your free DineInMenu account'}
+          aria-label="DineInMenu modal"
         >
-          <div className="w-full max-w-[980px] grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
-            {/* Left Split Panel slides in from -100% */}
+          <div className="w-full my-auto max-w-[980px] grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
             <motion.div
               initial={{ x: '-100%', opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -239,21 +240,18 @@ export function TabellaSplitModal({
                     Built for restaurants that want to grow
                   </span>
                   <p className="font-tb text-base font-medium mt-1 leading-snug text-white/90">
-                    {mode === 'enterprise'
-                      ? 'QR menus, digital ordering and restaurant websites that help you grow revenue — all in one platform.'
-                      : 'Create your free account and publish your first digital menu today.'}
+                    QR menus, guest reviews, corporate discounts and loyalty systems that help you grow — all in one platform.
                   </p>
                 </div>
               </div>
             </motion.div>
 
-            {/* Right Split Panel slides in from +100% */}
             <motion.div
               initial={{ x: '100%', opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: '100%', opacity: 0 }}
               transition={{ duration: 0.45, ease: 'easeInOut' }}
-              className="rounded-[1.5rem] bg-white p-6 sm:p-10 relative flex flex-col justify-center min-h-[420px] shadow-2xl"
+              className="rounded-[1.5rem] bg-white p-6 sm:p-10 relative flex flex-col justify-start sm:justify-center max-h-[92vh] overflow-y-auto min-h-0 sm:min-h-[420px] shadow-2xl"
             >
               <button
                 type="button"
@@ -264,7 +262,26 @@ export function TabellaSplitModal({
                 <X className="w-4 h-4" />
               </button>
 
-              {submitted ? (
+              {mode === 'privacy' || mode === 'terms' ? (
+                <div className="space-y-4 pr-4">
+                  <p className="text-xs font-medium text-[#1A2420]/55">Last updated: Sept 1, 2026</p>
+                  <h3 className="tb-title-h4 text-[#1A2420]">
+                    {mode === 'privacy' ? 'Privacy policy' : 'Terms of service'}
+                  </h3>
+                  <p className="text-[15px] text-[#1A2420]/75 leading-relaxed">
+                    {mode === 'privacy'
+                      ? 'This Privacy Policy explains how DineInMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
+                      : 'These Terms of Service govern your use of the DineInMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              ) : submitted ? (
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -273,51 +290,51 @@ export function TabellaSplitModal({
                   <div className="w-11 h-11 rounded-full bg-[#01A369]/15 text-[#01A369] flex items-center justify-center">
                     <Check className="w-5 h-5" />
                   </div>
-                  <h3 className="tb-title-h4 capitalize text-[#1A2420]">
+                  <h3 className="tb-title-h4 text-[#1A2420]">
                     {mode === 'enterprise'
-                      ? 'Thank you for reaching out!'
+                      ? 'Message received'
                       : mode === 'login'
-                      ? 'Welcome back!'
-                      : 'Your menu is minutes away!'}
+                      ? 'Signed in'
+                      : 'Your menu is ready'}
                   </h3>
                   <p className="text-[15px] text-[#1A2420]/70 leading-relaxed">
                     {mode === 'enterprise'
-                      ? `Our team received your request for ${company} and will follow up at ${email}.`
+                      ? `We usually reply to ${email} within one business day.`
                       : mode === 'login'
-                      ? `Signed in as ${email}. Your DineInMenu dashboard link is ready.`
-                      : `We sent your free DineInMenu workspace setup and print-ready QR codes to ${email}.`}
+                      ? `Welcome back, ${email}.`
+                      : `Setup instructions have been prepared for ${email}.`}
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#101A16] hover:bg-[#01A369] text-white text-sm font-medium transition-colors cursor-pointer"
                   >
-                    Back Home
+                    Close
                   </button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5">
                   <div className="space-y-2 pr-8">
-                    <h3 className="tb-title-h4 capitalize text-[#1A2420]">
+                    <h3 className="tb-title-h4 text-[#1A2420]">
                       {mode === 'enterprise'
-                        ? 'Contact us'
+                        ? 'Talk to us'
                         : mode === 'login'
-                        ? 'Log in to Dashboard'
+                        ? 'Log in'
                         : "Get started — it's free"}
                     </h3>
                     <p className="text-[15px] text-[#1A2420]/70 leading-relaxed">
                       {mode === 'enterprise'
-                        ? 'Need something custom for multi-outlet restaurants and advanced workflows? Send us a message.'
+                        ? "Questions, feedback, or help getting set up — we'd love to hear from you."
                         : mode === 'login'
-                        ? 'Access your restaurant dashboard to manage menus, QR codes, ordering and analytics.'
-                        : 'Create your free account and publish your first digital menu today. Start free, upgrade as you grow.'}
+                        ? 'Sign in to your DineInMenu restaurant dashboard.'
+                        : 'Create your free account and publish your first digital menu today.'}
                     </p>
                   </div>
 
                   {mode === 'enterprise' && (
                     <label className="block space-y-1.5">
                       <span className="block text-sm font-medium text-[#1A2420]">
-                        Restaurant Name
+                        Restaurant or café name
                       </span>
                       <input
                         type="text"
@@ -326,7 +343,7 @@ export function TabellaSplitModal({
                           setCompany(e.target.value);
                           if (companyError && e.target.value.trim()) setCompanyError(false);
                         }}
-                        placeholder="Enter restaurant or bistro name"
+                        placeholder="Restaurant or café name"
                         className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
                           companyError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
                         }`}
@@ -338,7 +355,7 @@ export function TabellaSplitModal({
                   )}
 
                   <label className="block space-y-1.5">
-                    <span className="block text-sm font-medium text-[#1A2420]">E-mail</span>
+                    <span className="block text-sm font-medium text-[#1A2420]">Work Email</span>
                     <input
                       type="email"
                       value={email}
@@ -346,7 +363,7 @@ export function TabellaSplitModal({
                         setEmail(e.target.value);
                         if (emailError && isValidEmail(e.target.value)) setEmailError(false);
                       }}
-                      placeholder="owner@dinemenuapp.com"
+                      placeholder="you@restaurant.com"
                       className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
                         emailError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
                       }`}
@@ -364,29 +381,27 @@ export function TabellaSplitModal({
                         value={password}
                         onChange={(e) => {
                           setPassword(e.target.value);
-                          if (passwordError && e.target.value.trim().length >= 6) setPasswordError(false);
+                          if (passwordError && e.target.value.trim().length >= 4) setPasswordError(false);
                         }}
-                        placeholder="Enter your password"
+                        placeholder="Enter password"
                         className={`w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border text-sm text-[#1A2420] focus:outline-none ${
                           passwordError ? 'border-[#c05a5a]' : 'border-transparent focus:border-[#01A369]'
                         }`}
                       />
                       {passwordError && (
-                        <span className="text-xs text-[#c05a5a]">Password must be at least 6 characters</span>
+                        <span className="text-xs text-[#c05a5a]">Password is required</span>
                       )}
                     </label>
                   )}
 
                   {mode === 'enterprise' && (
                     <label className="block space-y-1.5">
-                      <span className="block text-sm font-medium text-[#1A2420]">
-                        How can we help? (optional)
-                      </span>
+                      <span className="block text-sm font-medium text-[#1A2420]">Message</span>
                       <textarea
                         rows={3}
                         value={note}
                         onChange={(e) => setNote(e.target.value)}
-                        placeholder="Multi-outlet menus, custom domain, online ordering..."
+                        placeholder="Tell us about your restaurant, QR menus, corporate discounts, or loyalty setup..."
                         className="w-full px-4 py-3 rounded-xl bg-[#ECF4F0] border border-transparent focus:border-[#01A369] text-sm text-[#1A2420] focus:outline-none resize-none"
                       />
                     </label>
@@ -398,7 +413,7 @@ export function TabellaSplitModal({
                   >
                     <span>
                       {mode === 'enterprise'
-                        ? 'Contact us'
+                        ? 'Send message'
                         : mode === 'login'
                         ? 'Log in'
                         : 'Start free'}

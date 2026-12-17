@@ -28,7 +28,7 @@ export function HappenBoardOption({
         onOpenTour={() => setTourOpen(true)}
       />
 
-      {/* Interactive 60-Second Live Tour Modal */}
+      {/* Interactive 3-Step Walkthrough Modal — 100% Option 1 Content */}
       <AnimatePresence>
         {tourOpen && (
           <motion.div
@@ -38,7 +38,7 @@ export function HappenBoardOption({
             className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="DineMenu 60 second live tour"
+            aria-label="DineInMenu walkthrough"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -50,7 +50,7 @@ export function HappenBoardOption({
               <button
                 type="button"
                 onClick={() => setTourOpen(false)}
-                aria-label="Close live tour"
+                aria-label="Close walkthrough"
                 className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white border border-[#1E1E1E]/15 flex items-center justify-center text-[#1E1E1E] hover:bg-[#1E1E1E] hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
@@ -58,26 +58,26 @@ export function HappenBoardOption({
 
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D1FAE5] text-[#017A4F] text-[11px] font-bold mb-4 rounded-[2px]">
                 <Play className="w-3 h-3 fill-current" />
-                <span>60-Second Interactive Walkthrough</span>
+                <span>3 min to your first live menu</span>
               </div>
 
               <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#1E1E1E] tracking-tight">
-                How Bahraini restaurants launch in under 15 minutes
+                Run your whole restaurant from one dashboard.
               </h3>
 
               <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {[
                   {
-                    step: '01 · Upload or Sync',
-                    text: 'Import dishes from Foodics or upload photos once with automatic Arabic RTL translation.',
+                    step: '01 · Create account',
+                    text: 'Create your free account and open the DineInMenu dashboard in seconds.',
                   },
                   {
-                    step: '02 · Print Table QRs',
-                    text: 'Download zone-grouped QR cards for Main Dining, Majlis, and Terrace.',
+                    step: '02 · Build menu',
+                    text: 'Add sections, items, photos, modifiers, and multilingual labels in minutes.',
                   },
                   {
-                    step: '03 · Take Orders',
-                    text: 'Accept BenefitPay & Apple Pay tableside with smart upsells lifting checks by 24%.',
+                    step: '03 · Publish QR',
+                    text: 'Print QR codes for tables, menus, and windows, then manage reviews, corporate discounts, and loyalty.',
                   },
                 ].map((s) => (
                   <div
@@ -95,7 +95,7 @@ export function HappenBoardOption({
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#1E1E1E]/10">
                 <div className="flex items-center gap-2 text-xs text-[#5D5D5D]">
                   <Check className="w-4 h-4 text-[#01A369]" />
-                  <span>14-day free trial · Zero commission</span>
+                  <span>0 app download required · 24/7 menu always updated</span>
                 </div>
                 <button
                   type="button"
@@ -105,7 +105,7 @@ export function HappenBoardOption({
                   }}
                   className="px-5 py-2.5 bg-[#1E1E1E] hover:bg-[#01A369] text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  Start Free 14-Day Trial →
+                  Get started — it&apos;s free →
                 </button>
               </div>
             </motion.div>

@@ -1,14 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
-import { QrCode, Smartphone, BarChart3, Check, Globe, UtensilsCrossed, Megaphone } from 'lucide-react';
+import { QrCode, Star, Building2, Award, Check, Globe } from 'lucide-react';
 import { HandDrawnOval, TabellaShape } from './TabellaShapes';
 
 interface FeatureItem {
   id: number;
   tab: string;
-  shape: 'shape-1' | 'shape-2' | 'shape-4';
+  shape: 'shape-1' | 'shape-2' | 'shape-3' | 'shape-4';
   title: string;
   content: string;
+  image: string;
+  imageAlt: string;
   leftCard: { label: string; value: string; sub: string };
   rightCard: { label: string; value: string; sub: string };
 }
@@ -16,172 +18,85 @@ interface FeatureItem {
 const FEATURES: FeatureItem[] = [
   {
     id: 0,
-    tab: 'QR & Ordering',
+    tab: 'QR Menu',
     shape: 'shape-4',
-    title: 'A menu your guests will love',
+    title: 'Mobile-First QR Menu',
     content:
-      'Every detail built for the phone — fast loading, gorgeous photography and one-tap ordering. Guests scan a QR code to browse, order and pay from their phone — no app needed.',
+      'Beautiful, mobile-first menus guests open in seconds from any QR code — no app download required. Place QR codes on tables, printed menus, and windows, and update prices anytime 24/7.',
+    image: '/src/assets/images/ui_qr_menu_visual_1797513054939.jpg',
+    imageAlt: 'Scan QR menu stand opening Bistro mobile menu',
     leftCard: {
-      label: 'QR menus',
-      value: 'Open in seconds',
-      sub: 'Beautiful, mobile-first menus from any QR code.',
+      label: 'Print-Ready QR Placement',
+      value: 'Table · Window · Menu',
+      sub: 'Guests open your menu in their browser',
     },
     rightCard: {
-      label: 'Online ordering',
-      value: 'No app needed',
-      sub: 'Guests order and check out from their own phone.',
+      label: 'Bistro Live Menu',
+      value: 'Pasta · BHD 6.5',
+      sub: 'Changes appear immediately for guests',
     },
   },
   {
     id: 1,
-    tab: 'Menu management',
+    tab: 'Reviews',
     shape: 'shape-1',
-    title: 'Menu management in minutes',
+    title: 'Guest Reviews System',
     content:
-      'Add sections, items, photo options, modifiers and dietary tags in minutes. Edit sections, items, prices and availability from the dashboard and changes go live immediately.',
+      'Capture direct guest ratings right inside the table QR experience while dining memories are fresh. Understand what guests love across your menu and build credibility trusted by restaurants.',
+    image: '/src/assets/images/ui_reviews_rating_visual_1797513054865.jpg',
+    imageAlt: 'Restaurant review summary displaying 4.9 stars and verified guest quote',
     leftCard: {
-      label: '3 min',
-      value: 'First live menu',
-      sub: 'Edit sections, items & prices anytime',
+      label: 'Post-menu rating prompt',
+      value: '4.9 ★ Guest Feedback',
+      sub: 'Collect quick star ratings per table',
     },
     rightCard: {
-      label: '24/7',
-      value: 'Always updated',
-      sub: 'Changes go live immediately across every table',
+      label: 'Loved by restaurant owners',
+      value: 'Aisha Al-Sayed',
+      sub: '“Faster for them and for us.”',
     },
   },
   {
     id: 2,
-    tab: 'Website & insights',
+    tab: 'Corporate Discount Systems',
     shape: 'shape-2',
-    title: 'Website, marketing & analytics',
+    title: 'Corporate Discount Systems',
     content:
-      'A fast, SEO-ready website that makes it easy for new guests to find you. Shareable links, QR codes and promotions turn visitors into regulars — plus reporting & analytics.',
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu with verified partner rates and shareable QR links.',
+    image: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
+    imageAlt: 'Corporate dining pass card and verified 15% company discount summary',
     leftCard: {
-      label: 'Marketing tools',
-      value: 'Links & promos',
-      sub: 'Turn visitors into regulars',
+      label: 'Partner company tiers',
+      value: 'Corporate Partner · 15% Off',
+      sub: 'Weekday Office Lunch · 10% Off',
     },
     rightCard: {
-      label: 'Reporting & analytics',
-      value: 'Live insights',
-      sub: 'See what sells, when, and where guests spend more',
+      label: 'Shareable corporate links',
+      value: 'Verified Staff Dining',
+      sub: 'Smooth weekday dining without manual checks',
+    },
+  },
+  {
+    id: 3,
+    tab: 'Loyalty Systems',
+    shape: 'shape-3',
+    title: 'Loyalty Systems',
+    content:
+      'Turn first-time table visitors into regular guests with built-in loyalty programs and recurring promotions. Track guest visits, reward milestones, and see what increases repeat order volume.',
+    image: '/src/assets/images/ui_loyalty_stamps_visual_1797513055145.jpg',
+    imageAlt: 'Digital loyalty rewards card showing 5 of 6 visits and reward unlocked',
+    leftCard: {
+      label: 'Visit stamp milestones',
+      value: '5 / 6 Visits · Reward Next',
+      sub: 'Reward regulars after table scans',
+    },
+    rightCard: {
+      label: 'Reporting & Insights',
+      value: 'Member Offer Active',
+      sub: 'See which rewards drive repeat visits',
     },
   },
 ];
-
-function FeatureVisualStage({ activeId }: { activeId: number }) {
-  if (activeId === 0) {
-    return (
-      <div className="w-full h-full bg-white p-4 sm:p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between border-b border-[#1A2420]/8 pb-3">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#01A369]/12 text-[#01A369] font-tb text-sm font-bold flex items-center justify-center">
-              B
-            </div>
-            <div>
-              <div className="font-tb text-sm font-bold text-[#1A2420]">Bistro</div>
-              <div className="text-[11px] text-[#1A2420]/60">A menu your guests will love</div>
-            </div>
-          </div>
-          <span className="text-[11px] font-semibold text-[#01A369]">Live menu</span>
-        </div>
-
-        <div className="divide-y divide-[#1A2420]/8 my-1">
-          {[
-            { name: 'Pasta', price: 'BHD 6.5' },
-            { name: 'Grilled Chicken', price: 'BHD 8.9' },
-            { name: 'Fresh Salad', price: 'BHD 4.2' },
-          ].map((dish) => (
-            <div key={dish.name} className="flex items-center justify-between py-2.5 text-sm">
-              <span className="font-medium text-[#1A2420]">{dish.name}</span>
-              <span className="font-semibold text-[#01A369] tabular-nums">{dish.price}</span>
-            </div>
-          ))}
-        </div>
-
-        <div className="text-center pt-2 border-t border-[#1A2420]/8 text-xs font-medium text-[#1A2420]/60">
-          Get started — it&apos;s free
-        </div>
-      </div>
-    );
-  }
-
-  if (activeId === 1) {
-    return (
-      <div className="w-full h-full bg-[#101A16] text-white p-4 sm:p-6 flex flex-col justify-between">
-        <div className="flex items-center justify-between">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#6FE6AF]">
-            <UtensilsCrossed className="w-4 h-4" />
-            <span>Menu management</span>
-          </div>
-          <span className="text-[11px] text-white/70">Changes go live immediately</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-2.5">
-          {[
-            { label: 'Sections & items', value: 'Pasta · Grilled Chicken' },
-            { label: 'Photo options', value: 'Mobile-first gallery' },
-            { label: 'Modifiers', value: 'Sizes & add-ons' },
-            { label: 'Dietary tags', value: 'Availability & prices' },
-          ].map((block) => (
-            <div
-              key={block.label}
-              className="rounded-xl bg-[#1C2B25] border border-white/8 p-3 flex flex-col justify-between gap-1"
-            >
-              <div className="text-[11px] font-semibold text-[#6FE6AF]">{block.label}</div>
-              <div className="text-xs font-medium text-white/90 truncate">{block.value}</div>
-            </div>
-          ))}
-        </div>
-
-        <div className="flex items-center justify-between text-[11px] text-white/70 pt-1">
-          <span>Edit directly from your dashboard</span>
-          <span className="text-[#6FE6AF] font-semibold">24/7 updated</span>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="w-full h-full bg-white p-4 sm:p-6 flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-bold uppercase tracking-wide text-[#01A369]">
-          EVERYTHING INCLUDED
-        </span>
-        <span className="text-[11px] font-medium text-[#1A2420]/60">One dashboard</span>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 my-1">
-        <div className="rounded-xl bg-[#ECF4F0] p-3 flex flex-col justify-between gap-1.5">
-          <Globe className="w-4 h-4 text-[#01A369]" />
-          <div className="font-tb text-xs font-bold text-[#1A2420]">Restaurant website</div>
-          <div className="text-[11px] text-[#1A2420]/70 leading-snug">
-            Fast, SEO-ready website for new guests.
-          </div>
-        </div>
-        <div className="rounded-xl bg-[#ECF4F0] p-3 flex flex-col justify-between gap-1.5">
-          <Megaphone className="w-4 h-4 text-[#01A369]" />
-          <div className="font-tb text-xs font-bold text-[#1A2420]">Marketing tools</div>
-          <div className="text-[11px] text-[#1A2420]/70 leading-snug">
-            Shareable links, QR codes &amp; promotions.
-          </div>
-        </div>
-        <div className="rounded-xl bg-[#101A16] text-white p-3 flex flex-col justify-between gap-1.5">
-          <BarChart3 className="w-4 h-4 text-[#6FE6AF]" />
-          <div className="font-tb text-xs font-bold text-white">Reporting &amp; analytics</div>
-          <div className="text-[11px] text-white/75 leading-snug">
-            See what sells, when &amp; where guests spend more.
-          </div>
-        </div>
-      </div>
-
-      <div className="text-[11px] font-medium text-[#1A2420]/65">
-        Powerful insights to grow independent restaurants, cafés and chains.
-      </div>
-    </div>
-  );
-}
 
 export function TabellaFeatures() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -197,7 +112,7 @@ export function TabellaFeatures() {
       const totalScrollable = el.offsetHeight - window.innerHeight;
       if (totalScrollable <= 0) return;
       const progress = Math.max(0, Math.min(0.999, -rect.top / totalScrollable));
-      const idx = Math.min(2, Math.floor(progress * 3));
+      const idx = Math.min(3, Math.floor(progress * 4));
       setActiveIdx(idx);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -210,7 +125,7 @@ export function TabellaFeatures() {
     if (el && window.innerWidth >= 1024) {
       const totalScrollable = el.offsetHeight - window.innerHeight;
       const targetTop =
-        window.scrollY + el.getBoundingClientRect().top + (totalScrollable * (idx + 0.15)) / 3;
+        window.scrollY + el.getBoundingClientRect().top + (totalScrollable * (idx + 0.15)) / 4;
       window.scrollTo({ top: targetTop, behavior: 'smooth' });
     }
   };
@@ -221,10 +136,10 @@ export function TabellaFeatures() {
     <section
       id="tb-features"
       ref={sectionRef}
-      className="relative py-16 lg:py-0 lg:h-[260vh] px-4 sm:px-8"
+      className="relative py-16 lg:py-0 lg:h-[300vh] px-4 sm:px-8"
     >
       <div className="max-w-[1280px] mx-auto lg:sticky lg:top-24 lg:py-12">
-        {/* Top Row: Left Animated Title + Right Tab Switcher */}
+        {/* Top Row: Left Animated Title + Right 4-System Tab Switcher */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
           <div className="space-y-4 max-w-[40rem]">
             <div ref={titleRef} className="relative inline-block">
@@ -239,12 +154,11 @@ export function TabellaFeatures() {
               </span>
             </div>
             <h2 className="tb-title-h2 text-[#1A2420]">
-              Run your whole restaurant from one dashboard
+              QR menus, reviews, corporate &amp; loyalty in one platform.
             </h2>
           </div>
 
-          {/* Pill Tab Switcher */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex flex-wrap items-center gap-2 pb-1">
             {FEATURES.map((feat, idx) => {
               const isSelected = activeIdx === idx;
               return (
@@ -283,7 +197,7 @@ export function TabellaFeatures() {
               {/* Left Narrative Column */}
               <div className="lg:col-span-5 space-y-5">
                 <div className="flex items-center gap-2.5">
-                  {[QrCode, Smartphone, BarChart3].map((Icon, i) => (
+                  {[QrCode, Star, Building2, Award].map((Icon, i) => (
                     <div
                       key={i}
                       className={`w-10 h-10 rounded-[0.65rem] flex items-center justify-center ${
@@ -300,20 +214,51 @@ export function TabellaFeatures() {
                 <p className="font-tb text-base text-[#1A2420]/75 leading-relaxed">
                   {active.content}
                 </p>
-                <div className="flex items-center gap-4 pt-2 text-xs font-semibold text-[#017A4F]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 text-xs font-semibold text-[#017A4F]">
                   <span className="inline-flex items-center gap-1.5">
                     <Check className="w-4 h-4" /> Changes go live immediately
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Globe className="w-4 h-4" /> EN / AR
+                    <Globe className="w-4 h-4" /> EN / العربية
                   </span>
                 </div>
               </div>
 
-              {/* Right Layered DineInMenu UI Stage + Floating UI Cards */}
-              <div className="lg:col-span-7 relative h-[280px] sm:h-[340px] flex items-center justify-center">
-                <div className="relative w-full max-w-[33rem] h-[250px] sm:h-[300px] rounded-[1.25rem] overflow-hidden shadow-lg border border-white">
-                  <FeatureVisualStage activeId={active.id} />
+              {/* Right Crisp Uncropped UI Stage + Floating UI Cards */}
+              <div className="lg:col-span-7 relative flex flex-col sm:flex-row items-center justify-center sm:h-[340px] gap-3 sm:gap-0">
+                <div className="relative w-full max-w-[33rem] h-[220px] sm:h-[310px] rounded-[1.25rem] overflow-hidden shadow-lg border border-white bg-[#ECF7F2] p-2">
+                  <img
+                    src={active.image}
+                    alt={active.imageAlt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+
+                {/* Mobile Compact Summary Cards (under sm) */}
+                <div className="grid grid-cols-1 sm:hidden gap-2.5 w-full">
+                  <div className="rounded-xl bg-white p-3 border border-[#1A2420]/8 shadow-xs">
+                    <div className="text-[10.5px] font-semibold text-[#01A369]">
+                      {active.leftCard.label}
+                    </div>
+                    <div className="font-tb text-sm font-bold text-[#1A2420] mt-0.5">
+                      {active.leftCard.value}
+                    </div>
+                    <div className="text-[10.5px] text-[#1A2420]/60 mt-0.5">
+                      {active.leftCard.sub}
+                    </div>
+                  </div>
+                  <div className="rounded-xl bg-[#101A16] text-white p-3 shadow-xs">
+                    <div className="text-[10.5px] font-semibold text-[#6FE6AF]">
+                      {active.rightCard.label}
+                    </div>
+                    <div className="font-tb text-sm font-bold mt-0.5">
+                      {active.rightCard.value}
+                    </div>
+                    <div className="text-[10.5px] text-white/65 mt-0.5">
+                      {active.rightCard.sub}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Floating Left UI Card */}
@@ -326,7 +271,7 @@ export function TabellaFeatures() {
                   <div className="text-[11px] font-semibold text-[#01A369]">
                     {active.leftCard.label}
                   </div>
-                  <div className="font-tb text-lg font-bold text-[#1A2420] mt-0.5">
+                  <div className="font-tb text-base font-bold text-[#1A2420] mt-0.5">
                     {active.leftCard.value}
                   </div>
                   <div className="text-[11px] text-[#1A2420]/60 mt-0.5">{active.leftCard.sub}</div>
@@ -342,7 +287,7 @@ export function TabellaFeatures() {
                   <div className="text-[11px] font-semibold text-[#6FE6AF]">
                     {active.rightCard.label}
                   </div>
-                  <div className="font-tb text-lg font-bold mt-0.5">
+                  <div className="font-tb text-base font-bold mt-0.5">
                     {active.rightCard.value}
                   </div>
                   <div className="text-[11px] text-white/65 mt-0.5">{active.rightCard.sub}</div>

@@ -205,7 +205,10 @@
 }
 
 @media (max-width: 767px) {
-  .tb-clip-horizontal {
+  .tb-clip-horizontal,
+  .tb-clip-vertical,
+  .tb-clip-feature-card,
+  .tb-clip-enterprise {
     clip-path: none;
     border-radius: 1.5rem;
   }

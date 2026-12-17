@@ -1,119 +1,134 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { QrCode, TrendingUp, SlidersHorizontal, ArrowLeft, Search, Check, Sparkles, Globe } from 'lucide-react';
+import { QrCode, Star, Building2, Award, Check, Globe } from 'lucide-react';
 import { ActionPillButton } from './DineMenuIcons';
 
+type TabId = 'qr-menu' | 'reviews' | 'corporate' | 'loyalty';
+
 interface TabConfig {
-  id: 'menus' | 'upsell' | 'design';
+  id: TabId;
   title: string;
   icon: React.ReactNode;
   paragraphs: string[];
-  venueName: string;
-  venueLogo: string;
-  venueLogoClass: string;
-  venueArea: string;
-  dishTitle: string;
-  dishTitleAr: string;
-  dishPrice: string;
+  previewTag: string;
+  previewHeadline: string;
+  previewBadge: string;
   image: string;
+  imageAlt: string;
   panelTitle: string;
   panelSubtitle: string;
   items: { label: string; desc: string; enabled: boolean }[];
-  wheelItems: string[];
+  chips: string[];
 }
 
 const TABS: TabConfig[] = [
   {
-    id: 'menus',
-    title: 'QR & Tablet Menus',
+    id: 'qr-menu',
+    title: 'QR Menu',
     icon: <QrCode className="w-5 h-5" />,
     paragraphs: [
-      'Launch print-ready table QR codes grouped by dining room, majlis, or terrace—or run native iPad and Android tablet menus right at the table.',
-      'Choose Quick Service tickets for counter turnarounds or Full Service open tabs that keep rounds flowing until checkout.',
+      'Beautiful, mobile-first menus guests open in seconds from any QR code — no app download required.',
+      'We give you print-ready QR codes to put on tables, menus and windows. Edit sections, items, prices and availability anytime and changes go live 24/7.',
     ],
-    venueName: 'Al Bindaira Café',
-    venueLogo: '/assets/logos/al_bindaira.png',
-    venueLogoClass: 'h-7 w-auto object-contain',
-    venueArea: 'Adliya & Seef · Bahrain',
-    dishTitle: 'Mezze & Table QR Menu',
-    dishTitleAr: 'قائمة الطعام الرقمية',
-    dishPrice: 'Table 12 · Active',
-    image: '/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg',
-    panelTitle: 'Table Zones',
-    panelSubtitle: 'Editing 18 active tables',
+    previewTag: 'QR Menu · 3 min setup',
+    previewHeadline: 'Bistro Digital Menu',
+    previewBadge: 'Always updated 24/7',
+    image: '/src/assets/images/ui_qr_menu_visual_1797513054939.jpg',
+    imageAlt: 'Scan QR menu card opening Bistro mobile menu',
+    panelTitle: 'QR Menu Controls',
+    panelSubtitle: 'Live in browser',
     items: [
-      { label: 'Main Dining QR', desc: 'Open table ticket · Multi-round', enabled: true },
-      { label: 'Majlis & Terrace QR', desc: 'BenefitPay & Apple Pay checkout', enabled: true },
-      { label: 'iPad Table Menu', desc: 'High-res dish cards & prep times', enabled: true },
+      { label: 'Print-ready table QRs', desc: 'Tables, menus & window stickers', enabled: true },
+      { label: 'Sections & photo options', desc: 'Modifiers & dietary tags in minutes', enabled: true },
+      { label: 'Instant price updates', desc: 'Changes appear immediately for guests', enabled: true },
     ],
-    wheelItems: ['QR Menus', 'Tablets', 'Majlis', 'POS Sync'],
+    chips: ['Table QR', 'EN / AR', 'No App', '24/7 Sync'],
   },
   {
-    id: 'upsell',
-    title: 'Smart Upselling',
-    icon: <TrendingUp className="w-5 h-5" />,
+    id: 'reviews',
+    title: 'Reviews',
+    icon: <Star className="w-5 h-5" />,
     paragraphs: [
-      'Raise average check size automatically with curated mezze add-ons, modifier prompts, and saffron karak or rose spritz pairings.',
-      'Highlight high-margin chef specials and run evening campaigns without reprinting a single page.',
+      'Capture direct guest ratings right inside the table QR experience while dining memories are fresh.',
+      'Understand what guests love across your menu and build lasting credibility trusted by independent restaurants, cafés and chains.',
     ],
-    venueName: 'Lumee Street Café',
-    venueLogo: '/assets/logos/lumee.png',
-    venueLogoClass: 'h-6 w-auto object-contain',
-    venueArea: 'Al Aali & Saar · Bahrain',
-    dishTitle: 'Grilled Bahraini Hammour',
-    dishTitleAr: 'هامور بحريني مشوي',
-    dishPrice: 'BHD 9.500',
-    image: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-    panelTitle: 'Upsell Rules',
-    panelSubtitle: '+24% avg check lift',
+    previewTag: 'Reviews · Guest Feedback',
+    previewHeadline: 'Direct Table Ratings',
+    previewBadge: '4.9 ★ Guest Feedback',
+    image: '/src/assets/images/ui_reviews_rating_visual_1797513054865.jpg',
+    imageAlt: 'Restaurant review summary displaying 4.9 stars and verified guest quote',
+    panelTitle: 'Review Settings',
+    panelSubtitle: 'Owner dashboard',
     items: [
-      { label: 'Karak & Rose Pairings', desc: 'Shown on main course selection', enabled: true },
-      { label: 'Mezze & Side Prompts', desc: 'Truffle labneh & fresh khubz', enabled: true },
-      { label: 'Chef Highlight Banner', desc: 'Featured weekend specials', enabled: false },
+      { label: 'Post-menu rating prompt', desc: 'Collect quick star ratings per table', enabled: true },
+      { label: 'Dish feedback tags', desc: 'Spot guest favorites & feedback early', enabled: true },
+      { label: 'Public review showcase', desc: 'Highlight trusted owner & guest quotes', enabled: false },
     ],
-    wheelItems: ['Pairings', 'Add-ons', 'Promos', 'Loyalty'],
+    chips: ['5-Star Flow', 'Dish Notes', 'Owner Insights', 'Trust'],
   },
   {
-    id: 'design',
-    title: 'Live Design & Languages',
-    icon: <SlidersHorizontal className="w-5 h-5" />,
+    id: 'corporate',
+    title: 'Corporate Discount Systems',
+    icon: <Building2 className="w-5 h-5" />,
     paragraphs: [
-      'Customize every detail of your digital menu—from layouts and typography to brand colors, halal icons, and nutrition facts.',
-      'Update prices or mark an item sold out once in your dashboard and watch changes sync across QR, tablets, and web.',
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu.',
+      'Create verified partner rates and shareable QR links so corporate guests enjoy smooth weekday dining without manual staff verification.',
     ],
-    venueName: 'Villa Mamas',
-    venueLogo: '/assets/logos/villa_mamas.png',
-    venueLogoClass: 'h-6 w-auto object-contain brightness-0',
-    venueArea: 'Saar · Bahrain',
-    dishTitle: 'Saffron Halloumi & Fig',
-    dishTitleAr: 'حلوم بالزعفران والتين',
-    dishPrice: 'BHD 4.800',
-    image: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-    panelTitle: 'Menu Styling',
-    panelSubtitle: 'AR / EN / FR active',
+    previewTag: 'Corporate Discount Systems',
+    previewHeadline: 'Company Partner Perks',
+    previewBadge: '15% Corporate Rate',
+    image: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
+    imageAlt: 'Corporate dining pass card and verified 15% company discount bill summary',
+    panelTitle: 'Corporate Rules',
+    panelSubtitle: 'Partner access',
     items: [
-      { label: 'Arabic RTL & English', desc: 'Detects guest phone language', enabled: true },
-      { label: 'Halal & Calorie Badges', desc: 'GF, Vegan & allergen tags', enabled: true },
-      { label: 'Instant 86 Stock Sync', desc: 'Hides sold-out items live', enabled: true },
+      { label: 'Partner company tiers', desc: 'Dedicated rates per corporate group', enabled: true },
+      { label: 'Shareable corporate links', desc: 'Track corporate redemptions cleanly', enabled: true },
+      { label: 'Weekday lunch schedules', desc: 'Apply corporate offers automatically', enabled: true },
     ],
-    wheelItems: ['Layouts', 'Arabic RTL', 'Colors', 'Allergens'],
+    chips: ['Partner Tiers', 'Lunch Offers', 'QR Links', 'Verified'],
+  },
+  {
+    id: 'loyalty',
+    title: 'Loyalty Systems',
+    icon: <Award className="w-5 h-5" />,
+    paragraphs: [
+      'Turn first-time table visitors into regular guests with built-in loyalty programs and recurring promotions.',
+      'Track guest visits, reward milestones, and see what promotions genuinely increase repeat order volume.',
+    ],
+    previewTag: 'Loyalty Systems · Retention',
+    previewHeadline: 'Repeat Guest Rewards',
+    previewBadge: '5/6 Visits · Reward Next',
+    image: '/src/assets/images/ui_loyalty_stamps_visual_1797513055145.jpg',
+    imageAlt: 'Digital loyalty rewards card with emerald visit checkmarks and gift reward',
+    panelTitle: 'Loyalty Controls',
+    panelSubtitle: 'Built-in growth',
+    items: [
+      { label: 'Visit stamp milestones', desc: 'Reward regulars after 5 table scans', enabled: true },
+      { label: 'Member-only promotions', desc: 'Share seasonal offers with regulars', enabled: true },
+      { label: 'Redemption tracking', desc: 'See which rewards drive repeat visits', enabled: false },
+    ],
+    chips: ['Stamps', 'Promotions', 'Regulars', 'Analytics'],
   },
 ];
 
 export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void }) {
-  const [activeTabId, setActiveTabId] = useState<'menus' | 'upsell' | 'design'>('menus');
+  const [activeTabId, setActiveTabId] = useState<TabId>('qr-menu');
   const [toggles, setToggles] = useState<Record<string, boolean>>({
-    'Main Dining QR': true,
-    'Majlis & Terrace QR': true,
-    'iPad Table Menu': true,
-    'Karak & Rose Pairings': true,
-    'Mezze & Side Prompts': true,
-    'Chef Highlight Banner': false,
-    'Arabic RTL & English': true,
-    'Halal & Calorie Badges': true,
-    'Instant 86 Stock Sync': true,
+    'Print-ready table QRs': true,
+    'Sections & photo options': true,
+    'Instant price updates': true,
+    'Post-menu rating prompt': true,
+    'Dish feedback tags': true,
+    'Public review showcase': false,
+    'Partner company tiers': true,
+    'Shareable corporate links': true,
+    'Weekday lunch schedules': true,
+    'Visit stamp milestones': true,
+    'Member-only promotions': true,
+    'Redemption tracking': false,
   });
-  const [activeWheelIndex, setActiveWheelIndex] = useState(0);
+  const [activeChipIndex, setActiveChipIndex] = useState(0);
   const [pulseStep, setPulseStep] = useState(0);
 
   const activeTab = TABS.find((t) => t.id === activeTabId) || TABS[0];
@@ -138,44 +153,47 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 'some' }}
           transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-[620px] mx-auto mb-10 sm:mb-16"
+          className="text-center max-w-[650px] mx-auto mb-10 sm:mb-16"
         >
+          <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#017A4F] mb-2">
+            Everything Included
+          </div>
           <h2 className="font-display text-[28px] sm:text-[46px] font-bold tracking-[-0.03em] leading-[1.08] text-[#0A0A0A] text-balance">
-            The ultimate toolkit for restaurants.
+            Run your whole restaurant from one dashboard.
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[16px] text-neutral-600 leading-relaxed">
-            DineMenu gives you everything you need to launch interactive QR, tablet, and online menus—from tableside ordering to Foodics sync and upsells, all in one place.
+            Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
           </p>
           <div className="mt-5 sm:mt-7 flex justify-center">
-            <ActionPillButton label="How it works" variant="black" onClick={onOpenFeatures} />
+            <ActionPillButton label="See how it works" variant="black" onClick={onOpenFeatures} />
           </div>
         </motion.div>
 
-        {/* 2-Column Split: Vertical Feature Tabs + Right Animated Presentation */}
+        {/* 2-Column Split: Vertical Feature Tabs + Right Interactive Presentation */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-12 items-center">
-          {/* Left Tabs */}
-          <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-6">
+          {/* Left 4 Feature Tabs */}
+          <div className="lg:col-span-5 min-w-0 space-y-4 sm:space-y-5">
             {TABS.map((tab) => {
               const isActive = tab.id === activeTabId;
               return (
                 <div
                   key={tab.id}
                   className={`transition-opacity duration-200 ${
-                    isActive ? 'opacity-100' : 'opacity-55 hover:opacity-85'
+                    isActive ? 'opacity-100' : 'opacity-60 hover:opacity-90'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => {
                       setActiveTabId(tab.id);
-                      setActiveWheelIndex(0);
+                      setActiveChipIndex(0);
                     }}
                     className="w-full flex items-center gap-3.5 text-left py-1 cursor-pointer group"
                   >
                     <span className={isActive ? 'text-[#01A369]' : 'text-neutral-500 group-hover:text-[#01A369]'}>
                       {tab.icon}
                     </span>
-                    <span className="font-display text-[17px] sm:text-[22px] font-bold tracking-tight text-[#0A0A0A]">
+                    <span className="font-display text-[17px] sm:text-[21px] font-bold tracking-tight text-[#0A0A0A]">
                       {tab.title}
                     </span>
                   </button>
@@ -186,7 +204,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                        className="mt-3 pl-0 sm:pl-8 space-y-3 text-[13.5px] text-neutral-600 leading-relaxed"
+                        className="mt-2.5 pl-0 sm:pl-8 space-y-2.5 text-[13.5px] text-neutral-600 leading-relaxed"
                       >
                         {tab.paragraphs.map((p, idx) => (
                           <p key={idx}>{p}</p>
@@ -199,100 +217,68 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
             })}
           </div>
 
-          {/* Right Animated Presentation Showcase */}
+          {/* Right Mint-Framed Dual Live Preview Cards */}
           <div className="lg:col-span-7 min-w-0">
             <div className="relative rounded-[22px] sm:rounded-[28px] bg-gradient-to-br from-[#D1FAE5] via-[#B4F4D7] to-[#8EEAC0] p-3.5 sm:p-7 min-h-0 sm:min-h-[410px] flex flex-col sm:grid sm:grid-cols-12 gap-4 items-stretch sm:items-center overflow-hidden">
-              {/* Left Animated Bahrain Restaurant Live Card */}
+              {/* Left Bistro + Relevant System Photo Card */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeTab.id}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                   className="w-full sm:col-span-6 rounded-2xl bg-white border border-black/8 shadow-[0_18px_40px_rgba(0,0,0,0.12)] overflow-hidden"
                 >
-                  {/* Real Restaurant Logo & DineMenu Logo Header */}
-                  <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-neutral-100 bg-[#FAFCFB]">
+                  <div className="flex items-center justify-between px-4 py-2.5 border-b border-neutral-100 bg-[#FAFCFB]">
                     <div className="flex items-center gap-2 min-w-0">
-                      <img
-                        src={activeTab.venueLogo}
-                        alt={activeTab.venueName}
-                        referrerPolicy="no-referrer"
-                        className={activeTab.venueLogoClass}
-                      />
-                      <span className="text-[9.5px] text-[#017A4F] font-medium truncate">
-                        {activeTab.venueArea}
+                      <span className="w-6 h-6 rounded-md bg-[#ECFDF5] text-[#017A4F] font-display text-xs font-extrabold flex items-center justify-center shrink-0">
+                        B
                       </span>
+                      <div className="min-w-0">
+                        <div className="font-display text-xs font-bold text-[#0A0A0A]">Bistro</div>
+                        <div className="text-[9.5px] text-neutral-500 truncate">{activeTab.previewTag}</div>
+                      </div>
                     </div>
-                    <img
-                      src="/assets/aistudio/dine-menu-logo-_5__55f094a1.png"
-                      alt="DineMenu"
-                      referrerPolicy="no-referrer"
-                      className="h-4.5 w-auto object-contain shrink-0"
-                    />
+                    <Globe className="w-3.5 h-3.5 text-[#01A369] shrink-0" />
                   </div>
 
-                  {/* Real Food / Table Photo with Animated Overlay */}
-                  <div className="relative h-[160px] sm:h-[168px] w-full overflow-hidden bg-[#0F172A]">
-                    <motion.img
-                      src={activeTab.image}
-                      alt={`${activeTab.dishTitle} at ${activeTab.venueName}`}
-                      referrerPolicy="no-referrer"
-                      animate={{ scale: pulseStep === 1 ? 1.05 : 1 }}
-                      transition={{ duration: 2.2, ease: 'easeInOut' }}
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-
-                    {/* Animated Live Feature Callout inside Photo */}
-                    <motion.div
-                      animate={{ y: pulseStep === 1 ? -3 : 0 }}
-                      transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute bottom-2.5 inset-x-3 flex items-end justify-between gap-2 text-white"
-                    >
+                  {/* Matched Crisp UI Visual with Zero Cropping */}
+                  <div className="p-2.5 bg-[#ECF7F2]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#ECF7F2]">
+                      <motion.img
+                        src={activeTab.image}
+                        alt={activeTab.imageAlt}
+                        referrerPolicy="no-referrer"
+                        animate={{ scale: pulseStep === 1 ? 1.02 : 1 }}
+                        transition={{ duration: 2.2, ease: 'easeInOut' }}
+                        className="w-full h-full object-contain"
+                      />
+                    </div>
+                    <div className="mt-2 px-1 flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="font-display text-[13px] font-bold leading-tight truncate">
-                          {activeTab.id === 'design' && pulseStep === 1
-                            ? activeTab.dishTitleAr
-                            : activeTab.dishTitle}
+                        <div className="font-display text-[12.5px] font-bold text-[#0A0A0A] leading-tight truncate">
+                          {activeTab.previewHeadline}
                         </div>
-                        <div className="text-[10.5px] text-[#6EE7B7] font-semibold tabular-nums mt-0.5">
-                          {activeTab.dishPrice}
+                        <div className="text-[10.5px] text-[#017A4F] font-semibold mt-0.5">
+                          {activeTab.previewBadge}
                         </div>
                       </div>
-                      <span className="px-2 py-1 rounded-md bg-white/95 text-[#0A0A0A] text-[9.5px] font-bold shrink-0 inline-flex items-center gap-1">
-                        {activeTab.id === 'menus' && (
-                          <>
-                            <QrCode className="w-3 h-3 text-[#01A369]" />
-                            <span>Scanned</span>
-                          </>
-                        )}
-                        {activeTab.id === 'upsell' && (
-                          <>
-                            <Sparkles className="w-3 h-3 text-[#01A369]" />
-                            <span>+Karak BHD 1.8</span>
-                          </>
-                        )}
-                        {activeTab.id === 'design' && (
-                          <>
-                            <Globe className="w-3 h-3 text-[#01A369]" />
-                            <span>{pulseStep === 1 ? 'العربية' : 'English'}</span>
-                          </>
-                        )}
+                      <span className="px-2 py-0.5 rounded-md bg-white text-[#0A0A0A] border border-black/8 text-[9.5px] font-bold shrink-0">
+                        {activeTab.chips[activeChipIndex]}
                       </span>
-                    </motion.div>
+                    </div>
                   </div>
 
-                  {/* Interactive Mode Chips below photo (clean, never obscuring anything) */}
+                  {/* Interactive Module Chips */}
                   <div className="p-3 bg-white flex flex-wrap items-center justify-between gap-1.5">
-                    {activeTab.wheelItems.map((w, idx) => (
+                    {activeTab.chips.map((w, idx) => (
                       <button
                         key={w}
                         type="button"
-                        onClick={() => setActiveWheelIndex(idx)}
+                        onClick={() => setActiveChipIndex(idx)}
                         className={`px-2 py-1 rounded-md text-[10px] font-semibold cursor-pointer transition-colors ${
-                          activeWheelIndex === idx
+                          activeChipIndex === idx
                             ? 'bg-[#01A369] text-white'
                             : 'bg-neutral-100 text-neutral-600 hover:bg-[#D1FAE5]'
                         }`}
@@ -304,7 +290,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                 </motion.div>
               </AnimatePresence>
 
-              {/* Right Crisp Inspector Window (Zero Overlap, Full Legibility) */}
+              {/* Right Settings Panel */}
               <AnimatePresence mode="wait">
                 <motion.div
                   key={`${activeTab.id}-panel`}
@@ -315,19 +301,18 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                   className="w-full sm:col-span-6 rounded-2xl bg-white shadow-[0_20px_50px_rgba(0,0,0,0.12)] border border-black/5 overflow-hidden"
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-100 bg-[#FAFAFA]">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-neutral-700">
-                      <ArrowLeft className="w-3 h-3" />
-                      {activeTab.venueName}
+                    <span className="text-[11px] font-semibold text-neutral-700">
+                      DineInMenu Dashboard
                     </span>
-                    <Search className="w-3.5 h-3.5 text-neutral-400" />
+                    <span className="text-[10px] font-semibold text-[#01A369]">Live</span>
                   </div>
 
                   <div className="p-4">
-                    <div className="flex items-baseline justify-between mb-3">
-                      <h3 className="font-display text-[17px] font-bold text-[#0A0A0A]">
+                    <div className="flex items-baseline justify-between gap-2.5 mb-3">
+                      <h3 className="font-display text-[15.5px] font-bold leading-tight text-[#0A0A0A]">
                         {activeTab.panelTitle}
                       </h3>
-                      <span className="text-[10px] font-semibold text-[#01A369]">
+                      <span className="text-[10px] font-semibold text-[#01A369] whitespace-nowrap shrink-0">
                         {activeTab.panelSubtitle}
                       </span>
                     </div>
@@ -369,9 +354,9 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                     <div className="mt-3 pt-2.5 border-t border-neutral-100 flex items-center justify-between text-[10.5px] text-neutral-500">
                       <span className="inline-flex items-center gap-1 text-[#017A4F] font-semibold">
                         <Check className="w-3.5 h-3.5" />
-                        Live on table QR
+                        Saved immediately
                       </span>
-                      <span>Mode: {activeTab.wheelItems[activeWheelIndex]}</span>
+                      <span>Active: {activeTab.chips[activeChipIndex]}</span>
                     </div>
                   </div>
                 </motion.div>

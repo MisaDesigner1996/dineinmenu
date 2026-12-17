@@ -1,8 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
-import { QrCode, UtensilsCrossed, Sparkles, Check, ArrowUpRight, Smartphone, Languages } from 'lucide-react';
+import {
+  QrCode,
+  Star,
+  Building2,
+  Award,
+  Check,
+  ArrowUpRight,
+  Languages,
+} from 'lucide-react';
 import { DineMenuIconMark } from '../DineMenuIcons';
-import { HandDrawnOval, TabellaHamburger, TabellaShape } from './TabellaShapes';
+import { HandDrawnOval, TabellaHamburger, TabellaShape, TabellaModalMode } from './TabellaShapes';
 
 const NAV_ITEMS = [
   { id: 'features', label: 'Features' },
@@ -14,7 +22,7 @@ export function TabellaHeader({
   onOpenModal,
   onSwitchDesign,
 }: {
-  onOpenModal: (mode: 'waitlist' | 'enterprise' | 'login') => void;
+  onOpenModal: (mode: Exclude<TabellaModalMode, null>) => void;
   onSwitchDesign: (opt: 'option1' | 'option2' | 'option3') => void;
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -44,7 +52,7 @@ export function TabellaHeader({
         visible ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      {/* Slim Option Switcher Strip + DineInMenuApp Announcement */}
+      {/* Slim Option Switcher Strip + Exact Option 1 Announcement */}
       <div className="bg-[#101A16] text-white px-4 py-1.5 text-[11px]">
         <div className="max-w-[1280px] mx-auto flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-1 bg-white/10 rounded px-1 py-0.5">
@@ -63,9 +71,14 @@ export function TabellaHeader({
               </button>
             ))}
           </div>
-          <span className="text-white/85 hidden sm:inline">
-            <strong className="text-[#6FE6AF]">New</strong> — guest online ordering is live
-          </span>
+          <button
+            type="button"
+            onClick={() => onOpenModal('waitlist')}
+            className="text-white/85 hidden sm:inline hover:underline underline-offset-4 cursor-pointer"
+          >
+            <strong className="text-[#6FE6AF]">New</strong> — guest online ordering is live ·{' '}
+            <span className="underline">Start free</span>
+          </button>
         </div>
       </div>
 
@@ -79,7 +92,7 @@ export function TabellaHeader({
           >
             <DineMenuIconMark size={24} />
             <span className="font-tb text-[18px] tracking-[-0.02em] leading-none text-[#01A369]">
-              <span className="font-medium">DineIn</span>
+              <span className="font-medium text-[#1A2420]">DineIn</span>
               <span className="font-bold">Menu</span>
             </span>
           </a>
@@ -168,7 +181,7 @@ export function TabellaHeader({
               Contact
             </button>
           </nav>
-          <div className="mt-2 flex items-center justify-between gap-3 pt-1">
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2.5 pt-1">
             <button
               type="button"
               onClick={() => setLang((l) => (l === 'EN' ? 'AR' : 'EN'))}
@@ -193,7 +206,7 @@ export function TabellaHeader({
                 setMobileOpen(false);
                 onOpenModal('waitlist');
               }}
-              className="flex-1 py-3 rounded-full bg-[#6FE6AF] hover:bg-[#01A369] text-[#1A2420] hover:text-white font-tb text-sm font-semibold transition-colors cursor-pointer"
+              className="flex-1 min-w-[120px] py-3 rounded-full bg-[#6FE6AF] hover:bg-[#01A369] text-[#1A2420] hover:text-white font-tb text-sm font-semibold transition-colors cursor-pointer"
             >
               Get started
             </button>
@@ -207,7 +220,7 @@ export function TabellaHeader({
 export function TabellaHero({
   onOpenModal,
 }: {
-  onOpenModal: (mode: 'waitlist' | 'enterprise') => void;
+  onOpenModal: (mode: Exclude<TabellaModalMode, null>) => void;
 }) {
   return (
     <section className="pt-8 sm:pt-14 pb-12 sm:pb-20 px-4 sm:px-8">
@@ -240,7 +253,7 @@ export function TabellaHero({
             className="lg:col-span-5 space-y-5 lg:pb-1"
           >
             <div className="flex items-center gap-2.5">
-              {[QrCode, UtensilsCrossed, Sparkles].map((Icon, i) => (
+              {[QrCode, Star, Building2, Award].map((Icon, i) => (
                 <div
                   key={i}
                   className="w-10 h-10 rounded-[0.65rem] bg-[#ECF4F0] text-[#017A4F] flex items-center justify-center"
@@ -265,7 +278,7 @@ export function TabellaHero({
                 href="#tb-benefits"
                 className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-[#1A2420]/15 hover:border-[#01A369] text-[#1A2420] font-tb text-sm font-medium transition-colors"
               >
-                See how it works
+                See how it works →
               </a>
             </div>
             <p className="font-tb text-xs font-medium text-[#1A2420]/60">
@@ -274,40 +287,40 @@ export function TabellaHero({
           </motion.div>
         </div>
 
-        {/* Exact Tabella 6-Cell Staggered Bento Visual Grid with 100% DineInMenuApp Content */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 auto-rows-[190px] sm:auto-rows-[230px]">
-          {/* Cell 1: Animated Live QR Scan Card */}
+        {/* Exact Tabella 6-Cell Staggered Bento Grid with 100% Option 1 Content & Clear Visuals */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:auto-rows-[240px]">
+          {/* Cell 1: QR Menu Visual Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="rounded-[1.25rem] bg-[#ECF4F0] p-4 sm:p-5 flex flex-col justify-between overflow-hidden relative"
+            className="order-1 sm:order-1 lg:order-none min-h-[215px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#ECF7F2] p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden relative"
           >
             <div className="flex items-center justify-between text-xs font-semibold text-[#017A4F]">
-              <span>QR menus</span>
+              <span>QR Menu</span>
               <span>EN / AR</span>
             </div>
-            <div className="mx-auto relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white shadow-sm flex items-center justify-center">
-              <QrCode className="w-12 h-12 sm:w-14 sm:h-14 text-[#1A2420]" />
-              <motion.div
-                animate={{ y: [-26, 26, -26] }}
-                transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-x-2 h-0.5 bg-[#01A369] shadow-[0_0_8px_#01A369]"
+            <div className="relative flex-1 min-h-0 my-1.5 rounded-xl overflow-hidden bg-[#ECF7F2]">
+              <img
+                src="/src/assets/images/ui_qr_menu_visual_1797513054939.jpg"
+                alt="Scan QR menu stand opening Bistro digital menu"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
               />
             </div>
-            <div className="text-[11px] font-medium text-[#1A2420]/70 text-center">
+            <div className="text-[11px] font-medium text-[#1A2420]/75 text-center">
               0 app download required
             </div>
           </motion.div>
 
-          {/* Cell 2 (col-span-2): Wide Bistro Live Menu Showcase (Exact dinemenuapp.com/en Card) */}
+          {/* Cell 2 (col-span-2): Wide Bistro Live Menu Showcase */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.35 }}
-            className="col-span-2 rounded-[1.25rem] bg-[#101A16] relative overflow-hidden p-4 sm:p-6 flex flex-col justify-between text-white"
+            className="order-2 sm:order-3 lg:order-none sm:col-span-2 min-h-[220px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#101A16] relative overflow-hidden p-4 sm:p-6 flex flex-col justify-between gap-3 text-white"
           >
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-[#6FE6AF] text-[#101A16] font-tb text-sm font-bold flex items-center justify-center shrink-0">
                   B
@@ -327,19 +340,37 @@ export function TabellaHero({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
-              <div className="sm:col-span-9 rounded-xl bg-white text-[#1A2420] px-3.5 py-2.5 shadow-sm divide-y divide-[#1A2420]/8">
-                <div className="flex items-center justify-between text-xs py-1">
-                  <span className="font-medium">Pasta</span>
-                  <span className="font-semibold text-[#01A369] tabular-nums">BHD 6.5</span>
-                </div>
-                <div className="flex items-center justify-between text-xs py-1">
-                  <span className="font-medium">Grilled Chicken</span>
-                  <span className="font-semibold text-[#01A369] tabular-nums">BHD 8.9</span>
-                </div>
-                <div className="flex items-center justify-between text-xs py-1">
-                  <span className="font-medium">Fresh Salad</span>
-                  <span className="font-semibold text-[#01A369] tabular-nums">BHD 4.2</span>
-                </div>
+              <div className="sm:col-span-9 rounded-xl bg-white text-[#1A2420] px-3.5 py-2 shadow-sm divide-y divide-[#1A2420]/8">
+                {[
+                  {
+                    name: 'Pasta',
+                    price: 'BHD 6.5',
+                    img: '/src/assets/images/bistro_pasta_plate_1797512217966.jpg',
+                  },
+                  {
+                    name: 'Grilled Chicken',
+                    price: 'BHD 8.9',
+                    img: '/src/assets/images/bistro_grilled_chicken_1797512218558.jpg',
+                  },
+                  {
+                    name: 'Fresh Salad',
+                    price: 'BHD 4.2',
+                    img: '/src/assets/images/bistro_fresh_salad_1797512220508.jpg',
+                  },
+                ].map((dish) => (
+                  <div key={dish.name} className="flex items-center justify-between text-xs py-1">
+                    <div className="flex items-center gap-2">
+                      <img
+                        src={dish.img}
+                        alt={dish.name}
+                        referrerPolicy="no-referrer"
+                        className="w-5 h-5 rounded object-cover"
+                      />
+                      <span className="font-medium">{dish.name}</span>
+                    </div>
+                    <span className="font-semibold text-[#01A369] tabular-nums">{dish.price}</span>
+                  </div>
+                ))}
               </div>
 
               <div className="hidden sm:flex sm:col-span-3 items-end justify-end gap-1 h-14 pb-1">
@@ -357,82 +388,84 @@ export function TabellaHero({
             </div>
           </motion.div>
 
-          {/* Cell 3: Online Ordering Dark Card */}
+          {/* Cell 3: Guest Reviews System Dark Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.45 }}
-            className="rounded-[1.25rem] bg-[#101A16] text-white p-4 sm:p-5 flex flex-col justify-between"
+            className="order-3 sm:order-2 lg:order-none min-h-[215px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#101A16] text-white p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden"
           >
             <div className="flex items-center justify-between text-[11px] text-[#6FE6AF]">
               <span className="inline-flex items-center gap-1 font-semibold">
-                <Smartphone className="w-3.5 h-3.5" /> Online ordering
+                <Star className="w-3.5 h-3.5 fill-current" /> Reviews
               </span>
-              <span>Browser</span>
+              <span>4.9 ★</span>
             </div>
-            <div>
-              <div className="font-tb text-base sm:text-lg font-semibold text-white leading-snug">
-                Browse, order and pay
-              </div>
-              <p className="text-[11px] text-white/70 mt-1 leading-snug">
-                Guests order and check out from their own phone — no app needed.
-              </p>
+            <div className="relative flex-1 min-h-0 my-1.5 rounded-xl overflow-hidden bg-[#ECF7F2]">
+              <img
+                src="/src/assets/images/ui_reviews_rating_visual_1797513054865.jpg"
+                alt="Restaurant review summary displaying 4.9 stars and guest quote"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="flex items-center justify-between text-[11px] text-white/75">
-              <span>Built for the phone</span>
-              <span className="font-semibold text-[#6FE6AF]">One-tap</span>
+            <div className="flex items-center justify-between text-[11px] text-white/80">
+              <span>Guest Reviews System</span>
+              <span className="font-semibold text-[#6FE6AF]">5-Star</span>
             </div>
           </motion.div>
 
-          {/* Cell 4: Reporting & Analytics + Menu Management Card */}
+          {/* Cell 4: Corporate Discount Systems Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.55 }}
-            className="rounded-[1.25rem] bg-[#ECF4F0] p-4 sm:p-5 relative overflow-hidden flex flex-col justify-between"
+            className="order-4 sm:order-4 lg:order-none min-h-[215px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#ECF7F2] p-3.5 sm:p-4 relative overflow-hidden flex flex-col justify-between"
           >
             <div className="flex items-center justify-between text-[11px] font-semibold text-[#017A4F]">
-              <span>Reporting &amp; analytics</span>
-              <Sparkles className="w-4 h-4 text-[#01A369] shrink-0" />
+              <span>Corporate Discounts</span>
+              <Building2 className="w-4 h-4 text-[#01A369] shrink-0" />
             </div>
-            <div className="space-y-1.5">
-              <div className="rounded-lg bg-white px-2.5 py-2 border border-[#1A2420]/6">
-                <div className="text-[10px] font-semibold text-[#01A369]">Menu management</div>
-                <div className="text-[11px] font-medium text-[#1A2420] leading-snug">
-                  Sections, items, photo options, modifiers &amp; dietary tags
-                </div>
-              </div>
+            <div className="relative flex-1 min-h-0 my-1.5 rounded-xl overflow-hidden bg-[#ECF7F2]">
+              <img
+                src="/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg"
+                alt="Corporate dining pass card with 15% discount applied"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="text-[11px] font-medium text-[#1A2420]/70">
-              See what sells, when, and where guests spend more.
+            <div className="text-[11px] font-medium text-[#1A2420]/75 truncate">
+              Corporate Partner · 15% Off
             </div>
           </motion.div>
 
-          {/* Cell 5: Start Free Mint Card */}
+          {/* Cell 5: Loyalty Systems Mint Card */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.65 }}
-            className="rounded-[1.25rem] bg-[#6FE6AF] text-[#101A16] p-4 sm:p-5 flex flex-col justify-between"
+            className="order-5 sm:order-5 lg:order-none min-h-[215px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#6FE6AF] text-[#101A16] p-3.5 sm:p-4 flex flex-col justify-between overflow-hidden"
           >
             <div className="flex items-center justify-between text-xs font-semibold">
               <span className="inline-flex items-center gap-1">
-                <UtensilsCrossed className="w-3.5 h-3.5" /> DineInMenu
+                <Award className="w-3.5 h-3.5" /> Loyalty Systems
               </span>
-              <span>Free plan</span>
+              <span>5/6 Visits</span>
             </div>
-            <div>
-              <div className="font-caveat text-xl text-[#017A4F]">Get started — it&apos;s free</div>
-              <div className="font-tb text-2xl sm:text-3xl font-semibold mt-0.5">
-                Start free
-              </div>
+            <div className="relative flex-1 min-h-0 my-1.5 rounded-xl overflow-hidden bg-[#ECF7F2]">
+              <img
+                src="/src/assets/images/ui_loyalty_stamps_visual_1797513055145.jpg"
+                alt="Digital loyalty stamp card showing 5 of 6 visits"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="grid grid-cols-3 gap-1.5 text-center text-[11px] font-semibold">
+            <div className="grid grid-cols-3 gap-1.5 text-center text-[10.5px] font-semibold">
               {['3 min', '0 apps', '24/7'].map((t, i) => (
                 <div
                   key={t}
-                  className={`py-1.5 rounded-lg ${
-                    i === 0 ? 'bg-[#101A16] text-white' : 'bg-white/75 text-[#101A16]'
+                  className={`py-1 rounded-lg ${
+                    i === 0 ? 'bg-[#101A16] text-white' : 'bg-white/80 text-[#101A16]'
                   }`}
                 >
                   {t}
@@ -446,24 +479,24 @@ export function TabellaHero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.75 }}
-            className="col-span-2 rounded-[1.25rem] bg-[#ECF4F0] p-4 sm:p-6 flex flex-col justify-between"
+            className="order-6 sm:order-6 lg:order-none sm:col-span-2 min-h-[215px] sm:min-h-[235px] lg:min-h-0 rounded-[1.25rem] bg-[#ECF4F0] p-4 sm:p-6 flex flex-col justify-between gap-3"
           >
             <div className="flex items-center justify-between">
               <div>
                 <div className="text-xs font-semibold text-[#017A4F]">EVERYTHING INCLUDED</div>
                 <div className="font-tb text-lg sm:text-xl font-semibold text-[#1A2420]">
-                  Run your whole restaurant from one dashboard
+                  Run your whole restaurant from one dashboard.
                 </div>
               </div>
-              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-[#017A4F]">
+              <span className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-[#017A4F] shrink-0">
                 <Check className="w-4 h-4" /> 24/7 updated
               </span>
             </div>
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {[
-                { title: 'QR menus', sub: 'Open in seconds', meta: 'Any QR code' },
-                { title: 'Restaurant website', sub: 'Fast & SEO-ready', meta: 'Easy to find' },
-                { title: 'Marketing tools', sub: 'Links & promos', meta: 'Guests to regulars' },
+                { title: 'QR Menu', sub: 'Print-ready QRs', meta: '0 app needed' },
+                { title: 'Reviews', sub: 'Table feedback', meta: 'Trusted proof' },
+                { title: 'Corporate & Loyalty', sub: 'Rates & milestones', meta: 'Repeat regulars' },
               ].map((card, i) => (
                 <motion.div
                   key={card.title}
@@ -526,7 +559,6 @@ export function TabellaBenefits() {
     <section id="tb-benefits" className="relative py-16 sm:py-24 px-4 sm:px-8 overflow-x-clip">
       <div className="max-w-[1280px] mx-auto relative">
         <div className="flex flex-col md:flex-row justify-between gap-8 md:gap-12 relative z-10">
-          {/* Left Subtitle with Animated SVG Oval */}
           <div ref={titleRef} className="relative shrink-0 pt-2">
             <HandDrawnOval
               active={titleInView}
@@ -539,13 +571,12 @@ export function TabellaBenefits() {
             </h2>
           </div>
 
-          {/* Right Editorial Copy + Exact 3 Stats from dinemenuapp.com/en */}
           <div className="max-w-[52rem] lg:mr-20">
             <p className="font-tb text-xl sm:text-2xl font-medium text-[#1A2420] leading-[145%]">
-              Stop juggling separate tools. DineInMenu brings your menu, ordering, website and insights together. Trusted by independent restaurants, cafés and chains.
+              Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together. Trusted by independent restaurants, cafés and chains.
             </p>
 
-            <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row gap-8 sm:gap-10">
+            <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
               <MetricStatCard
                 shape="shape-1"
                 valueLabel="3 min"

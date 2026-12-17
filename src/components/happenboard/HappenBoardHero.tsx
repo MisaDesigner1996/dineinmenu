@@ -4,13 +4,15 @@ import {
   Play,
   Globe,
   Search,
-  ShoppingBag,
-  ChevronDown,
-  Bot,
-  UtensilsCrossed,
-  LayoutTemplate,
+  QrCode,
+  Star,
+  Building2,
+  Award,
+  Check,
+  Menu,
+  X,
 } from 'lucide-react';
-import { DineMenuIconMark } from '../DineMenuIcons';
+import { DineMenuIconMark, DineInMenuWordmark } from '../DineMenuIcons';
 import { ModalKind } from '../Modals';
 
 interface HappenBoardHeroProps {
@@ -19,143 +21,113 @@ interface HappenBoardHeroProps {
   onSwitchDesign: (opt: 'option1' | 'option2' | 'option3') => void;
 }
 
-type StudioTab =
-  | 'DineMenu IQ'
-  | 'Marketing Hub'
-  | 'Menu Engineering'
-  | 'Menu Manager'
-  | 'Website Builder'
-  | 'Media Studio'
-  | 'Reporting';
+type SystemTabId = 'QR Menu' | 'Reviews' | 'Corporate Discount Systems' | 'Loyalty Systems';
 
-const STUDIO_TABS: {
-  id: StudioTab;
+const SYSTEM_TABS: {
+  id: SystemTabId;
+  shortLabel: string;
   title: string;
   subtitle: string;
   metric: string;
+  image: string;
+  imageAlt: string;
   cards: { label: string; value: string; badge: string; img?: string }[];
 }[] = [
   {
-    id: 'Menu Manager',
-    title: 'Your Menu Online in Minutes',
-    subtitle: 'Snap a photo of your paper menu and AI builds a polished, multilingual QR menu with descriptions, prices & allergens.',
-    metric: '18 tables live · EN / AR',
+    id: 'QR Menu',
+    shortLabel: 'QR Menu',
+    title: 'Mobile-First QR Menu',
+    subtitle:
+      'Beautiful, mobile-first menus guests open in seconds from any QR code — no app download required. Print-ready QR codes for tables, menus and windows.',
+    metric: '3 min setup · Live 24/7',
+    image: '/src/assets/images/ui_qr_menu_visual_1797513054939.jpg',
+    imageAlt: 'Scan QR menu card opening Bistro mobile digital menu',
     cards: [
       {
-        label: 'Grilled Hammour Machboos',
-        value: 'BHD 9.500',
-        badge: 'QR + Tablet',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
+        label: 'Pasta',
+        value: 'BHD 6.5',
+        badge: 'Table QR',
+        img: '/src/assets/images/bistro_pasta_plate_1797512217966.jpg',
       },
       {
-        label: 'Saffron Halloumi & Fig',
-        value: 'BHD 4.800',
-        badge: 'Halal · GF',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
+        label: 'Grilled Chicken',
+        value: 'BHD 8.9',
+        badge: 'Window QR',
+        img: '/src/assets/images/bistro_grilled_chicken_1797512218558.jpg',
       },
       {
-        label: 'Cardamom Karak Spritz',
-        value: 'BHD 2.400',
-        badge: 'Best Seller',
-        img: '/src/assets/images/bahrain_drink_karak_1795865920081.jpg',
+        label: 'Fresh Salad',
+        value: 'BHD 4.2',
+        badge: 'Menu QR',
+        img: '/src/assets/images/bistro_fresh_salad_1797512220508.jpg',
       },
     ],
   },
   {
-    id: 'DineMenu IQ',
-    title: 'Your AI Restaurant Agent',
-    subtitle: 'Ask "Why did sales dip on Tuesday?" or "Which dish has the best margin?" and get answers backed by live sales data.',
-    metric: 'IQ Confidence · 98%',
+    id: 'Reviews',
+    shortLabel: 'Reviews',
+    title: 'Guest Reviews System',
+    subtitle:
+      'Capture direct guest ratings right inside the table QR experience while dining memories are fresh, and display authentic restaurant owner feedback.',
+    metric: '4.9 ★ Guest Feedback',
+    image: '/src/assets/images/ui_reviews_rating_visual_1797513054865.jpg',
+    imageAlt: 'Restaurant review summary displaying 4.9 stars and verified guest quote',
     cards: [
-      { label: 'Tue 7–9 PM Adliya Dip', value: '-14% covers', badge: 'Add Duo Promo' },
-      { label: 'Top Margin Pairing', value: '+BHD 3.20/table', badge: 'Hammour + Karak' },
-      { label: 'One-Tap Execution', value: 'Active on 12 QRs', badge: 'Auto-Published' },
+      { label: 'Post-menu rating prompt', value: '5-Star Flow', badge: 'Reviews' },
+      { label: 'Dish feedback tags', value: 'Guest Favorites', badge: 'Dish Notes' },
+      { label: 'Public review showcase', value: 'Owner Insights', badge: 'Trust' },
     ],
   },
   {
-    id: 'Marketing Hub',
-    title: 'AI Social Media & Ad Campaigns',
-    subtitle: 'Automatically creates Instagram stories, captions, and targeted local Meta ads from your daily specials.',
-    metric: '80% Agency Cost Saved',
+    id: 'Corporate Discount Systems',
+    shortLabel: 'Corporate',
+    title: 'Corporate Discount Systems',
+    subtitle:
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu.',
+    metric: '15% Corporate Rate',
+    image: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
+    imageAlt: 'Corporate dining pass card and verified 15% company discount bill summary',
     cards: [
-      {
-        label: 'Friday Brunch Reel',
-        value: 'Scheduled 11 AM',
-        badge: 'Instagram',
-        img: '/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg',
-      },
-      {
-        label: 'Manama Lookalike Ad',
-        value: '4.6x ROAS',
-        badge: 'Meta Ads',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'Weekend Majlis SMS',
-        value: '1,420 Guests',
-        badge: 'Ready',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
+      { label: 'Corporate Partner', value: '15% Off', badge: 'Partner Tiers' },
+      { label: 'Weekday Office Lunch', value: '10% Off', badge: 'Lunch Offers' },
+      { label: 'Verified Staff Dining', value: 'QR Links', badge: 'Active' },
     ],
   },
   {
-    id: 'Menu Engineering',
-    title: 'Stop Guessing. Start Knowing.',
-    subtitle: 'Trained on 150M+ dining sessions for smart pricing, star-dish placement, and AI-matched combo bundles.',
-    metric: '+18.5% Projected Revenue',
+    id: 'Loyalty Systems',
+    shortLabel: 'Loyalty',
+    title: 'Loyalty Systems',
+    subtitle:
+      'Turn first-time table visitors into regular guests with built-in loyalty programs, visit milestones, and recurring promotions.',
+    metric: '5/6 Visits · Reward Next',
+    image: '/src/assets/images/ui_loyalty_stamps_visual_1797513055145.jpg',
+    imageAlt: 'Digital loyalty rewards card with emerald visit checkmarks and gift reward',
     cards: [
-      { label: 'Star Dish: Saffron Machboos', value: 'High Margin', badge: 'Top Anchor' },
-      { label: 'Smart Price Test (+6%)', value: 'Zero drop in orders', badge: '+BHD 840/mo' },
-      { label: 'AI-Matched Dessert Bundle', value: '22% Attach Rate', badge: 'Live Upsell' },
+      { label: 'Visit stamp milestones', value: '5 table scans', badge: 'Stamps' },
+      { label: 'Member-only promotions', value: 'Member Offer', badge: 'Promotions' },
+      { label: 'Redemption tracking', value: 'Repeat visits', badge: 'Analytics' },
     ],
   },
+];
+
+const BISTRO_ITEMS = [
   {
-    id: 'Website Builder',
-    title: 'SEO Restaurant Website in Seconds',
-    subtitle: 'Auto-synced with Google Business hours, maps, reviews, and direct zero-commission ordering.',
-    metric: '99 Google SEO Score',
-    cards: [
-      { label: 'Google Business Sync', value: 'Hours & Photos Live', badge: 'Auto-Sync' },
-      { label: 'Direct Pickup & Delivery', value: '0% Commission', badge: 'BenefitPay' },
-      { label: 'Mobile Reserve & Order', value: '+34% Direct Clicks', badge: 'Active' },
-    ],
+    label: 'PASTA',
+    title: 'Pasta',
+    meta: 'BHD 6.5 · Fresh pasta prepared to order',
+    img: '/src/assets/images/bistro_pasta_plate_1797512217966.jpg',
   },
   {
-    id: 'Media Studio',
-    title: 'AI-Powered Photo Enhancer',
-    subtitle: 'Transform smartphone food snapshots into crisp, studio-lit dish photography across every QR and delivery channel.',
-    metric: 'Zero Photoshoot Needed',
-    cards: [
-      {
-        label: 'Machboos Studio Fix',
-        value: 'Lighting + Plating',
-        badge: 'Enhanced',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'Mezze Crisp Color',
-        value: '4K Menu Ready',
-        badge: 'Synced All',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
-      {
-        label: 'Karak Glass Glow',
-        value: '+29% Item Taps',
-        badge: 'Live',
-        img: '/src/assets/images/bahrain_drink_karak_1795865920081.jpg',
-      },
-    ],
+    label: 'GRILL',
+    title: 'Grilled Chicken',
+    meta: 'BHD 8.9 · Tender grilled chicken breast',
+    img: '/src/assets/images/bistro_grilled_chicken_1797512218558.jpg',
   },
   {
-    id: 'Reporting',
-    title: 'Plain-Language Morning Briefings',
-    subtitle: 'Every morning, read a one-sentence summary of table scans, live views, and revenue—no complex spreadsheets.',
-    metric: 'Real-Time POS Sync',
-    cards: [
-      { label: 'Weekly Revenue Growth', value: 'BHD 35,980', badge: '+26.5% WoW' },
-      { label: 'Completed Orders', value: '645 orders', badge: '+20.4% WoW' },
-      { label: 'Average Table Ticket', value: 'BHD 55.80', badge: '+8.9% WoW' },
-    ],
+    label: 'SALADS',
+    title: 'Fresh Salad',
+    meta: 'BHD 4.2 · Crisp garden greens',
+    img: '/src/assets/images/bistro_fresh_salad_1797512220508.jpg',
   },
 ];
 
@@ -169,8 +141,7 @@ function StampTicket({
   desc: string;
 }) {
   return (
-    <div className="relative w-full max-w-[288px] bg-[#1E1E1E] text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] pointer-events-auto">
-      {/* Top serrated notches */}
+    <div className="relative w-full max-w-[320px] sm:max-w-[288px] bg-[#1E1E1E] text-white shadow-[0_24px_60px_rgba(0,0,0,0.28)] pointer-events-auto">
       <div
         aria-hidden="true"
         className="w-full h-[6px] overflow-hidden flex justify-between px-1 pointer-events-none select-none"
@@ -180,7 +151,6 @@ function StampTicket({
         ))}
       </div>
 
-      {/* Left & Right serrated notches */}
       <div
         aria-hidden="true"
         className="absolute inset-y-2 left-0 w-[6px] overflow-hidden flex flex-col justify-between pointer-events-none select-none"
@@ -206,7 +176,6 @@ function StampTicket({
         <p className="font-serif-editorial text-[13px] text-white/85 leading-relaxed">{desc}</p>
       </div>
 
-      {/* Bottom serrated notches */}
       <div
         aria-hidden="true"
         className="w-full h-[6px] overflow-hidden flex justify-between px-1 pointer-events-none select-none"
@@ -224,98 +193,49 @@ export function HappenBoardHero({
   onOpenTour,
   onSwitchDesign,
 }: HappenBoardHeroProps) {
-  const [heroView, setHeroView] = useState<'Dine-in' | 'Tablet' | 'Delivery' | 'IQ'>('Dine-in');
+  const [heroView, setHeroView] = useState<'QR Menu' | 'Reviews' | 'Corporate' | 'Loyalty'>('QR Menu');
   const [menuLang, setMenuLang] = useState<'EN' | 'AR'>('EN');
-  const [activeStudioTab, setActiveStudioTab] = useState<StudioTab>('Menu Manager');
+  const [activeStudioTab, setActiveStudioTab] = useState<SystemTabId>('QR Menu');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const activeStudio = STUDIO_TABS.find((t) => t.id === activeStudioTab) || STUDIO_TABS[0];
+  const activeStudio = SYSTEM_TABS.find((t) => t.id === activeStudioTab) || SYSTEM_TABS[0];
 
-  const menuCards = {
-    'Dine-in': [
-      {
-        label: 'MAIN',
-        title: 'Grilled Bahraini Hammour',
-        meta: 'BHD 9.50 · Saffron Machboos',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'MEZZE',
-        title: 'Saffron Halloumi & Fig',
-        meta: 'BHD 4.80 · Halal · GF',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
-      {
-        label: 'DRINK',
-        title: 'Cardamom Karak Spritz',
-        meta: 'BHD 2.40 · 0% Alcohol',
-        img: '/src/assets/images/bahrain_drink_karak_1795865920081.jpg',
-      },
-    ],
-    Tablet: [
-      {
-        label: 'IPAD',
-        title: 'Lamb Machboos Platter',
-        meta: 'BHD 8.90 · AI Enhanced Photo',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'IPAD',
-        title: 'Roasted Fig & Labneh',
-        meta: 'BHD 4.20 · Smart Upsell',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
-      {
-        label: 'IPAD',
-        title: 'Rose & Saffron Karak',
-        meta: 'BHD 1.90 · +18% Attach',
-        img: '/src/assets/images/bahrain_drink_karak_1795865920081.jpg',
-      },
-    ],
-    Delivery: [
-      {
-        label: '0% FEE',
-        title: 'Family Machboos Box',
-        meta: 'BHD 18.50 · Zero Commission',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'PICKUP',
-        title: 'Adliya Express Mezze',
-        meta: 'BHD 6.20 · BenefitPay Ready',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
-      {
-        label: 'DIRECT',
-        title: 'Karak & Sweets Bundle',
-        meta: 'BHD 9.00 · Own Courier',
-        img: '/src/assets/images/bahrain_drink_karak_1795865920081.jpg',
-      },
-    ],
-    IQ: [
-      {
-        label: '+26.5%',
-        title: 'Tuesday Dinner Recovery',
-        meta: 'IQ Promo · +BHD 620 revenue',
-        img: '/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg',
-      },
-      {
-        label: 'STAR',
-        title: 'Hammour + Karak Combo',
-        meta: 'AI Bundle · 24% higher check',
-        img: '/src/assets/images/bahrain_dish_machboos_1795865919038.jpg',
-      },
-      {
-        label: 'PHOTO AI',
-        title: 'Studio Mezze Upgrade',
-        meta: '+29% menu clicks this week',
-        img: '/src/assets/images/bahrain_dish_halloumi_1795865919839.jpg',
-      },
-    ],
-  }[heroView];
+  const activeHeroVisual =
+    heroView === 'QR Menu'
+      ? {
+          img: '/src/assets/images/ui_qr_menu_visual_1797513054939.jpg',
+          alt: 'Scan QR menu stand opening Bistro mobile digital menu',
+          eyebrow: 'QR Menu · 3 min setup',
+          headline: 'Mobile QR menu, ready in seconds.',
+          badge: '0 app download required',
+        }
+      : heroView === 'Reviews'
+      ? {
+          img: '/src/assets/images/ui_reviews_rating_visual_1797513054865.jpg',
+          alt: 'Restaurant review summary showing 4.9 stars and guest quote',
+          eyebrow: 'Reviews · Guest Feedback',
+          headline: 'Collect verified guest reviews.',
+          badge: '4.9 ★ Guest Feedback',
+        }
+      : heroView === 'Corporate'
+      ? {
+          img: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
+          alt: 'Corporate dining partner pass with 15% discount applied to bill',
+          eyebrow: 'Corporate Discount Systems',
+          headline: 'Corporate dining discounts built in.',
+          badge: 'Corporate Partner · 15% Off',
+        }
+      : {
+          img: '/src/assets/images/ui_loyalty_stamps_visual_1797513055145.jpg',
+          alt: 'Digital loyalty stamp card showing 5 of 6 visits and reward unlocked',
+          eyebrow: 'Loyalty Systems · Retention',
+          headline: 'Reward regulars with every visit.',
+          badge: '5 / 6 Visits · Reward Next',
+        };
 
   return (
     <>
-      {/* Top Dark Announcement Utility Bar (Matching FineDine Promo + Switcher) */}
+      {/* Top Announcement Utility Bar */}
       <div className="w-full bg-[#1E1E1E] text-white text-[11px] px-4 py-2">
         <div className="max-w-[1200px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -354,22 +274,22 @@ export function HappenBoardHero({
           </div>
 
           <div className="hidden md:flex items-center gap-2 text-white/90">
-            <span className="font-semibold text-[#6EE7B7]">50% OFF Annual Plans</span>
-            <span>· Try DineMenu AI free for 14 days.</span>
+            <span className="font-semibold text-[#6EE7B7]">New</span>
+            <span>— guest online ordering is live ·</span>
             <button
               type="button"
-              onClick={onOpenTour}
+              onClick={() => onOpenModal('pricing')}
               className="underline underline-offset-4 font-semibold text-white hover:text-[#6EE7B7] cursor-pointer"
             >
-              Watch 60s demo
+              Start free
             </button>
           </div>
 
-          <div className="flex items-center gap-4 text-white/90">
+          <div className="flex items-center gap-3 sm:gap-4 text-white/90">
             <button
               type="button"
               onClick={() => onOpenModal('features')}
-              className="inline-flex items-center gap-1 hover:text-white cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1 hover:text-white cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" />
               <span>Features</span>
@@ -377,72 +297,129 @@ export function HappenBoardHero({
             <button
               type="button"
               onClick={() => onOpenModal('pricing')}
-              className="inline-flex items-center gap-1 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1 hover:text-white cursor-pointer whitespace-nowrap"
             >
-              <ShoppingBag className="w-3.5 h-3.5" />
-              <span>Free Trial</span>
+              <QrCode className="w-3.5 h-3.5" />
+              <span>Start free</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Floating White Navigation Box inside Light Mint-Green #F3FBF7 canvas */}
-      <div className="bg-[#F3FBF7] pt-3 px-4">
-        <header className="max-w-[1160px] mx-auto bg-white border border-[#D5EDE2] rounded-[3px] shadow-[0_2px_12px_rgba(1,163,105,0.06)] px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4">
-          <a href="#" className="inline-flex items-center gap-2 shrink-0">
-            <DineMenuIconMark size={24} />
-            <div className="leading-[0.9] font-display font-extrabold tracking-tight text-[12px] text-[#1E1E1E] uppercase">
-              <div className="text-[#01A369]">DINE</div>
-              <div>MENU</div>
-            </div>
+      <div className="bg-[#F3FBF7] pt-3 px-4 relative z-30">
+        <header className="max-w-[1160px] mx-auto bg-white border border-[#D5EDE2] rounded-[3px] shadow-[0_2px_12px_rgba(1,163,105,0.06)] px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+          <a href="#" className="shrink-0" aria-label="DineInMenu home">
+            <DineInMenuWordmark />
           </a>
 
           <nav className="hidden lg:flex items-center gap-6 text-[12.5px] font-medium text-[#1E1E1E]">
-            <a href="#hb-suite" className="inline-flex items-center gap-1 hover:text-[#01A369] whitespace-nowrap">
-              AI Suite <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+            <a href="#hb-features" className="hover:text-[#01A369] whitespace-nowrap">
+              Features
             </a>
-            <a href="#hb-features" className="inline-flex items-center gap-1 hover:text-[#01A369] whitespace-nowrap">
-              Features <ChevronDown className="w-3.5 h-3.5 opacity-60" />
+            <a href="#hb-pricing" className="hover:text-[#01A369] whitespace-nowrap">
+              Pricing
             </a>
-            <a href="#hb-solutions" className="inline-flex items-center gap-1 hover:text-[#01A369] whitespace-nowrap">
-              Use Cases <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-            </a>
-            <a href="#hb-stories" className="hover:text-[#01A369] whitespace-nowrap">
-              Stories
-            </a>
-            <a href="#hb-faq" className="hover:text-[#01A369] whitespace-nowrap">
-              FAQ
+            <a href="#hb-suite" className="hover:text-[#01A369] whitespace-nowrap">
+              How it works
             </a>
             <button
               type="button"
-              onClick={() => onOpenModal('pricing')}
+              onClick={() => onOpenModal('contact')}
               className="hover:text-[#01A369] cursor-pointer whitespace-nowrap"
             >
-              Pricing
+              Contact
             </button>
           </nav>
 
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenModal('contact')}
-              className="px-4 py-2 text-[12px] font-medium text-[#1E1E1E] bg-white border border-[#D5EDE2] hover:border-[#01A369] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+              onClick={() => onOpenModal('login')}
+              className="hidden sm:inline-flex px-4 py-2 text-[12px] font-medium text-[#1E1E1E] bg-white border border-[#D5EDE2] hover:border-[#01A369] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
             >
-              Sign In
+              Log in
             </button>
             <button
               type="button"
               onClick={() => onOpenModal('pricing')}
-              className="px-4 py-2 text-[12px] font-semibold text-white bg-[#01A369] hover:bg-[#017A4F] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3 sm:px-4 py-2 text-[11.5px] sm:text-[12px] font-semibold text-white bg-[#01A369] hover:bg-[#017A4F] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
             >
-              Start Your Free Trial
+              Get started
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden p-2 rounded-[2px] border border-[#D5EDE2] text-[#1E1E1E] hover:border-[#01A369] cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </header>
+
+        {mobileMenuOpen && (
+          <div className="lg:hidden max-w-[1160px] mx-auto mt-2 bg-white border border-[#D5EDE2] rounded-[3px] shadow-md p-4 space-y-2.5 text-[13px] font-medium text-[#1E1E1E]">
+            <a
+              href="#hb-features"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-1.5 hover:text-[#01A369]"
+            >
+              Features
+            </a>
+            <a
+              href="#hb-pricing"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-1.5 hover:text-[#01A369]"
+            >
+              Pricing
+            </a>
+            <a
+              href="#hb-suite"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-1.5 hover:text-[#01A369]"
+            >
+              How it works
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenModal('contact');
+              }}
+              className="block w-full text-left py-1.5 hover:text-[#01A369] cursor-pointer"
+            >
+              Contact
+            </button>
+            <div className="pt-2.5 border-t border-[#E5F2EC] flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenModal('login');
+                }}
+                className="flex-1 py-2 text-center text-[12px] font-medium border border-[#D5EDE2] rounded-[2px] cursor-pointer"
+              >
+                Log in
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenModal('pricing');
+                }}
+                className="flex-1 py-2 text-center text-[12px] font-semibold text-white bg-[#01A369] rounded-[2px] cursor-pointer"
+              >
+                Get started
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Hero Section on Light Green #F3FBF7 */}
-      <section className="relative bg-gradient-to-b from-[#F3FBF7] via-[#ECFDF5]/60 to-[#F3FBF7] pt-12 sm:pt-16 pb-16 px-4">
+      <section className="relative bg-gradient-to-b from-[#F3FBF7] via-[#ECFDF5]/60 to-[#F3FBF7] pt-10 sm:pt-16 pb-14 sm:pb-16 px-4 overflow-x-clip">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -450,12 +427,12 @@ export function HappenBoardHero({
           className="max-w-[780px] mx-auto text-center"
         >
           <h1 className="font-display text-[38px] sm:text-[52px] md:text-[60px] font-normal tracking-[-0.035em] leading-[1.03] text-[#1E1E1E] text-balance">
-            Grow Your Restaurant with{' '}
-            <span className="text-[#01A369] font-semibold">DineMenu AI</span>
+            Your restaurant,{' '}
+            <span className="text-[#01A369] font-semibold">on every table</span>
           </h1>
 
           <p className="font-serif-editorial mt-5 text-[15.5px] sm:text-[17.5px] text-[#4B5563] max-w-[600px] mx-auto leading-[1.45]">
-            Ask questions, get all the answers you need, and take the actions to grow your restaurant—from smart QR menus and AI dish photos to menu engineering and Bahrain POS sync.
+            DineInMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
@@ -464,19 +441,21 @@ export function HappenBoardHero({
               onClick={() => onOpenModal('pricing')}
               className="px-6 py-3 bg-[#01A369] hover:bg-[#017A4F] text-white text-[12.5px] font-semibold rounded-[2px] transition-colors cursor-pointer whitespace-nowrap shadow-xs"
             >
-              Start Your Free Trial
+              Start free
             </button>
-            <button
-              type="button"
-              onClick={onOpenTour}
+            <a
+              href="#hb-suite"
               className="px-5 py-3 bg-white hover:bg-[#ECFDF5] text-[#1E1E1E] text-[12.5px] font-semibold border border-[#D5EDE2] rounded-[2px] transition-colors cursor-pointer whitespace-nowrap"
             >
-              Try the live demo
-            </button>
+              See how it works →
+            </a>
           </div>
+          <p className="mt-3 text-[11.5px] font-medium text-[#4B5563]">
+            Trusted by independent restaurants, cafés and chains
+          </p>
         </motion.div>
 
-        {/* Executive Hero Showcase: Full-Clarity Bahrain Dining Photo + Clean Live Menu & KPI Panel */}
+        {/* Executive Hero Showcase: Crisp Option 1 UI Visual + Live Bistro Menu Panel */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -484,113 +463,108 @@ export function HappenBoardHero({
           className="relative max-w-[1000px] mx-auto mt-10"
         >
           <div className="rounded-2xl bg-white overflow-hidden shadow-[0_32px_90px_rgba(1,84,54,0.12)] border border-[#D5EDE2] grid grid-cols-1 md:grid-cols-12">
-            {/* Left Column: Crisp Full-Clarity Bahraini Dining Scene + Editorial Overlay */}
-            <div className="relative md:col-span-6 min-h-[360px] sm:min-h-[450px] flex flex-col justify-between p-6 sm:p-7">
-              <img
-                src="/src/assets/images/bahrain_table_qr_bistro_1795865920723.jpg"
-                alt="Bahraini guests dining with a wooden QR menu stand"
-                referrerPolicy="no-referrer"
-                className="absolute inset-0 w-full h-full object-cover object-center"
-              />
-              {/* Subtle top & bottom gradient only so the sunlit room & guests stay vivid */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#082218]/92 via-[#082218]/20 to-[#082218]/35" />
-
-              {/* Top Row: Clean Brand Lockup */}
-              <div className="relative z-10 flex items-center justify-between gap-2">
-                <div className="inline-flex items-center gap-2.5 bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-[4px] shadow-sm">
-                  <DineMenuIconMark size={18} />
-                  <span className="font-display text-[11px] font-extrabold tracking-tight text-[#1E1E1E]">
-                    DINEMENU
+            {/* Left Column: Uncropped Option 1 System Visual Card */}
+            <div className="relative md:col-span-6 bg-[#ECF7F2] flex flex-col justify-between p-5 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-[4px] shadow-xs border border-[#D5EDE2]">
+                  <span className="w-5.5 h-5.5 rounded-md bg-[#ECFDF5] text-[#017A4F] font-display text-[11px] font-extrabold flex items-center justify-center">
+                    B
                   </span>
+                  <span className="font-display text-xs font-bold text-[#1E1E1E]">Bistro</span>
                   <span className="text-[#D1D5DB]">|</span>
-                  <img
-                    src="/assets/logos/villa_mamas.png"
-                    alt="Villa Mamas Bahrain"
-                    referrerPolicy="no-referrer"
-                    className="h-4 w-auto object-contain brightness-0 opacity-85"
-                  />
+                  <span className="text-[11px] font-semibold text-[#017A4F]">DineInMenu</span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-[#082218]/80 backdrop-blur-xs text-[10px] font-semibold text-[#A7F3D0] border border-white/15">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                  Adliya, Bahrain
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-white text-[10px] font-semibold text-[#017A4F] border border-[#D5EDE2]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#01A369]" />
+                  {activeHeroVisual.badge}
                 </span>
               </div>
 
-              {/* Bottom Editorial Headline & Play CTA */}
-              <div className="relative z-10 space-y-4">
+              <div className="my-4 rounded-xl overflow-hidden bg-[#ECF7F2] border border-[#D5EDE2]">
+                <div className="aspect-[4/3] w-full bg-[#ECF7F2]">
+                  <img
+                    src={activeHeroVisual.img}
+                    alt={activeHeroVisual.alt}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-3">
                 <div>
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#9CF0C8] mb-1">
-                    60-Second Platform Walkthrough
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[#017A4F] mb-1">
+                    {activeHeroVisual.eyebrow}
                   </div>
-                  <h2 className="font-display text-2xl sm:text-[28px] font-semibold text-white tracking-tight leading-[1.12]">
-                    Built for Bahrain’s busiest dining rooms.
+                  <h2 className="font-display text-xl sm:text-[24px] font-bold text-[#1E1E1E] tracking-tight leading-[1.15]">
+                    {activeHeroVisual.headline}
                   </h2>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={onOpenTour}
-                    className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-[3px] bg-[#01A369] hover:bg-[#02b977] text-white text-[12px] font-semibold shadow-lg transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-[3px] bg-[#01A369] hover:bg-[#017A4F] text-white text-[12px] font-semibold shadow-sm transition-colors cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-white" />
-                    <span>Watch 60s Product Tour</span>
+                    <span>See how it works</span>
                   </button>
-                  <span className="px-3 py-2 rounded-[3px] bg-white/95 text-[#017A4F] text-[11px] font-extrabold tracking-tight shadow-sm">
-                    50% OFF Annual Plans
+                  <span className="px-3 py-2 rounded-[3px] bg-white text-[#017A4F] border border-[#D5EDE2] text-[11px] font-bold tracking-tight">
+                    Get started — it&apos;s free
                   </span>
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Clean Light-Mint SaaS Performance + Live Interactive Menu */}
+            {/* Right Column: Clean KPI Summary + Interactive Bistro Menu & 4 Modules */}
             <div className="md:col-span-6 bg-[#F4FBF7] p-5 sm:p-7 flex flex-col justify-between gap-4 border-t md:border-t-0 md:border-l border-[#E2F2EA]">
-              {/* Top KPI Summary Card (Consistent BHD) */}
+              {/* Top KPI Summary Card (Exact Option 1 Metrics) */}
               <div className="rounded-xl bg-white p-3.5 border border-[#D5EDE2] shadow-xs">
-                <div className="flex items-center justify-between text-[10.5px] font-semibold text-[#017A4F] mb-2.5">
-                  <span>DineMenu IQ · Monthly Growth</span>
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10.5px] font-semibold text-[#017A4F] mb-2.5">
+                  <span>DineInMenu Dashboard</span>
                   <span className="px-2 py-0.5 rounded-[2px] bg-[#ECFDF5] text-[#01A369] font-bold">
-                    ▲ +26.5% vs prior
+                    A menu your guests will love
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <div className="px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
-                    <div className="text-[9px] font-bold uppercase tracking-wider text-[#6B7280]">
-                      Revenue
+                <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div className="px-2 sm:px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
+                    <div className="text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider text-[#6B7280] truncate">
+                      First Menu
                     </div>
-                    <div className="font-display text-sm sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
-                      BHD 35.9K
-                    </div>
-                  </div>
-                  <div className="px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
-                    <div className="text-[9px] font-bold uppercase tracking-wider text-[#6B7280]">
-                      Orders
-                    </div>
-                    <div className="font-display text-sm sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
-                      645
+                    <div className="font-display text-[13px] sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
+                      3 min
                     </div>
                   </div>
-                  <div className="px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
-                    <div className="text-[9px] font-bold uppercase tracking-wider text-[#6B7280]">
-                      Avg Ticket
+                  <div className="px-2 sm:px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
+                    <div className="text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider text-[#6B7280] truncate">
+                      App Download
                     </div>
-                    <div className="font-display text-sm sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
-                      BHD 55.80
+                    <div className="font-display text-[13px] sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
+                      0
+                    </div>
+                  </div>
+                  <div className="px-2 sm:px-2.5 py-2 rounded-md bg-[#F8FCFA] border border-[#E6F3EC]">
+                    <div className="text-[8.5px] sm:text-[9px] font-bold uppercase tracking-wider text-[#6B7280] truncate">
+                      Updated
+                    </div>
+                    <div className="font-display text-[13px] sm:text-[15px] font-extrabold text-[#1E1E1E] tabular-nums">
+                      24/7
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Interactive Live Menu Card */}
-              <div className="rounded-xl bg-white p-4 border border-[#D5EDE2] shadow-sm flex-1 flex flex-col justify-between">
+              {/* Interactive Live Bistro Menu & Module Selector */}
+              <div className="rounded-xl bg-white p-3.5 sm:p-4 border border-[#D5EDE2] shadow-sm flex-1 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-1 bg-[#F3FBF7] p-1 rounded-lg mb-3 border border-[#E2F2EA]">
-                    {(['Dine-in', 'Tablet', 'Delivery', 'IQ'] as const).map((tab) => (
+                  <div className="grid grid-cols-2 sm:flex sm:items-center sm:justify-between gap-1 bg-[#F3FBF7] p-1 rounded-lg mb-3 border border-[#E2F2EA]">
+                    {(['QR Menu', 'Reviews', 'Corporate', 'Loyalty'] as const).map((tab) => (
                       <button
                         key={tab}
                         type="button"
                         onClick={() => setHeroView(tab)}
-                        className={`flex-1 py-1.5 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
+                        className={`sm:flex-1 py-1.5 rounded-md text-[10.5px] font-semibold transition-colors cursor-pointer ${
                           heroView === tab
                             ? 'bg-[#01A369] text-white shadow-2xs'
                             : 'text-[#5D5D5D] hover:text-[#1E1E1E]'
@@ -602,7 +576,7 @@ export function HappenBoardHero({
                   </div>
 
                   <div className="space-y-2">
-                    {menuCards.map((item) => (
+                    {BISTRO_ITEMS.map((item) => (
                       <div
                         key={item.title}
                         className="flex items-center gap-3 p-2 rounded-lg bg-[#F8FCFA] border border-[#E6F3EC] hover:border-[#01A369]/40 transition-colors"
@@ -629,162 +603,145 @@ export function HappenBoardHero({
                   </div>
                 </div>
 
-                <div className="mt-3 pt-2.5 border-t border-[#E6F3EC] flex items-center justify-between text-[10.5px]">
-                  <span className="font-semibold text-[#4B5563]">BenefitPay &amp; Arabic RTL Active</span>
-                  <span className="font-bold text-[#01A369]">+24% Avg Check ✓</span>
+                <div className="mt-3 pt-2.5 border-t border-[#E6F3EC] flex flex-wrap items-center justify-between gap-1.5 text-[10.5px]">
+                  <span className="font-semibold text-[#4B5563]">Table QR · Reviews · Corporate · Loyalty</span>
+                  <span className="font-bold text-[#01A369] shrink-0">Live 24/7 ✓</span>
                 </div>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* FineDine Bahrain Logo Strip + 3 Big Metrics: 150M+ | 80% | 40% */}
-        <div className="max-w-[920px] mx-auto mt-12 sm:mt-14 pt-6 border-t border-[#D5EDE2] text-center">
-          <div className="flex overflow-x-auto no-scrollbar items-center gap-8 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center sm:gap-10 mb-7 opacity-85">
-            <img
-              src="/assets/logos/villa_mamas.png"
-              alt="Villa Mamas Bahrain"
-              referrerPolicy="no-referrer"
-              className="h-8 w-auto object-contain brightness-0 shrink-0"
-            />
-            <img
-              src="/assets/logos/lumee.png"
-              alt="Lumee Street Café"
-              referrerPolicy="no-referrer"
-              className="h-8 w-auto object-contain shrink-0"
-            />
-            <img
-              src="/assets/logos/al_bindaira.png"
-              alt="Al Bindaira Café"
-              referrerPolicy="no-referrer"
-              className="h-9 w-auto object-contain shrink-0"
-            />
-            <img
-              src="/assets/logos/bushido.png"
-              alt="Bushido by Buddha-Bar"
-              referrerPolicy="no-referrer"
-              className="h-5 w-auto object-contain brightness-0 shrink-0"
-            />
-            <img
-              src="/assets/logos/mirai.png"
-              alt="Mirai Restaurant"
-              referrerPolicy="no-referrer"
-              className="h-8 w-auto object-contain brightness-0 shrink-0"
-            />
-            <img
-              src="/assets/logos/al_ghalia.png"
-              alt="Al Ghalia Group"
-              referrerPolicy="no-referrer"
-              className="h-5 w-auto object-contain brightness-0 shrink-0"
-            />
+        {/* Exact Option 1 Trust Strip & 3 Key Metrics */}
+        <div className="max-w-[920px] mx-auto mt-10 sm:mt-14 pt-6 border-t border-[#D5EDE2] text-center">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-6 gap-y-2 mb-6 sm:mb-7 text-[11.5px] sm:text-[12px] font-semibold text-[#1E1E1E]">
+            <span className="inline-flex items-center gap-1.5">
+              <QrCode className="w-4 h-4 text-[#01A369]" /> QR Menu
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Star className="w-4 h-4 text-[#01A369]" /> Reviews
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Building2 className="w-4 h-4 text-[#01A369]" /> Corporate Discount Systems
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-[#01A369]" /> Loyalty Systems
+            </span>
           </div>
 
-          <div className="grid grid-cols-3 gap-6 max-w-[620px] mx-auto">
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-6 max-w-[620px] mx-auto">
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
-                150M+
+              <div className="font-display text-2xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
+                3 min
               </div>
-              <div className="text-[11px] font-medium text-[#017A4F] mt-1">Diners Analyzed</div>
+              <div className="text-[10.5px] sm:text-[11px] font-medium text-[#017A4F] mt-1 leading-tight">
+                to your first live menu
+              </div>
             </div>
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
-                80%
+              <div className="font-display text-2xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
+                0
               </div>
-              <div className="text-[11px] font-medium text-[#017A4F] mt-1">Agency Costs Saved</div>
+              <div className="text-[10.5px] sm:text-[11px] font-medium text-[#017A4F] mt-1 leading-tight">
+                app download required
+              </div>
             </div>
             <div>
-              <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
-                40%
+              <div className="font-display text-2xl sm:text-4xl font-extrabold text-[#1E1E1E] tabular-nums">
+                24/7
               </div>
-              <div className="text-[11px] font-medium text-[#017A4F] mt-1">More Sales</div>
+              <div className="text-[10.5px] sm:text-[11px] font-medium text-[#017A4F] mt-1 leading-tight">
+                menu always updated
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* White Scalloped Section: "Everything working together" + STICKY Pinned AI Suite + Scrolling Cards */}
-      <section id="hb-suite" className="relative bg-[#F3FBF7] pt-4 pb-8">
-        {/* Top-Left Tilted Mint Sticker */}
+      {/* White Scalloped Section: "Run your whole restaurant from one dashboard." + STICKY Dashboard & Scrolling Stamp Cards */}
+      <section id="hb-suite" className="relative bg-[#F3FBF7] pt-4 pb-8 overflow-x-clip">
         <div className="hidden md:block absolute left-6 xl:left-16 top-0 z-20 bg-[#A7F3D0] text-[#0A0A0A] px-5 py-3.5 -rotate-[8deg] shadow-md rounded-[2px] border border-[#01A369]/20 text-center">
           <div className="font-serif-editorial text-[11px] font-semibold leading-snug">
-            Built for Bahrain
+            Everything Included
             <br />
-            &amp; GCC hospitality
+            in One Dashboard
           </div>
         </div>
 
-        {/* Scalloped Top Transition into Pure White Panel */}
         <div className="h-[28px] w-full hb-scalloped-edge-top" aria-hidden="true" />
 
-        {/* White Panel Body (NO overflow-hidden so position:sticky works cleanly!) */}
         <div className="bg-white px-4 pt-8 pb-16 relative">
           <div className="max-w-[720px] mx-auto text-center mb-10">
             <h2 className="font-display text-[30px] sm:text-[40px] font-normal tracking-[-0.03em] leading-[1.1] text-[#1E1E1E]">
-              Everything working together to grow your business
+              Run your whole restaurant from one dashboard.
             </h2>
             <p className="font-serif-editorial text-[15px] text-[#5D5D5D] mt-3">
-              DineMenu AI collects everything your restaurant needs into one AI-powered platform.
+              Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
             </p>
           </div>
 
           <div className="relative max-w-[960px] mx-auto">
-            {/* STICKY PINNED DASHBOARD — stays centered while the 3 dark stamp cards scroll over it */}
+            {/* STICKY PINNED DASHBOARD */}
             <div className="lg:sticky lg:top-20 z-10 max-w-[820px] mx-auto">
               <div className="rounded-xl bg-[#1E1E1E] p-2.5 sm:p-3.5 shadow-[0_28px_70px_rgba(1,163,105,0.14)]">
                 <div className="rounded-lg bg-white overflow-hidden">
-                  {/* Top Bar */}
-                  <div className="px-4 py-2.5 bg-[#1E1E1E] text-white flex items-center justify-between text-[11px]">
+                  <div className="px-4 py-2.5 bg-[#1E1E1E] text-white flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-2">
                       <DineMenuIconMark size={16} />
-                      <span className="font-display font-bold">DineMenu AI Studio</span>
+                      <span className="font-display font-bold">DineInMenu Dashboard</span>
                     </div>
                     <span className="text-[#6EE7B7] font-medium">{activeStudio.metric}</span>
                   </div>
 
-                  {/* Two-Pane SaaS Workspace */}
                   <div className="grid grid-cols-12 min-h-[300px]">
-                    {/* Left Module Rail — Horizontal Scroll on Mobile */}
-                    <div className="col-span-12 sm:col-span-3 bg-[#F7FCF9] border-b sm:border-b-0 sm:border-r border-[#E2F2EA] p-2.5 flex sm:flex-col gap-1 overflow-x-auto no-scrollbar">
-                      {STUDIO_TABS.map((t) => (
+                    {/* Left Module Rail (Strictly the 4 Core Systems) */}
+                    <div className="col-span-12 sm:col-span-3 bg-[#F7FCF9] border-b sm:border-b-0 sm:border-r border-[#E2F2EA] p-2.5 grid grid-cols-2 sm:flex sm:flex-col gap-1.5">
+                      {SYSTEM_TABS.map((t) => (
                         <button
                           key={t.id}
                           type="button"
                           onClick={() => setActiveStudioTab(t.id)}
-                          className={`text-left px-2.5 py-1.5 rounded-[3px] text-[10.5px] font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                          className={`text-left px-2.5 py-1.5 rounded-[3px] text-[10.5px] font-semibold truncate transition-colors cursor-pointer ${
                             activeStudioTab === t.id
                               ? 'bg-[#01A369] text-white shadow-2xs'
                               : 'text-[#4B5563] hover:text-[#1E1E1E] hover:bg-white'
                           }`}
                         >
-                          {t.id}
+                          {t.shortLabel}
                         </button>
                       ))}
                     </div>
 
                     {/* Right Active Workspace Canvas */}
-                    <div className="col-span-12 sm:col-span-9 p-4 sm:p-6 bg-white flex flex-col justify-between">
-                      <div className="flex flex-wrap items-start justify-between gap-3 mb-4 sm:mb-5">
-                        <div>
+                    <div className="col-span-12 sm:col-span-9 p-4 sm:p-6 bg-white flex flex-col justify-between gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                        <div className="sm:col-span-7">
                           <h3 className="font-display text-base sm:text-lg font-bold text-[#1E1E1E]">
                             {activeStudio.title}
                           </h3>
-                          <p className="font-serif-editorial text-xs text-[#5D5D5D] max-w-[460px] mt-0.5">
+                          <p className="font-serif-editorial text-xs text-[#5D5D5D] mt-1 leading-relaxed">
                             {activeStudio.subtitle}
                           </p>
+                          <div className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#017A4F]">
+                            <Check className="w-3.5 h-3.5 text-[#01A369]" />
+                            <span>Changes appear immediately for guests</span>
+                          </div>
                         </div>
-                        <img
-                          src="/assets/logos/lumee.png"
-                          alt="Lumee Street Café"
-                          referrerPolicy="no-referrer"
-                          className="h-6 w-auto object-contain"
-                        />
+                        <div className="sm:col-span-5 aspect-[4/3] rounded-lg overflow-hidden bg-[#ECF7F2] border border-[#D5EDE2]">
+                          <img
+                            src={activeStudio.image}
+                            alt={activeStudio.imageAlt}
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
                       </div>
 
-                      <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-3 pb-1 sm:grid sm:grid-cols-3 sm:overflow-visible">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         {activeStudio.cards.map((c) => (
                           <div
                             key={c.label}
-                            className="min-w-[215px] sm:min-w-0 snap-start shrink-0 rounded-lg border border-[#D5EDE2] bg-[#F8FCFA] overflow-hidden flex flex-col justify-between"
+                            className="rounded-lg border border-[#D5EDE2] bg-[#F8FCFA] overflow-hidden flex flex-col justify-between"
                           >
                             {c.img && (
                               <div className="h-24 sm:h-20 w-full overflow-hidden">
@@ -796,7 +753,7 @@ export function HappenBoardHero({
                                 />
                               </div>
                             )}
-                            <div className="p-3 flex flex-col justify-between flex-1 gap-2">
+                            <div className="p-3 flex flex-col justify-between flex-1 gap-1.5">
                               <span className="inline-block self-start px-1.5 py-0.5 rounded-[2px] bg-[#D1FAE5] text-[9.5px] font-bold text-[#017A4F] uppercase tracking-wide">
                                 {c.badge}
                               </span>
@@ -818,25 +775,25 @@ export function HappenBoardHero({
               </div>
             </div>
 
-            {/* SCROLLING OVERLAY LAYER: Horizontal Carousel on Mobile, Vertical Scroll-Over on Desktop */}
+            {/* SCROLLING OVERLAY LAYER: 3 Serrated StampTickets (100% Option 1 Systems) */}
             <div className="relative z-20 mt-8 lg:-mt-[95px] pt-4 lg:pt-8 pb-6 lg:pb-8 pointer-events-auto lg:pointer-events-none">
               <div
                 aria-hidden="true"
                 className="hidden lg:block absolute left-1/2 top-0 bottom-0 -translate-x-1/2 border-l border-dashed border-[#CBE5D8]"
               />
 
-              <div className="flex overflow-x-auto snap-x snap-mandatory no-scrollbar gap-5 pb-3 -mx-4 px-4 lg:mx-0 lg:px-0 lg:block lg:space-y-36 lg:overflow-visible relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:block lg:space-y-36 relative z-10">
                 <motion.div
                   initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-[275px] sm:min-w-[300px] lg:min-w-0 snap-start shrink-0 flex justify-center lg:justify-start"
+                  className="flex justify-center lg:justify-start"
                 >
                   <StampTicket
-                    icon={<UtensilsCrossed className="w-4 h-4" />}
-                    title="Menu Manager & Engineering"
-                    desc="Your menu online in minutes. Snap a paper menu and AI extracts dishes, prices, allergens, smart price elasticity, and high-margin bundles."
+                    icon={<QrCode className="w-4 h-4" />}
+                    title="QR Menu & Placement"
+                    desc="Beautiful, mobile-first menus guests open in seconds from any QR code — no app download required. Print-ready QRs for tables, menus, and windows."
                   />
                 </motion.div>
 
@@ -845,12 +802,12 @@ export function HappenBoardHero({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-[275px] sm:min-w-[300px] lg:min-w-0 snap-start shrink-0 flex justify-center lg:justify-end"
+                  className="flex justify-center lg:justify-end"
                 >
                   <StampTicket
-                    icon={<Bot className="w-4 h-4" />}
-                    title="DineMenu IQ & Marketing Hub"
-                    desc="Your 24/7 AI business partner & marketing agency. Ask plain-language sales questions, create social posts, and launch ads in one click."
+                    icon={<Star className="w-4 h-4" />}
+                    title="Guest Reviews System"
+                    desc="Gather guest ratings straight from the QR menu while dining memories are fresh and turn great service into trusted social proof."
                   />
                 </motion.div>
 
@@ -859,12 +816,12 @@ export function HappenBoardHero({
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                  className="min-w-[275px] sm:min-w-[300px] lg:min-w-0 snap-start shrink-0 flex justify-center lg:justify-start"
+                  className="flex justify-center lg:justify-start"
                 >
                   <StampTicket
-                    icon={<LayoutTemplate className="w-4 h-4" />}
-                    title="Website, Media Studio & Reports"
-                    desc="SEO-optimized restaurant websites synced with Google Business, studio-quality AI food photos, and plain-language morning briefings."
+                    icon={<Building2 className="w-4 h-4" />}
+                    title="Corporate Discounts & Loyalty"
+                    desc="Manage verified corporate discount programs for nearby partner offices and built-in visit milestones that turn everyday diners into regulars."
                   />
                 </motion.div>
               </div>
@@ -877,15 +834,14 @@ export function HappenBoardHero({
               onClick={() => onOpenModal('pricing')}
               className="px-6 py-2.5 bg-[#01A369] hover:bg-[#017A4F] text-white text-[12px] font-semibold rounded-[2px] transition-colors cursor-pointer"
             >
-              Build My QR Menu
+              Get started — it&apos;s free
             </button>
             <div className="mt-2 text-[11px] font-serif-editorial text-[#5D5D5D]">
-              14-day free trial · 50% OFF annual plans
+              Start free. Upgrade when you need more menus, seats or features.
             </div>
           </div>
         </div>
 
-        {/* Scalloped Bottom Transition back into Light Green #F3FBF7 */}
         <div className="h-[28px] w-full hb-scalloped-edge-bottom" aria-hidden="true" />
       </section>
     </>
