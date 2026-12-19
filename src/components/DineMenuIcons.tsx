@@ -55,7 +55,7 @@ export function DineInMenuWordmark({ className = '' }: { className?: string }) {
     <span className={`inline-flex items-center gap-2 select-none ${className}`}>
       <DineMenuIconMark size={24} />
       <span className="font-display tracking-[-0.025em] text-[17px] leading-none text-[#0A0A0A]">
-        <span className="font-semibold">DineIn</span>
+        <span className="font-semibold">Dine</span>
         <span className="font-extrabold text-[#01A369]">Menu</span>
       </span>
     </span>

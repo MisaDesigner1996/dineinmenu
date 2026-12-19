@@ -38,7 +38,7 @@ export function HappenBoardOption({
             className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="DineInMenu walkthrough"
+            aria-label="DineMenu walkthrough"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96, y: 10 }}
@@ -69,7 +69,7 @@ export function HappenBoardOption({
                 {[
                   {
                     step: '01 · Create account',
-                    text: 'Create your free account and open the DineInMenu dashboard in seconds.',
+                    text: 'Create your free account and open the DineMenu dashboard in seconds.',
                   },
                   {
                     step: '02 · Build menu',

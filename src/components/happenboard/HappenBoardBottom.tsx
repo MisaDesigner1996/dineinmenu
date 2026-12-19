@@ -653,7 +653,7 @@ export function HappenBoardBottom({
             <div className="px-4 py-2.5 bg-[#1E1E1E] text-white flex items-center justify-between text-[10.5px]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#34D399]" />
-                <span className="font-display font-bold">DineInMenu · Bistro</span>
+                <span className="font-display font-bold">DineMenu · Bistro</span>
               </div>
               <span className="text-[#6EE7B7] font-semibold">Live 24/7 ✓</span>
             </div>
@@ -710,7 +710,7 @@ export function HappenBoardBottom({
 
               {subscribed ? (
                 <div className="mt-4 p-3 rounded-[2px] bg-[#D1FAE5] text-[#017A4F] text-xs font-semibold">
-                  Get started — your free DineInMenu setup is ready.
+                  Get started — your free DineMenu setup is ready.
                 </div>
               ) : (
                 <form onSubmit={handleSubscribe} className="mt-4 flex flex-col sm:flex-row gap-2 sm:gap-1.5">
@@ -794,20 +794,20 @@ export function HappenBoardBottom({
             <div className="inline-flex items-center gap-2 mb-4">
               <DineMenuIconMark size={26} />
               <span className="font-display font-extrabold tracking-tight text-sm text-[#01A369]">
-                DINEINMENU
+                DINEMENU
               </span>
             </div>
 
             <div className="relative max-w-[820px] mx-auto">
               <div className="font-display text-[42px] sm:text-[84px] md:text-[106px] font-extrabold tracking-[-0.04em] leading-[0.88] text-[#1E1E1E] select-none">
-                <span className="font-semibold">DineIn</span>
+                <span className="font-semibold">Dine</span>
                 <span className="text-[#01A369]">Menu</span>
               </div>
             </div>
           </div>
 
           <div className="pt-6 border-t border-[#D5EDE2] flex flex-wrap items-center justify-between gap-3 text-[11px] text-[#5D5D5D]">
-            <span>© 2026 DineInMenu. All rights reserved.</span>
+            <span>© 2026 DineMenu. All rights reserved.</span>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

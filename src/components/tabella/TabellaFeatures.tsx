@@ -62,7 +62,7 @@ const FEATURES: FeatureItem[] = [
     shape: 'shape-2',
     title: 'Corporate Discount Systems',
     content:
-      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu with verified partner rates and shareable QR links.',
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineMenu with verified partner rates and shareable QR links.',
     image: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
     imageAlt: 'Corporate dining pass card and verified 15% company discount summary',
     leftCard: {

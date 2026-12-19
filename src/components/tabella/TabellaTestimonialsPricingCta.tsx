@@ -596,7 +596,7 @@ export function TabellaCtaAndFooter({
           <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-10 pb-10">
             <div className="space-y-2.5 max-w-[20rem]">
               <span className="font-tb text-xl tracking-[-0.02em] text-[#6FE6AF]">
-                DineIn<strong className="font-bold text-white">Menu</strong>
+                Dine<strong className="font-bold text-white">Menu</strong>
               </span>
               <p className="font-tb text-xs text-white/60 leading-relaxed">
                 QR menus, guest reviews, corporate discounts and loyalty systems that help you grow — all in one platform.
@@ -693,7 +693,7 @@ export function TabellaCtaAndFooter({
           </div>
 
           <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-white/50 font-medium">
-            <span>© 2026 DineInMenu. All rights reserved.</span>
+            <span>© 2026 DineMenu. All rights reserved.</span>
             <span>Built for restaurants that want to grow.</span>
           </div>
         </div>

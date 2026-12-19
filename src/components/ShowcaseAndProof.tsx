@@ -98,7 +98,7 @@ export function ShowcaseAndProof({
                   <div className="flex items-center gap-2 shrink-0">
                     <DineMenuIconMark size={18} />
                     <span className="font-display text-xs font-bold text-[#0A0A0A]">
-                      DineInMenu Dashboard
+                      DineMenu Dashboard
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar order-3 sm:order-2 w-full sm:w-auto pt-1 sm:pt-0">

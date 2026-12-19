@@ -127,7 +127,7 @@ export function HeroShowcase({ onOpenTrial }: { onOpenTrial: () => void }) {
   return (
     <div className="relative mx-auto w-full max-w-[960px] px-4">
       <div className="relative rounded-[20px] bg-white border border-black/10 shadow-[0_30px_80px_-15px_rgba(0,0,0,0.16)] overflow-visible">
-        {/* Top Interactive Showcase Navigation (4 Core DineInMenu Systems) */}
+        {/* Top Interactive Showcase Navigation (4 Core DineMenu Systems) */}
         <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-3.5 sm:px-8 py-3 sm:py-4 border-b border-neutral-100 rounded-t-[20px] bg-[#FAFCFB]">
           <div className="order-3 sm:order-1 w-full sm:w-auto flex items-center gap-2 sm:gap-3.5 text-[11px] font-medium text-neutral-500 overflow-x-auto no-scrollbar pt-1 sm:pt-0 border-t border-neutral-100 sm:border-t-0">
             {SYSTEM_TABS.map((t) => {

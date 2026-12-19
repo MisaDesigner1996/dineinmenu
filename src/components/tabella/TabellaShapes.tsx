@@ -183,7 +183,7 @@ export function TabellaSplitModal({
           className="fixed inset-0 z-50 bg-[#101A16]/65 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-label="DineInMenu modal"
+          aria-label="DineMenu modal"
         >
           <div className="w-full my-auto max-w-[980px] grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 items-stretch">
             <motion.div
@@ -270,8 +270,8 @@ export function TabellaSplitModal({
                   </h3>
                   <p className="text-[15px] text-[#1A2420]/75 leading-relaxed">
                     {mode === 'privacy'
-                      ? 'This Privacy Policy explains how DineInMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
-                      : 'These Terms of Service govern your use of the DineInMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
+                      ? 'This Privacy Policy explains how DineMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
+                      : 'These Terms of Service govern your use of the DineMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
                   </p>
                   <button
                     type="button"
@@ -326,7 +326,7 @@ export function TabellaSplitModal({
                       {mode === 'enterprise'
                         ? "Questions, feedback, or help getting set up — we'd love to hear from you."
                         : mode === 'login'
-                        ? 'Sign in to your DineInMenu restaurant dashboard.'
+                        ? 'Sign in to your DineMenu restaurant dashboard.'
                         : 'Create your free account and publish your first digital menu today.'}
                     </p>
                   </div>

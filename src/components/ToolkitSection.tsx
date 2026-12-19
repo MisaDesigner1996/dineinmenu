@@ -71,7 +71,7 @@ const TABS: TabConfig[] = [
     title: 'Corporate Discount Systems',
     icon: <Building2 className="w-5 h-5" />,
     paragraphs: [
-      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu.',
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineMenu.',
       'Create verified partner rates and shareable QR links so corporate guests enjoy smooth weekday dining without manual staff verification.',
     ],
     previewTag: 'Corporate Discount Systems',
@@ -162,7 +162,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
             Run your whole restaurant from one dashboard.
           </h2>
           <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[16px] text-neutral-600 leading-relaxed">
-            Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
+            Stop juggling separate tools. DineMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
           </p>
           <div className="mt-5 sm:mt-7 flex justify-center">
             <ActionPillButton label="See how it works" variant="black" onClick={onOpenFeatures} />
@@ -302,7 +302,7 @@ export function ToolkitSection({ onOpenFeatures }: { onOpenFeatures: () => void 
                 >
                   <div className="flex items-center justify-between px-4 py-3 border-b border-neutral-100 bg-[#FAFAFA]">
                     <span className="text-[11px] font-semibold text-neutral-700">
-                      DineInMenu Dashboard
+                      DineMenu Dashboard
                     </span>
                     <span className="text-[10px] font-semibold text-[#01A369]">Live</span>
                   </div>

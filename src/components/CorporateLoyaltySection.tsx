@@ -54,7 +54,7 @@ export function CorporateLoyaltySection({ onOpenTrial }: { onOpenTrial: () => vo
           <div className="relative w-full max-w-[440px] mx-auto lg:mx-0 rounded-2xl bg-[#F4F6F5] border border-black/8 shadow-[0_20px_50px_rgba(0,0,0,0.08)] overflow-hidden">
             {/* Browser Strip */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-white border-b border-neutral-100 text-[9.5px] font-medium text-neutral-500">
-              <span>DINEINMENU · BISTRO</span>
+              <span>DINEMENU · BISTRO</span>
               <span>CORPORATE &amp; LOYALTY</span>
             </div>
 

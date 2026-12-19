@@ -124,7 +124,7 @@ export default function App() {
             <a
               href="#"
               className="whitespace-nowrap shrink-0 focus-visible:outline-none"
-              aria-label="DineInMenu home"
+              aria-label="DineMenu home"
             >
               <DineInMenuWordmark />
             </a>
@@ -287,7 +287,7 @@ export default function App() {
           </h1>
 
           <p className="mt-3.5 sm:mt-5 text-[14px] sm:text-[17px] font-medium text-[#0A0A0A]/85 max-w-[540px] mx-auto leading-relaxed">
-            DineInMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
+            DineMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
           </p>
 
           <div className="mt-5 sm:mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -320,7 +320,7 @@ export default function App() {
         </motion.div>
       </section>
 
-      {/* Authentic DineInMenu 3 Key Metrics Strip */}
+      {/* Authentic DineMenu 3 Key Metrics Strip */}
       <section className="py-8 px-4 border-b border-neutral-100 bg-white overflow-x-clip">
         <div className="max-w-[1040px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-6">
           <span className="text-[12px] font-medium text-neutral-500 shrink-0 text-center lg:text-left">
@@ -612,13 +612,13 @@ export default function App() {
                 <DineMenuIconMark size={64} />
               </div>
               <div className="font-display text-[34px] sm:text-[68px] font-normal tracking-[-0.04em] leading-none text-[#0A0A0A] select-none">
-                <span className="font-semibold">DineIn</span>
+                <span className="font-semibold">Dine</span>
                 <span className="font-extrabold text-[#01A369]">Menu</span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11.5px] text-neutral-500 pb-1">
-              <span>© 2026 DineInMenu. All rights reserved.</span>
+              <span>© 2026 DineMenu. All rights reserved.</span>
               <button
                 type="button"
                 onClick={() => setActiveModal('privacy')}

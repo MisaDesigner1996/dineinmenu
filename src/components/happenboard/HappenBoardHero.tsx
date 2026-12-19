@@ -83,7 +83,7 @@ const SYSTEM_TABS: {
     shortLabel: 'Corporate',
     title: 'Corporate Discount Systems',
     subtitle:
-      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineInMenu.',
+      'Run structured corporate discount programs for nearby companies, partner offices, and corporate dining groups directly inside DineMenu.',
     metric: '15% Corporate Rate',
     image: '/src/assets/images/ui_corporate_discount_visual_1797513055496.jpg',
     imageAlt: 'Corporate dining pass card and verified 15% company discount bill summary',
@@ -309,7 +309,7 @@ export function HappenBoardHero({
       {/* Floating White Navigation Box inside Light Mint-Green #F3FBF7 canvas */}
       <div className="bg-[#F3FBF7] pt-3 px-4 relative z-30">
         <header className="max-w-[1160px] mx-auto bg-white border border-[#D5EDE2] rounded-[3px] shadow-[0_2px_12px_rgba(1,163,105,0.06)] px-3.5 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
-          <a href="#" className="shrink-0" aria-label="DineInMenu home">
+          <a href="#" className="shrink-0" aria-label="DineMenu home">
             <DineInMenuWordmark />
           </a>
 
@@ -432,7 +432,7 @@ export function HappenBoardHero({
           </h1>
 
           <p className="font-serif-editorial mt-5 text-[15.5px] sm:text-[17.5px] text-[#4B5563] max-w-[600px] mx-auto leading-[1.45]">
-            DineInMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
+            DineMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
@@ -472,7 +472,7 @@ export function HappenBoardHero({
                   </span>
                   <span className="font-display text-xs font-bold text-[#1E1E1E]">Bistro</span>
                   <span className="text-[#D1D5DB]">|</span>
-                  <span className="text-[11px] font-semibold text-[#017A4F]">DineInMenu</span>
+                  <span className="text-[11px] font-semibold text-[#017A4F]">DineMenu</span>
                 </div>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] bg-white text-[10px] font-semibold text-[#017A4F] border border-[#D5EDE2]">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#01A369]" />
@@ -522,7 +522,7 @@ export function HappenBoardHero({
               {/* Top KPI Summary Card (Exact Option 1 Metrics) */}
               <div className="rounded-xl bg-white p-3.5 border border-[#D5EDE2] shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-1.5 text-[10.5px] font-semibold text-[#017A4F] mb-2.5">
-                  <span>DineInMenu Dashboard</span>
+                  <span>DineMenu Dashboard</span>
                   <span className="px-2 py-0.5 rounded-[2px] bg-[#ECFDF5] text-[#01A369] font-bold">
                     A menu your guests will love
                   </span>
@@ -676,7 +676,7 @@ export function HappenBoardHero({
               Run your whole restaurant from one dashboard.
             </h2>
             <p className="font-serif-editorial text-[15px] text-[#5D5D5D] mt-3">
-              Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
+              Stop juggling separate tools. DineMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together.
             </p>
           </div>
 
@@ -688,7 +688,7 @@ export function HappenBoardHero({
                   <div className="px-4 py-2.5 bg-[#1E1E1E] text-white flex flex-wrap items-center justify-between gap-2 text-[11px]">
                     <div className="flex items-center gap-2">
                       <DineMenuIconMark size={16} />
-                      <span className="font-display font-bold">DineInMenu Dashboard</span>
+                      <span className="font-display font-bold">DineMenu Dashboard</span>
                     </div>
                     <span className="text-[#6EE7B7] font-medium">{activeStudio.metric}</span>
                   </div>

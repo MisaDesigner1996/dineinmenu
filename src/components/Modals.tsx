@@ -268,7 +268,7 @@ export function Modals({
               <div>
                 <div className="pr-10 mb-5">
                   <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0A0A0A]">
-                    Core DineInMenu Systems
+                    Core DineMenu Systems
                   </h2>
                   <p className="text-sm text-neutral-600 mt-1">
                     QR Menu, Reviews, Corporate Discount Systems, and Loyalty Systems in one dashboard.
@@ -374,7 +374,7 @@ export function Modals({
                   Log in
                 </h2>
                 <p className="text-sm text-neutral-600 mt-1 mb-6">
-                  Sign in to your DineInMenu restaurant dashboard.
+                  Sign in to your DineMenu restaurant dashboard.
                 </p>
                 {loginSubmitted ? (
                   <div className="rounded-2xl bg-[#ECFDF5] border border-[#01A369]/30 p-6 text-center">
@@ -428,8 +428,8 @@ export function Modals({
                 </h2>
                 <p className="text-sm text-neutral-600 leading-relaxed">
                   {activeModal === 'privacy'
-                    ? 'This Privacy Policy explains how DineInMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
-                    : 'These Terms of Service govern your use of the DineInMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
+                    ? 'This Privacy Policy explains how DineMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
+                    : 'These Terms of Service govern your use of the DineMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
                 </p>
                 <button
                   type="button"

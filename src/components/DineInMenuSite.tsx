@@ -292,8 +292,8 @@ export function DineInMenuModal({
                 </h3>
                 <p className="text-sm text-[#1A2420]/70 leading-relaxed">
                   {mode === 'privacy'
-                    ? 'This Privacy Policy explains how DineInMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
-                    : 'These Terms of Service govern your use of the DineInMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
+                    ? 'This Privacy Policy explains how DineMenu collects, uses, and protects information when you use our website and services. We never sell your personal data, and guest interactions are used only to operate your restaurant on the platform.'
+                    : 'These Terms of Service govern your use of the DineMenu platform. By creating an account or using the service, you agree to these terms. You retain ownership of the content you upload, and paid plans can be upgraded, downgraded, or canceled at any time.'}
                 </p>
                 <button
                   type="button"
@@ -344,7 +344,7 @@ export function DineInMenuModal({
                     {mode === 'contact'
                       ? "Questions, feedback, or help getting set up — we'd love to hear from you."
                       : mode === 'login'
-                      ? 'Sign in to your DineInMenu dashboard.'
+                      ? 'Sign in to your DineMenu dashboard.'
                       : 'Create your free account and publish your first digital menu today.'}
                   </p>
                 </div>
@@ -453,11 +453,11 @@ export function DineInMenuLanding() {
           <a
             href="#"
             className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
-            aria-label="DineInMenu home"
+            aria-label="DineMenu home"
           >
             <DineMenuIconMark size={24} />
             <span className="font-tb text-[18px] sm:text-[19px] tracking-[-0.02em] leading-none text-[#1A2420]">
-              <span className="font-medium">DineIn</span>
+              <span className="font-medium">Dine</span>
               <span className="font-bold text-[#01A369]">Menu</span>
             </span>
           </a>
@@ -627,7 +627,7 @@ export function DineInMenuLanding() {
                 </h1>
 
                 <p className="text-[15px] sm:text-lg text-[#1A2420]/70 leading-relaxed max-w-[36rem]">
-                  DineInMenu turns your menu into a digital experience. Guests scan a QR code to
+                  DineMenu turns your menu into a digital experience. Guests scan a QR code to
                   browse, order and pay from their phone — and you get powerful insights to grow.
                 </p>
 
@@ -700,7 +700,7 @@ export function DineInMenuLanding() {
                 Run your whole restaurant from one dashboard
               </h2>
               <p className="text-[15px] sm:text-base text-[#1A2420]/70 leading-relaxed">
-                Stop juggling separate tools. DineInMenu brings your menu, ordering, website and
+                Stop juggling separate tools. DineMenu brings your menu, ordering, website and
                 insights together.
               </p>
             </div>
@@ -1061,7 +1061,7 @@ export function DineInMenuLanding() {
               <div className="inline-flex items-center gap-2">
                 <DineMenuIconMark size={22} />
                 <span className="font-tb text-lg font-bold tracking-tight text-[#1A2420]">
-                  DineIn<span className="text-[#01A369]">Menu</span>
+                  Dine<span className="text-[#01A369]">Menu</span>
                 </span>
               </div>
               <p className="text-xs text-[#1A2420]/65 leading-relaxed">
@@ -1149,7 +1149,7 @@ export function DineInMenuLanding() {
           </div>
 
           <div className="pt-6 border-t border-[#1A2420]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs text-[#1A2420]/55">
-            <span>© 2026 DineInMenu. All rights reserved.</span>
+            <span>© 2026 DineMenu. All rights reserved.</span>
             <span>Built for restaurants that want to grow.</span>
           </div>
         </div>

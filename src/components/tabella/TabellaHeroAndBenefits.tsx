@@ -88,11 +88,11 @@ export function TabellaHeader({
           <a
             href="#"
             className="inline-flex items-center gap-2 whitespace-nowrap shrink-0"
-            aria-label="DineInMenu home"
+            aria-label="DineMenu home"
           >
             <DineMenuIconMark size={24} />
             <span className="font-tb text-[18px] tracking-[-0.02em] leading-none text-[#01A369]">
-              <span className="font-medium text-[#1A2420]">DineIn</span>
+              <span className="font-medium text-[#1A2420]">Dine</span>
               <span className="font-bold">Menu</span>
             </span>
           </a>
@@ -263,7 +263,7 @@ export function TabellaHero({
               ))}
             </div>
             <p className="font-tb text-base sm:text-[17px] font-medium text-[#1A2420]/75 leading-relaxed max-w-[27rem]">
-              DineInMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
+              DineMenu turns your menu into a digital experience. Guests scan a QR code to browse, order and pay from their phone — and you get powerful insights to grow.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               <button
@@ -573,7 +573,7 @@ export function TabellaBenefits() {
 
           <div className="max-w-[52rem] lg:mr-20">
             <p className="font-tb text-xl sm:text-2xl font-medium text-[#1A2420] leading-[145%]">
-              Stop juggling separate tools. DineInMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together. Trusted by independent restaurants, cafés and chains.
+              Stop juggling separate tools. DineMenu brings your QR menu, guest reviews, corporate discount systems, and loyalty programs together. Trusted by independent restaurants, cafés and chains.
             </p>
 
             <div className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10">
